@@ -2,9 +2,13 @@ Two kinds of actions: get edge info, and get taxon info.
 
 (There might also be get node info - as in an unnamed internal node in a phylogeny. But that's pretty much the same as edge so don't think about it for now.)
 
+### Phylogeny information
+
 Edge info comes from treemachine, and consists of tree info (and thence study info; often they're 1-1).  There may be many studies (maybe too many to display conveniently), or none (the edge therefore must have come from the taxonomy).  The most important bits are the URL (usually a DOI) linking to the article reporting the study; and a treebase or Dryad link when available.  Operations on trees are nice, such as browsing to that tree only.  Maybe browse to a tree or study in Phylografter, or more ambitiously go to a separate page for a tree or study that has download links and so on.
 
 (Other information?...)
+
+### Taxonomy information
 
 Taxon info: From the node, you can get (in addition to the name) an ottol id (for disambiguation), and from there you can get an NCBI or GBIF id, which by prepending a know prefix gets you to a page we can link to.
 

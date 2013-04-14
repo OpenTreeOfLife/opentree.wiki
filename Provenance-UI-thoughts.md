@@ -18,8 +18,14 @@ Linking to GBIF is problematic since the page is behind a very annoying click-th
 
 ### UI?
 
-Currently in argus clicking on a node is a way to navigate through the tree.  In onezoom clicking zooms in (or does whatever the currently selected action is).  If we continue this we'll need a different control for showing the linkout/provenance information and acting on parts of it.
+Currently in argus clicking on a node is a way to navigate through the tree.  In onezoom clicking zooms in (or does whatever the currently selected action is).  If we continue these uses of single-click then single-click will be unavailable for provenance display, and we'll need a different control for showing the linkout/provenance information and acting on parts of it.
 
-Mouseovers have been suggested.  There are many variations.  The information (linkouts etc) could be displayed near the node, or over the pane/window.  One idea was to put the information off on a pane to the side or top or bottom that is always there, but whose contents change whenever you mouse over a node or edge.
+Mouseovers have been suggested.  There are many variations.  The information (linkouts etc) could be displayed near the node, or over the pane/window. That's pretty intrusive.  One idea was to put the information in a fixed pane off to the side or top or bottom that is always there, but whose contents change whenever you mouse over a node or edge.  But then getting to that page so you can click on links etc. is a pain.
+
+I'm not a fan of right-click, but that's an option.
+
+Or there could be a little nub that's part of a node, or just next to a node, that takes you to a separate page that has all the linkout info etc. on it.
+
+Maybe taxonomy information could be a hyperlink on the taxonomic name (as in the NCBI taxonomy browser e.g. http://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=8399 ), and edge info could come from clicking on an edge.
 
 Design suggestions sought.

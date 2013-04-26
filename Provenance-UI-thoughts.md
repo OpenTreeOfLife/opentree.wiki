@@ -13,7 +13,7 @@ Edge info consists of study info (and thence study info; often they're 1-1) for 
 
 As a straw man, consider the following, which might appear in a sidebar as one hovers over an edge (or some other UI - the purpose here is not to propose UI but to show what it needs to do):
 
-> [11](http://purl.org/phylo/treebase/phylows/study/11). [Magallon et al 2007.](http://dx.doi.org/10.3732/ajb.0800060)
+> [11](http://purl.org/phylo/treebase/phylows/study/11). [Magallon et al 2007.](http://dx.doi.org/10.3732/ajb.0800060)  
 > [20](http://purl.org/phylo/treebase/phylows/study/). [Soza et al 2010.](http://dx.doi.org/10.3732/ajb.1000130) ([Treebase 10364](http://purl.org/phylo/treebase/phylows/study/10364))
 
 This says that the edge is supported by trees coming from two studies, study 11 and study 20.  Click on the 11 or 20 and you go t Phylografter.  Click on the author/year and you go to the article reporting the study.  Click on the treebase id and you go to treebase.

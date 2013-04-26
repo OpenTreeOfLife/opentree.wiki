@@ -1,4 +1,4 @@
-This page describes the new (as of April 2013) 2.0 version of the taxonomy used by the Open Tree of Life project. This taxonomy is intended to supersede what I'll call "version 1.0" (the OTToL we've been using through March 2013, see [here](https://github.com/OpenTreeOfLife/taxomachine/wiki/Loading-the-OTToL-working-taxonomy).
+This page describes the new (as of April 2013) 2.0 version of the taxonomy used by the Open Tree of Life project. This taxonomy is intended to supersede what I'll call "version 1.0" (the OTToL we've been using through March 2013, see [here](https://github.com/OpenTreeOfLife/taxomachine/wiki/Loading-the-OTToL-working-taxonomy)).
 
 Some of us were not fond of the name "OTToL," so I'm trying out the new acronym "OTT" (Open Tree taxonomy), but it's the same idea.
 

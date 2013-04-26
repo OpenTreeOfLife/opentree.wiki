@@ -11,20 +11,23 @@ Edge info consists of study info (and thence study info; often they're 1-1) for 
 1. A treebase or Dryad link when available
 1. A Phylografter link (always present since all studies come via Phylografter)  (Not sure about this one, but better to implement it now and then remove it if we decide not to show it) 
 
-> 11. [Magallon et al 2007.](http://dx.doi.org/10.3732/ajb.0800060)
-> 20. [Soza et al 2010.](http://dx.doi.org/10.3732/ajb.1000130) ([Treebase 10364](http://purl.org/phylo/treebase/phylows/study/10364))http://purl.org/phylo/treebase/phylows/study/
+As a straw man, consider the following, which might appear in a sidebar as one hovers over an edge (or some other UI - the purpose here is not to propose UI but to show what it needs to do):
 
-http://www.reelab.net/phylografter/study/view/
+> [11](http://purl.org/phylo/treebase/phylows/study/11). [Magallon et al 2007.](http://dx.doi.org/10.3732/ajb.0800060)
+> [20](http://purl.org/phylo/treebase/phylows/study/). [Soza et al 2010.](http://dx.doi.org/10.3732/ajb.1000130) ([Treebase 10364](http://purl.org/phylo/treebase/phylows/study/10364))
 
-Maybe there could be a link (based on plugging the study id into a template) to browse to a single tree.
+This says that the edge is supported by trees coming from two studies, study 11 and study 20.  Click on the 11 or 20 and you go t Phylografter.  Click on the author/year and you go to the article reporting the study.  Click on the treebase id and you go to treebase.
 
-Question: How much / how should we expose tree-level information?  E.g. one would browse to a particular tree, not to a study, which could have many trees.  Maybe summary information would be a useful substitute for gruesome detail, e.g. as saying that the edge is present in 3 out of 7 trees reported in the study?
+(Maybe there could be a link (based on plugging the study id into a template) to browse to a single tree - this is a feature Mark H has implemented, I think.)
+
+Question: How much / how should we expose tree-level information?  E.g. one would browse to a particular tree, not to a study, which could have many trees.  Maybe summary information would be a useful substitute for gruesome detail, e.g. as saying that the edge is present in 3 out of 7 trees reported in the study?  Triage: forget about trees, just talk about studies.
 
 Details: Figure out what to do if there are an excessive number of studies associated with an edge. 
+Triage: stop the displayed list at some cutoff (5 or 10) and say "... and 13 others".
 
 ### Taxonomy information
 
-Taxon info: From the node, you can get (in addition to the name) an ottol id (for disambiguation), and from there you can get an NCBI or GBIF id, which by prepending a know prefix gets you to a page we can link to.
+Taxon info: From the node, you can get (in addition to the name) an ottol id (for disambiguation), and from there you can get an NCBI or GBIF id, which by prepending a known prefix gets you to a page we can link to.
 
 Other sorts of links might be nice.  Look at NCBI for inspiration http://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi .  Initially just the NCBI and GBIF links are fine.
 

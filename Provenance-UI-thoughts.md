@@ -11,6 +11,11 @@ Edge info consists of study info (and thence study info; often they're 1-1) for 
 1. A treebase or Dryad link when available
 1. A Phylografter link (always present since all studies come via Phylografter)  (Not sure about this one, but better to implement it now and then remove it if we decide not to show it) 
 
+> 11. [Magallon et al 2007.](http://dx.doi.org/10.3732/ajb.0800060)
+> 20. [Soza et al 2010.](http://dx.doi.org/10.3732/ajb.1000130) ([Treebase 10364](http://purl.org/phylo/treebase/phylows/study/10364))http://purl.org/phylo/treebase/phylows/study/
+
+http://www.reelab.net/phylografter/study/view/
+
 Maybe there could be a link (based on plugging the study id into a template) to browse to a single tree.
 
 Question: How much / how should we expose tree-level information?  E.g. one would browse to a particular tree, not to a study, which could have many trees.  Maybe summary information would be a useful substitute for gruesome detail, e.g. as saying that the edge is present in 3 out of 7 trees reported in the study?

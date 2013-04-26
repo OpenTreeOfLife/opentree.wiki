@@ -65,11 +65,12 @@ When there is any question about parent/child taxon relationships NCBI always ta
 
 When mapping GBIF to NCBI, if a name occurring in both places is deemed to be a match, all of the GBIF children that don't map to some other NCBI taxon are added as children of the merged node.  Usually that will mean all of them, but there are a number of cases (about 1500) where the GBIF taxon is "paraphyletic" and the decision as to where to place the children (when they don't already belong to the corresponding NCBI taxon) is somewhat arbitrary.
 
-A name is sometimes judged by a process of elimination as naming a single unified taxon. This is the case for about 4000 tips and 500 internal taxa. Although I'm not aware of counterexamples, this kind of evidence is weak (especially in the case of genera) and the name might name two different taxa homonymously, one from each source taxonomy.
+A name is sometimes judged by a process of elimination as naming a single unified taxon - that is, there is no reason to think there's only one taxon instead of two, other than that they have the same name; but no evidence to the contrary either. This is the case for about 4000 tips (usually species) and 500 internal taxa. Although I'm not aware of counterexamples, this kind of argument is weak (especially in the case of genera) and the name might in fact name two different taxa homonymously, one from each source taxonomy.
 
-Contrariwise, sometimes there is evidence that a name means different taxa in NCBI and GBIF, and so the merge creates homonyms that weren't homonyms in either input taxonomy. This determination is heuristic and may be wrong in some causes, with the effect that a single taxon appears to occur in multiple places in the tree.  There are about 6000 of these names.
+Contrariwise, sometimes there is evidence that a name means different taxa in NCBI and GBIF, with no evidence it only names one taxon, and so the merge process creates homonyms that weren't homonyms in either input taxonomy. This determination is heuristic and may be wrong in some causes (in fact, probably most of the time; typical example: Parauronematidae), with the effect that a single taxon appears to occur in multiple places in the tree.  There are about 6000 of these names.
 
 ## Future work
+
 * Incorporate additions from source trees proposed via treemachine and/or phylografter, as needed
 * Update to newer version of GBIF
 * Propagate provenance provided by GBIF

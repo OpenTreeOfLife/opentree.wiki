@@ -2,7 +2,7 @@ This page describes the new (as of April 2013) 2.0 version of the taxonomy used 
 
 Some of us were not fond of the name "OTToL," so I'm trying out the new acronym "OTT" (Open Tree taxonomy), but it's the same idea.
 
-The taxonomy is a merge of NCBI Taxonomy and a version of the GBIF taxonomy generated in July 2012. The file was retrieved via [this page](http://ecat-dev.gbif.org/about/nub/) but appears to have been superseded.
+The taxonomy is a merge of NCBI Taxonomy and a version of the GBIF taxonomy generated in July 2012. The GBIF file was retrieved via [this page](http://ecat-dev.gbif.org/about/nub/) but now resides at a different location on that site.
 
 New features / changes since version 1.0:
 
@@ -17,7 +17,7 @@ New features / changes since version 1.0:
 
 ## Representation
 
-OTT 2.0 is provided as a suite of files gathered into a compressed tarball; see http://opentree.mumble.net/ott2.0/
+OTT 2.0 is provided as a suite of files gathered into a compressed tarball; see http://dev.opentreeoflife.org/ott2.0/
 
 ### Taxonomy
 File ott2.0/taxonomy = the taxonomy itself.  There is one row per taxon.  The column separator (following NCBI's example) is tab-stroke-tab.

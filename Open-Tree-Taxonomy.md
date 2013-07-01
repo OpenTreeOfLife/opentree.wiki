@@ -2,7 +2,7 @@ This page describes the new (as of April 2013) 2.0 version of the taxonomy used 
 
 Some of us were not fond of the name "OTToL," so I'm trying out the new acronym "OTT" (Open Tree taxonomy), but it's the same idea.
 
-The taxonomy is a merge of NCBI Taxonomy and a version of the GBIF taxonomy generated in July 2012. The GBIF file was retrieved via [this page](http://ecat-dev.gbif.org/about/nub/) but now resides at a different location on that site.
+The taxonomy is a merge of NCBI Taxonomy and a version of the GBIF taxonomy generated in July 2012. The GBIF file was retrieved via [this page](http://ecat-dev.gbif.org/about/nub/) but now resides at a different location on that site. There is a [list of requirements](https://docs.google.com/document/d/13DBW9yK71TM0uKm3JDqzqu6yzZiLKv0hj1_vGMKi2xE/edit#bookmark=id.tjtw9cehsh2z) for inputs into OTT.
 
 New features / changes since version 1.0:
 

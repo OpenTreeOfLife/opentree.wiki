@@ -78,3 +78,21 @@ Contrariwise, sometimes there is evidence that a name means different taxa in NC
 * Manual corrections?
 * GBIF synonyms ??
 * Taxonomy level metadata
+
+## Requirements
+
+Following is the analysis that led to the current design of OTT, copied from the minutes of a meeting of the software group held in January 2013:
+
+Requirements on inputs to the opentree taxonomy synthesis step
+
+* Source of our requirements = ingest (matching tree tips) and query (searching for parts of synthetic tree)
+* We (opentree) can do a limited amount of programmatic synthesis/stitching (no manual steps) but...
+* Minimize number of input taxonomies that feed into opentree taxonomy synthesis process... we want someone to be responsible for being comprehensive
+* Combined set of input taxonomies should be comprehensive
+* NCBI at .4M is not comprehensive enough
+* Should pass our informal spot checks
+* Must be of adequate precision (in particular should not treat IRMNG homonym list as valid)
+* Functional hierarchy - each should be a tree (not a forest, not a graph, no orphan taxa)
+* Each should have a commitment to active maintenance, should be responsive to our bug reports
+* Should be open (probably we need public domain) (there are possible problems with some candidate input taxonomies)
+* We can repair problematic backbone issues in inputs, by overriding bad sources with good ones (cf. synthesis above)

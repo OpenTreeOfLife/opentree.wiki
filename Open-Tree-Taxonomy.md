@@ -2,7 +2,7 @@ This page describes the taxonomy used by the Open Tree of Life project.
 
 Some of us were not fond of the name "OTToL," so I'm using a new acronym "OTT" (Open Tree taxonomy), but it's the same idea.
 
-The taxonomy is a merge of the NCBI/Genbank Taxonomy and the GBIF "nub" taxonomy. There is a list of requirements for potential new inputs into OTT, see below.
+The taxonomy is a merge of the [NCBI/Genbank Taxonomy](https://www.ncbi.nlm.nih.gov/taxonomy) and the [GBIF "nub" taxonomy](http://ecat-dev.gbif.org/about/nub/). There is a list of requirements for potential new inputs into OTT, see below.
 
 ## Version 2.1 release notes
 
@@ -11,11 +11,16 @@ The taxonomy is a merge of the NCBI/Genbank Taxonomy and the GBIF "nub" taxonomy
 * Various improvements to the "unique names"
 * Synonyms file now contains "unique names" of the form "Xyz (synonym for Pqr)"
 * Now includes synonyms from GBIF (about 800,000 of them)
+* Synonyms file now has a column-name header row, like the taxonomy file
 * Some IRMNG homonyms which were previously suppressed have been recovered (those taxa that have children)
+* Eliminated the "kill lists" of certain NCBI and GBIF taxa. This might introduce some problems, unclear
+* Fixed Rhodophyta duplications
+
+[Download location](http://dev.opentreeoflife.org/ott/)
 
 ## Version 2.0 release notes
 
-OTT 2.0 employs a version of the GBIF taxonomy that was assembled in July 2012.  The GBIF taxonomy was retrieved via [this page](http://ecat-dev.gbif.org/about/nub/) but now resides at a different location on that site. 
+OTT 2.0 employs a version of the GBIF taxonomy that was published in July 2012.  The GBIF taxonomy was retrieved via [this page](http://ecat-dev.gbif.org/about/nub/).
 
 This version is intended to supersede what I'll call "version 1.0" (the OTToL we've been using through March 2013, see [here](https://github.com/OpenTreeOfLife/taxomachine/wiki/Loading-the-OTToL-working-taxonomy)).
 
@@ -30,9 +35,9 @@ New features / changes since version 1.0:
 * The build process is repeatable with identifier semantics preserved across updates to the sources
 * A full mapping from "preottol" is provided
 
-## Representation
-
 OTT 2.0 is provided as a suite of files gathered into a compressed tarball; see http://dev.opentreeoflife.org/ott2.0/
+
+## Representation
 
 ### Taxonomy
 File ott2.0/taxonomy = the taxonomy itself.  There is one row per taxon.  The column separator (following NCBI's example) is tab-stroke-tab.

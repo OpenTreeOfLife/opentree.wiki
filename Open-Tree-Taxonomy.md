@@ -1,8 +1,23 @@
-This page describes the new (as of April 2013) 2.0 version of the taxonomy used by the Open Tree of Life project. This taxonomy is intended to supersede what I'll call "version 1.0" (the OTToL we've been using through March 2013, see [here](https://github.com/OpenTreeOfLife/taxomachine/wiki/Loading-the-OTToL-working-taxonomy)).
+This page describes the taxonomy used by the Open Tree of Life project.
 
-Some of us were not fond of the name "OTToL," so I'm trying out the new acronym "OTT" (Open Tree taxonomy), but it's the same idea.
+Some of us were not fond of the name "OTToL," so I'm using a new acronym "OTT" (Open Tree taxonomy), but it's the same idea.
 
-The taxonomy is a merge of NCBI Taxonomy and a version of the GBIF taxonomy generated in July 2012. The GBIF file was retrieved via [this page](http://ecat-dev.gbif.org/about/nub/) but now resides at a different location on that site. There is a list of requirements for inputs into OTT, see below.
+The taxonomy is a merge of the NCBI/Genbank Taxonomy and the GBIF "nub" taxonomy. There is a list of requirements for potential new inputs into OTT, see below.
+
+## Version 2.1 release notes
+
+* Updated to latest version of NCBI taxonomy and GBIF nub
+* Includes all taxa from NCBI, with "dubious" ones (unclassified, virus, etc.) marked with a "D" flag in the last column
+* Various improvements to the "unique names"
+* Synonyms file now contains "unique names" of the form "Xyz (synonym for Pqr)"
+* Now includes synonyms from GBIF (about 800,000 of them)
+* Some IRMNG homonyms which were previously suppressed have been recovered (those taxa that have children)
+
+## Version 2.0 release notes
+
+OTT 2.0 employs a version of the GBIF taxonomy that was assembled in July 2012.  The GBIF taxonomy was retrieved via [this page](http://ecat-dev.gbif.org/about/nub/) but now resides at a different location on that site. 
+
+This version is intended to supersede what I'll call "version 1.0" (the OTToL we've been using through March 2013, see [here](https://github.com/OpenTreeOfLife/taxomachine/wiki/Loading-the-OTToL-working-taxonomy)).
 
 New features / changes since version 1.0:
 

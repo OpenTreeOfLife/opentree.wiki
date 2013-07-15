@@ -14,7 +14,9 @@ The taxonomy is a merge of the [NCBI/Genbank Taxonomy](https://www.ncbi.nlm.nih.
 * Synonyms file now has a column-name header row, like the taxonomy file
 * Some IRMNG homonyms which were previously suppressed have been recovered (those taxa that have children)
 * Eliminated the "kill lists" of certain NCBI and GBIF taxa. This might introduce some problems, unclear
-* Fixed Rhodophyta duplications
+* Fixed Rhodophyta duplications, Ciliophora mapping error, and various other minor problems
+* Removed dubious IRMNG genera from top level of Metazoa and Plantae
+* Editing system implemented, and used to add a list of about 70 fungal species
 
 [Download location](http://dev.opentreeoflife.org/ott/)
 

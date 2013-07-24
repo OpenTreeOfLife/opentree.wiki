@@ -1,0 +1,73 @@
+Interim Taxonomy Patch Feature
+
+The purpose of the patch facility is to permit additions and repairs
+to the Open Tree Taxonomy (OTT).
+
+In the process of constructing the taxonomy, patches are applied after
+the source taxonomies (NCBI, GBIF, ...) are algorithmically combined,
+but before OTT identifiers are assigned (or reassigned) to taxa.
+Patches can therefore refer to parts of any of the input taxonomies,
+or to details of the way in which they were combined.
+
+Patches reside in a series of patch files, which are kept in the
+'opentree' git repository (see
+<https://github.com/OpenTreeOfLife/opentree/tree/master/smasher/edits> ).
+The order in which the patch files are processed is not defined, but
+within each patch file the patches are processed in order from top to
+bottom.
+
+Each patch file is a tab-delimited table.  Rows beginning with '#' are
+ignored and can (and should) be used for explanatory comments.  The
+columns of a patch file are as follows
+
+* command - what kind of operation to perform (see below)
+* name1  - the name of a taxon (call it taxon1)
+* rank	 - rank to be associated with taxon1
+* name2	 - the name of another taxon (call it taxon2)
+* context - the name of a taxon that is an ancestor of taxon1 and taxon2
+* sourceInfo - abbreviated information about the source of this taxon, see below
+
+The commands are:
+
+### add - taxon1 is a child of taxon2
+
+* taxon2 should already exist in the taxonomy.
+* If taxon1 already exists, no action is taken.  Flagged as an error if its parent is other than taxon2 or its rank is not as given.
+* Otherwise taxon1 is added to the taxonomy as a child of taxon2, with the specified rank.
+
+### synonym - name1 is a name for taxon2
+
+* taxon2 should already exist in the taxonomy.
+* If name1 is already a name for taxon2, no action is taken.
+* Otherwise name1 is added as a name for taxon2 (i.e. a synonym of name2).
+* The rank field should be blank.
+
+### move - change taxon1's parent
+
+* taxon1 and taxon2 should already exist.
+* taxon2 is made to be the parent of taxon1.
+* rank of taxon2 is made to be as specified.
+
+### prune - delete a taxon and its descendants
+
+(Work in progress)
+
+### elide - delete a taxon, moving its descendants out to its parent
+
+(Work in progress)
+
+## The sourceInfo field
+
+This is used to provide source or provenance information for newly added taxa.
+
+* ncbi:1234  - the taxon comes from record 1234 of the NCBI taxonomy
+* gbif:1234  - the taxon comes from record 1234 of the GBIF taxonomy
+* IF:1234  - Index Fungorum
+* MB:1234  - Mycobank
+* http://dx.doi.org/10.12345  - see published article
+
+Other sources can be added on request.  Submit the request as an issue in 
+the 'opentree' issue tracker
+<https://github.com/OpenTreeOfLife/opentree/issues>.
+Absent any other kind of provenance simply provide any URL that gets you to an 
+explanation of the name.

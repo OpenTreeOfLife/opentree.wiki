@@ -1,9 +1,7 @@
-Interim Taxonomy Patch Feature
+The purpose of the patch facility is to permit custom additions and repairs
+to the [[Open Tree Taxonomy]] (OTT).
 
-The purpose of the patch facility is to permit additions and repairs
-to the Open Tree Taxonomy (OTT).
-
-In the process of constructing the taxonomy, patches are applied after
+In the process of constructing a new version of the taxonomy (OTT), patches are applied after
 the source taxonomies (NCBI, GBIF, ...) are algorithmically combined,
 but before OTT identifiers are assigned (or reassigned) to taxa.
 Patches can therefore refer to parts of any of the input taxonomies,
@@ -16,15 +14,15 @@ The order in which the patch files are processed is not defined, but
 within each patch file the patches are processed in order from top to
 bottom.
 
-Each patch file is a tab-delimited table.  Rows beginning with '#' are
-ignored and can (and should) be used for explanatory comments.  The
+Each patch file is a plain (UTF-8) text file containing a tab-delimited table.  Rows beginning with '#' are
+ignored and can (and should) be used for explanatory comments.  Blank rows are ignored.  The
 columns of a patch file are as follows
 
 * command - what kind of operation to perform (see below)
 * name1  - the name of a taxon (call it taxon1)
 * rank	 - rank to be associated with taxon1
 * name2	 - the name of another taxon (call it taxon2)
-* context - the name of a taxon that is an ancestor of taxon1 and taxon2
+* context - the name of a taxon that is an ancestor of taxon1 and taxon2 (for homonym disambiguation)
 * sourceInfo - abbreviated information about the source of this taxon, see below
 
 The commands are:
@@ -32,7 +30,7 @@ The commands are:
 ### add - taxon1 is a child of taxon2
 
 * taxon2 should already exist in the taxonomy.
-* If taxon1 already exists, no action is taken.  Flagged as an error if its parent is other than taxon2 or its rank is not as given.
+* If taxon1 already exists, no action is taken.  The command is flagged as an error if taxon1's parent is other than taxon2, or if its rank is not as given.
 * Otherwise taxon1 is added to the taxonomy as a child of taxon2, with the specified rank.
 
 ### synonym - name1 is a name for taxon2
@@ -50,11 +48,13 @@ The commands are:
 
 ### prune - delete a taxon and its descendants
 
-(Work in progress)
+* taxon1 should exist; if it doesn't no action is taken
+* name2 should be blank
 
-### elide - delete a taxon, moving its descendants out to its parent
+### elide - delete a taxon, moving its children out to its parent
 
-(Work in progress)
+* taxon1 should exist; if it doesn't no action is taken
+* name2 should be blank
 
 ## The sourceInfo field
 
@@ -65,9 +65,10 @@ This is used to provide source or provenance information for newly added taxa.
 * IF:1234  - Index Fungorum
 * MB:1234  - Mycobank
 * http://dx.doi.org/10.12345  - see published article
+* http:...  - any other URL
 
-Other sources can be added on request.  Submit the request as an issue in 
+Other source prefixes can be added on request.  Submit the request as an issue in 
 the 'opentree' issue tracker
 <https://github.com/OpenTreeOfLife/opentree/issues>.
-Absent any other kind of provenance simply provide any URL that gets you to an 
+Absent any other kind of provenance, simply provide any URL that goes to an 
 explanation of the name.

@@ -52,6 +52,8 @@ Columns:
 1. Rank ("genus" etc.)
 1. Sources - this takes the form  tag:id,tag:id  where tag is a short string identifying the source taxonomy (currently just "ncbi" or "gbif") and id is the numeric accession number within that taxonomy.  Examples: ncbi:8404,gbif:2427185  ncbi:1235509
 1. Unique name - if the name is a homonym, then the name qualified with its rank and the name of its parent taxon, e.g. "Roperia (genus in family Hemidiscaceae)"
+1. Flags - "dubious" taxa flagged as 'D'; Keywords that lead to a D flag: [other viral viroids Viruses viruses artificial x unidentified endophyte scgc libraries virus samples metagenome environmental uncultured] or being a descendent of one of these.
+
 
 ### Synonyms
 File ott2.0/synonyms -

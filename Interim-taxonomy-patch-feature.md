@@ -15,8 +15,11 @@ within each patch file the patches are processed in order from top to
 bottom.
 
 Each patch file is a plain (UTF-8) text file containing a tab-delimited table.  Rows beginning with '#' are
-ignored and can (and should) be used for explanatory comments.  Blank rows are ignored.  The
-columns of a patch file are as follows
+ignored and can (and should) be used for explanatory comments.  Blank rows are ignored.
+
+This is not a very tasteful or flexible notation; that it why this is the _interim_ patch feature, not the patch feature.  We hope that this will be replaced with something better in the future.
+
+The columns of a patch file are as follows
 
 * command - what kind of operation to perform (see below)
 * name1  - the name of a taxon (call it taxon1)
@@ -25,9 +28,11 @@ columns of a patch file are as follows
 * context - the name of a taxon that is an ancestor of taxon1 and taxon2 (for homonym disambiguation)
 * sourceInfo - abbreviated information about the source of this taxon, see below
 
+If neither name1 nor name2 is a homonym (of some other name) then context can be 'life'. Otherwise context should be some non-homonym name with the property that the taxon it names has at most one descendant named name1 (or name2).
+
 The commands are:
 
-### add - taxon1 is a child of taxon2
+### add - taxon1 is a (probably new) child of taxon2
 
 * taxon2 should already exist in the taxonomy.
 * If taxon1 already exists, no action is taken.  The command is flagged as an error if taxon1's parent is other than taxon2, or if its rank is not as given.
@@ -44,17 +49,19 @@ The commands are:
 
 * taxon1 and taxon2 should already exist.
 * taxon2 is made to be the parent of taxon1.
-* rank of taxon2 is made to be as specified.
+* The rank of taxon1 is made to be as specified.
 
 ### prune - delete a taxon and its descendants
 
-* taxon1 should exist; if it doesn't no action is taken
-* name2 should be blank
+* taxon1 should exist; if it doesn't no action is taken.
+* name2 should be blank.
 
-### elide - delete a taxon, moving its children out to its parent
+### elide - delete a taxon but not its descendants
 
-* taxon1 should exist; if it doesn't no action is taken
-* name2 should be blank
+Its children are altered so that their parent becomes the parent of the deleted taxon.
+
+* taxon1 should exist; if it doesn't no action is taken.
+* name2 should be blank.
 
 ## The sourceInfo field
 
@@ -70,5 +77,5 @@ This is used to provide source or provenance information for newly added taxa.
 Other source prefixes can be added on request.  Submit the request as an issue in 
 the 'opentree' issue tracker
 <https://github.com/OpenTreeOfLife/opentree/issues>.
-Absent any other kind of provenance, simply provide any URL that goes to an 
+Absent any other kind of provenance, simply provide a URL that goes to an 
 explanation of the name.

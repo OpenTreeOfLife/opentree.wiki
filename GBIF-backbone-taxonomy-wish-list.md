@@ -27,6 +27,8 @@ spuriously marked 'accepted' in the old version, fixed in new version.
 Could be fixed by replacing what's there with IOC World Bird List
 (recommended by one of our curators).
 
+**Mycobank would be nice**
+
 **Redundant copies of taxa [gbif-ecat issue
 100](https://code.google.com/p/gbif-ecat/issues/detail?id=100)**  
 I can probably write a processor that identifies these and folds

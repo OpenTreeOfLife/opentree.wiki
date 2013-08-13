@@ -31,7 +31,7 @@ Could be fixed by replacing what's there with IOC World Bird List
 100](https://code.google.com/p/gbif-ecat/issues/detail?id=100)**  
 I can probably write a processor that identifies these and folds
 them together, but would prefer that this be fixed in the GBIF
-taxonomy.
+backbone.
 
 **Spelling variants - with/without diacritic; o vs. oe , etc. [issue
 14](https://github.com/OpenTreeOfLife/opentree/issues/14)**  

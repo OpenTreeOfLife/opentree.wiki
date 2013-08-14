@@ -56,3 +56,6 @@ names in the DwCA.  It would be nice to have unique ids for them,
 and a file full of the metadata (we know the table exists,
 it's just not being put in the DwCA).
 Workaround: Use the textual names as ids.
+
+**No license click-through for taxon pages**
+Our users will be directed from our site to GBIF taxon pages when browsing the tree.  It is unfortunate and unnecessary that this causes the GBIF terms of use agreement page to pop up.  Unfortunate, because it is both an annoyance and an impediment - certain users may not be authorized to enter into agreements of that sort.  Unnecessary, because the terms of use are intended to protect the occurrence records, not the taxonomy.  The taxon link should just go straight to the taxon page even if the user has not agreed to the GBIF terms of use.

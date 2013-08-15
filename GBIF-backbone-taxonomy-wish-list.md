@@ -20,7 +20,7 @@ intractable but I thought I should list it.)
 **IRMNG not up to date (GBIF backbone has a 2011 version) [issue
 32](https://github.com/OpenTreeOfLife/opentree/issues/32)**  
 New taxa aren't there (e.g. Osteolepiformes) + many taxa are
-spuriously marked 'accepted' in the old version, fixed in new version.
+spuriously marked 'accepted' in the old version, fixed in new version.  The problem is general of course; e.g. Index Fungorum is also stale.
 
 **Numerous problems in birds.  [issue
 34](https://github.com/OpenTreeOfLife/opentree/issues/34)**  

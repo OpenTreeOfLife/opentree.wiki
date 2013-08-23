@@ -43,6 +43,9 @@ e.g. Dieffenbachia bürgeri  (there are lots of these)
 **Disappeared taxa [gbif-ecat issue
   101](https://code.google.com/p/gbif-ecat/issues/detail?id=101)**  
 
+**Invalid taxa from IPNI**
+(Stephen) There seems to be another problem coming through in taxonomy that Doug has pointed out. The taxon in question is Flacourtiaceae which is defunct (split correctly in NCBI into Salicaceae and Achariaceae). On GBIF, this is just coming from IPNI as far as I can tell. There are other references in there but that one sticks out. IRMNG correctly labels this family in GBIF as not accepted. Anyway, we definitely want to completely ignore IPNI because it is a superset including good and bad names without distinction.
+
 **Curators are requesting indication of which taxa are extinct. [issue
 38](https://github.com/OpenTreeOfLife/opentree/issues/38)**  
 This information is in GBIF's sources, I think (IRMNG and PDB), just

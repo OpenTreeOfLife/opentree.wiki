@@ -1,6 +1,8 @@
 The purpose of the patch facility is to permit custom additions and repairs
 to the [[Open Tree Taxonomy]] (OTT).
 
+This is not a very tasteful or flexible notation; that it why this is the _interim_ patch feature, not the patch feature.  We hope that this mechanism will be replaced with something better in the future.
+
 In the process of constructing a new version of the taxonomy (OTT), patches are applied after
 the source taxonomies (NCBI, GBIF, ...) are algorithmically combined,
 but before OTT identifiers are assigned (or reassigned) to taxa.
@@ -14,10 +16,9 @@ The order in which the patch files are processed is not defined, but
 within each patch file the patches are processed in order from top to
 bottom.
 
-Each patch file is a plain (UTF-8) text file containing a tab-delimited table.  Rows beginning with '#' are
-ignored and can (and should) be used for explanatory comments.  Blank rows are ignored.
+Each patch file is a plain (UTF-8) text file containing a tab-delimited table.  Blank rows and rows beginning with '#' are ignored.
 
-This is not a very tasteful or flexible notation; that it why this is the _interim_ patch feature, not the patch feature.  We hope that this will be replaced with something better in the future.
+Please make liberal use of comment lines '#' to explain the reason for the change.
 
 The columns of a patch file are as follows
 
@@ -65,8 +66,13 @@ Its children are altered so that their parent becomes the parent of the deleted 
 
 ## The sourceInfo field
 
-This is used to provide source or provenance information for newly added taxa.
+This is used to provide source or provenance information for newly added taxa.  When a taxon is being added, **under no circumstances should this field be left empty.**
+* This should be a reference to an accession in an established taxonomic database.
+* If no such reference is available, it should be a reference to a published description of the taxon in question.
+* If no such reference is available, it should be the DOI for the article reporting the study, assuming it explains the new name (and it should!).
+* If there is no DOI for the article, use the best (most stable) possible URL for the article you can get ahold of.
 
+Examples
 * ncbi:1234  - the taxon comes from record 1234 of the NCBI taxonomy
 * gbif:1234  - the taxon comes from record 1234 of the GBIF taxonomy
 * IF:1234  - Index Fungorum

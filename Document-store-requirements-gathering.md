@@ -13,7 +13,7 @@
 
 ### Hosting (production instance) potential requirements
 
-1. Objects must be accessible in 'raw' mode even when there are no opentree-managed servers running.  (That is, everyone on the opentree project can disappear or become delinquent or broke, and the wider world will still be able to access or fork the content; and also change the content (as hosted), if there is a cooperating party with sufficient privileges.
+1. Survivability: Objects must be accessible in 'raw' mode even when there are no opentree-managed servers running.  (That is, everyone on the opentree project can disappear or become delinquent or broke, and the wider world will still be able to access or fork the content; and also change the content (as hosted), if there is a cooperating party with sufficient privileges.
 1. 'Raw' mode should have high availability, high bandwidth, low latency
 1. Plan needs to be in place for contingency of destitution (e.g., 'raw' service could be no-cost)
 1. Plan needs to be in place in case of problem with hosting service: if it ends operation, changes incompatibly, changes price so that service becomes unaffordable, or quality degrades to an unacceptable level

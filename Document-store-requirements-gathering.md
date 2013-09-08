@@ -1,6 +1,6 @@
 ### Software (any replicate) potential requirements
 
-1. Must host up to 20000 (?) mutable objects ranging in size up to 100 Mbyte (?) (when uncompressed).  (currently about 3000, we know of about 8000 studies out there.  current largest is 32M)
+1. Must be able to host at least 20000 (?) mutable objects ranging in size up to 100 Mbyte (when uncompressed) (? we talked about carving up big objects).  (currently about 3000, we know of about 8000 studies out there.  current largest is 32M?)
 1. Among these objects (perhaps exclusively?) are study-objects (currently represented as NexSON files = Badgerfish applied to NeXML).
 1. Study-object format should be documented and extensible, and should retain backward compatibility
 1. Must have basic version control features: past versions of each object; commits (change sets) and commit messages; committer identification and timestamps; commit tags.

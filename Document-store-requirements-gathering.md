@@ -17,3 +17,6 @@
 1. 'Raw' mode should have high availability, high bandwidth, low latency
 1. Plan needs to be in place for contingency of destitution (e.g., 'raw' service could be no-cost)
 1. Plan needs to be in place in case of problem with hosting service: if it ends operation, changes incompatibly, changes price so that service becomes unaffordable, or quality degrades to an unacceptable level
+* Authentication - how will users/curators identify themselves?
+* How does the datastore integrate with the OTOL backup strategy?
+* How will updates to the production system be deployed?

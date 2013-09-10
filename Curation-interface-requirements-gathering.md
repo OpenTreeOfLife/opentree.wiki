@@ -10,15 +10,14 @@ List of features required for data curation interface, divided into those alread
     1. labels: Allow curators to tag studies with free text labels
 1. Viewing / searching studies
     1. List all studies
-    1. View uploaded trees
+    1. View data for any study, including visualization of uploaded trees
     1. Search studies by various metadata: this currently includes citation information, curator, year, date uploaded, focal clade, list of any / all OTUs 
 
 ### New features not present in Phylografter
-1. ability to delete a tree
-1. validation of uploaded files for compatibility with opentree data sharing requirements
-1. re-root trees visually
-1. write changes to nexson file store
-1. read files from nexson file store
-1. better connection to TNRS
-1. single sign-on with opentree webapp and other tools
-1. list status of studies w.r.t. incorporation in synthetic tree
+1. Ability to delete a tree
+1. Validation of uploaded files: user can upload a file and check for compatibility with opentree data sharing requirements. Should accept nexml, nexus, phyml at minimum. 
+1. Re-root trees in visual editor
+1. Read and write changes to nexson file store: the curation tool needs to write to the main document store and also read in from document store. 
+1. TNRS: some taxa mapping is currently being done in treemachine, and it should all be happening in the curation interface
+1. Single sign-on: users should be able to use a single login with all opentree tools; also allows us to show activity across tools
+1. Status list: show the list studies w.r.t. incorporation in synthetic tree. See [mockup1](https://nescent.mybalsamiq.com/projects/opentreeoflife/Study%20status) and [mockup2](https://nescent.mybalsamiq.com/projects/opentreeoflife/Study%20status%202).

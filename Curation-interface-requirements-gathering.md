@@ -4,7 +4,7 @@ List of features required for data curation interface, divided into those alread
 1. Curating studies:
     1. Citation information: Users can enter citation information or enter a DOI and have citation information parsed from the DOI
     1. Import study from treebase: Users can import directly from TreeBASE by entering a TreeBASE ID or by uploading a NeXML file.
-    1. Define ingroup/ focal clade visually
+    1. Define ingroup/ focal clade visually: this is the clade of interest for the study. This may include the entire ingroup (default?), or only a portion of the ingroup. 
     1. interface for mapping tree labels to names in OTT
     1. Allow users to create an account / login in order to add or modify study data. 
     1. labels: Allow curators to tag studies with free text labels

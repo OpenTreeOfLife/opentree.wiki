@@ -113,4 +113,4 @@ explanation of the name.
 
 <a name="modifying_ott_locally"/>
 ## Modifying a patch file on your local machine
-Instructions for this coming soon. To start, you can read up on 
+Instructions for this coming soon. Reading up on git and github would be a good place to start. 

@@ -1,14 +1,13 @@
-The purpose of the patch facility is to permit custom additions and repairs
-to the [[Open Tree Taxonomy]] (OTT).
+The patch facility permits custom additions and repairs
+to the [[Open Tree Taxonomy]] (OTT). 
 
-This is not a very tasteful or flexible notation; that it why this is the _interim_ patch feature, not the patch feature.  We hope that this mechanism will be replaced with something better in the future.
+[Introduction to patch files](#intro_patch_files)  
+[Modifying OTT](#adding_editing_taxa)  
+[Format of the patch files](#patch_file_format)  
+[Modifying OTT on your own machine](#modifying_ott_locally)  
 
-In the process of constructing a new version of the taxonomy (OTT), patches are applied after
-the source taxonomies (NCBI, GBIF, ...) are algorithmically combined,
-but before OTT identifiers are assigned (or reassigned) to taxa.
-Patches can therefore refer to parts of any of the input taxonomies,
-or to details of the way in which they were combined.
-
+<a name="intro_patch_files"/>
+## Introduction to patch files
 Patches reside in a series of patch files, which are kept in the
 'opentree' git repository (see
 <https://github.com/OpenTreeOfLife/opentree/tree/master/smasher/edits> ).
@@ -16,29 +15,50 @@ The order in which the patch files are processed is not defined, but
 within each patch file the patches are processed in order from top to
 bottom.
 
-Each patch file is a plain (UTF-8) text file containing a tab-delimited table.  Blank rows and rows beginning with '#' are ignored.
+In the process of constructing a new version of the taxonomy (OTT), patches are applied after
+the source taxonomies (NCBI, GBIF, ...) are algorithmically combined,
+but before OTT identifiers are assigned (or reassigned) to taxa.
+Patches can therefore refer to parts of any of the input taxonomies,
+or to details of the way in which they were combined.
 
-Please make liberal use of comment lines '#' to explain the reason for the change.
+<a name="adding_editing_taxa"/>
+## Adding / editing taxa in OTT
+In order to add / modify taxa in OTT, you must add the required operation to a text file (a _patch file_) that gets processed at the end of OTT assembly. The simplest way to modify a patch file is directly on github.com (i.e. this site). There are instructions at the bottom of this page for [editing the files locally and uploading to github](#modifying_ott_locally) . 
+
+1. Log into GitHub (you will need an account if you don't already have one).
+1. Click on one of the files in the [list of patch files](https://github.com/OpenTreeOfLife/opentree/tree/master/smasher/edits). Use unclassified-edits.txt unless your edits fit into one of the other categories. If you want to create a new file, you will have to look at the instructions for working locally.
+1. Click the **Edit** button near the top of the file. If it is greyed out, you probably aren't logged in. 
+1. Add a new line to the file for every change that you want to make. Each line contains six columns,  separated by tabs (not spaces!). The [format](#patch_file_format) section describes what should go in each column. 
+1. Add one or more comments lines (lines that start with #) to document why you are making the change. 
+1. Click the green **Commit changes** button at the bottom to save your changes. You can add an optional message describing the change (and it is a good idea to do so!). 
+
+<a name="patch_file_format"/>
+## Format of the patch file
+This is not a very tasteful or flexible notation; that it why this is the _interim_ patch feature, not the patch feature.  We hope that this mechanism will be replaced with something better in the future.
+
+Each patch file is a plain (UTF-8) text file containing a tab-delimited table.  Blank rows and rows beginning with '#' are ignored. Please make liberal use of comment lines '#' to explain the reason for the change.
 
 The columns of a patch file are as follows
 
-* command - what kind of operation to perform (see below)
+* command - what kind of operation to perform (includes [add](#add_command), [synonym](#synonym_command), [move](#move_command), [prune](#prune_command) and [elide](#elide_command))
 * name1  - the name of a taxon (call it taxon1)
 * rank	 - rank to be associated with taxon1
 * name2	 - the name of another taxon (call it taxon2)
 * context - the name of a taxon that is an ancestor of taxon1 and taxon2 (for homonym disambiguation)
-* sourceInfo - abbreviated information about the source of this taxon, see below
+* sourceInfo - abbreviated information about the source of this taxon, [see below](#sourceInfo)
 
 If neither name1 nor name2 is a homonym (of some other name) then context can be 'life'. Otherwise context should be some non-homonym name with the property that the taxon it names has at most one descendant named name1 (or name2).
 
 The commands are:
 
+<a name="add_command"/>
 ### add - taxon1 is a (probably new) child of taxon2
 
 * taxon2 should already exist in the taxonomy.
 * If taxon1 already exists, no action is taken.  The command is flagged as an error if taxon1's parent is other than taxon2, or if its rank is not as given.
 * Otherwise taxon1 is added to the taxonomy as a child of taxon2, with the specified rank.
 
+<a name="synonym_command"/>
 ### synonym - name1 is a name for taxon2
 
 * taxon2 should already exist in the taxonomy.
@@ -46,17 +66,20 @@ The commands are:
 * Otherwise name1 is added as a name for taxon2 (i.e. a synonym of name2).
 * The rank field should be blank.
 
+<a name="move_command"/>
 ### move - change taxon1's parent
 
 * taxon1 and taxon2 should already exist.
 * taxon2 is made to be the parent of taxon1.
 * The rank of taxon1 is made to be as specified.
 
+<a name="prune_command"/>
 ### prune - delete a taxon and its descendants
 
 * taxon1 should exist; if it doesn't no action is taken.
 * name2 should be blank.
 
+<a name="elide_command"/>
 ### elide - delete a taxon but not its descendants
 
 Its children are altered so that their parent becomes the parent of the deleted taxon.
@@ -64,9 +87,10 @@ Its children are altered so that their parent becomes the parent of the deleted 
 * taxon1 should exist; if it doesn't no action is taken.
 * name2 should be blank.
 
-## The sourceInfo field
+<a name="sourceInfo"/>
+### sourceInfo field
 
-This is used to provide source or provenance information for newly added taxa.  When a taxon is being added, **under no circumstances should this field be left empty.**
+This is used to provide source or provenance information for newly added taxa. If you are adding a new taxon, **under no circumstances should this field be left empty.**
 * This should be a reference to an accession in an established taxonomic database.
 * If no such reference is available, it should be a reference to a published description of the taxon in question.
 * If no such reference is available, it should be the DOI for the article reporting the study, assuming it explains the new name (and it should!).
@@ -85,3 +109,6 @@ the 'opentree' issue tracker
 <https://github.com/OpenTreeOfLife/opentree/issues>.
 Absent any other kind of provenance, simply provide a URL that goes to an 
 explanation of the name.
+
+<a name="modifying_ott_locally"/>
+## Modifying a patch file on your local machine

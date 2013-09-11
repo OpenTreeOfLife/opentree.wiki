@@ -26,7 +26,7 @@ or to details of the way in which they were combined.
 In order to add / modify taxa in OTT, you must add the required operation to a text file (a _patch file_) that gets processed at the end of OTT assembly. The simplest way to modify a patch file is directly on github.com (i.e. this site). There are instructions at the bottom of this page for [editing the files locally and uploading to github](#modifying_ott_locally) . 
 
 1. Log into GitHub (you will need an account if you don't already have one).
-1. Click on one of the files in the [list of patch files](https://github.com/OpenTreeOfLife/opentree/tree/master/smasher/edits). Use unclassified-edits.txt unless your edits fit into one of the other categories. If you want to create a new file, you will have to look at the instructions for working locally.
+1. Click on one of the files in the [list of patch files](https://github.com/OpenTreeOfLife/opentree/tree/master/smasher/edits). Use [ott_edits.txt](https://github.com/OpenTreeOfLife/opentree/blob/master/smasher/edits/ott_edits.txt) unless your changes fit into one of the other categories. If you want to create a new file, you will have to look at the instructions for working locally.
 1. Click the **Edit** button near the top of the file. If it is greyed out, you probably aren't logged in. 
 1. Add a new line to the file for every change that you want to make. Each line contains six columns,  separated by tabs (not spaces!). The [format](#patch_file_format) section describes what should go in each column. 
 1. Add one or more comments lines (lines that start with #) to document why you are making the change. 

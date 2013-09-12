@@ -113,4 +113,7 @@ explanation of the name.
 
 <a name="modifying_ott_locally"/>
 ## Modifying a patch file on your local machine
-Instructions for this coming soon. Reading up on git and github would be a good place to start. 
+Instructions for this coming soon. Reading up on git would be a good place to start. Here are a few places to start:
+* http://git-scm.com/documentation
+* http://www.sbf5.com/~cduan/technical/git/
+*  

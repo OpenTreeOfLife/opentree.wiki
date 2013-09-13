@@ -32,14 +32,17 @@ very difficult for new users. Key issues include:
   appear? and to whom?)_
 * prescribed sequence of operations is not obvious
 
-Experienced users consider study submission to be a one-time task, as
+Some users recommended GenBank as an example of a better first-time
+experience. 
+
+Experienced users consider study submission to be a **one-time task**, as
 opposed to one that needs repeated sessions. But most felt that a
 first-time or occasional user might need to return to the tool more than
 once, as they gather required data or groom trees for re-submission. In
 addition, OTU mapping for large studies will likely require multiple
 sessions.
 
-One use case that involves multiple sessions is when a curator is handling
+One use case that involves **multiple sessions** is when a curator is handling
 a submission, but they're asking for data from the study's author. This
 typically takes a few rounds, during which the study will be in an
 incomplete state. (This would be reflected in the quality / fitness
@@ -224,6 +227,9 @@ original tree, or the version imported from TreeBASE.
 Some users see **in-group selection** as problematic in itself, because of
 its wider implications. 
 
+Some users could really use **bulk uploading** of tree files, eg, a microbe
+study might have thousands of trees.
+
 While the **tagging tools** are generally used, the current UI for this is
 tricky, particularly the requirement to press the Enter key to accept each
 tag. This has resulted in lots of lost work when tags have been typed into
@@ -234,6 +240,13 @@ much data**. We should carefully evaluate everything we're asking for:
 * Is this truly useful and necessary? (eg, nucleotide data)
 * Can it lead to a "wild goose chase"? (eg, chasing down the email address
   for a minor contributor)
+
+Some users have asked for additional **kinds of submission** in
+phylografter:
+* molecular phylogeny
+* morphological characteristics
+* taxonomy
+* other?
 
 
 ### USING OTHER TOOLS
@@ -320,6 +333,3 @@ metrics include:
 * mapped taxa 
 * resolved nodes
 * general contributions / activity
-
-
---

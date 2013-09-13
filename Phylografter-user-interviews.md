@@ -1,4 +1,4 @@
-_Sep 12, 2013, Jim Allman <jim@ibang.com>_
+_Sep 12, 2013 -- Jim Allman <jim@ibang.com>_
 
 This is a summary of interviews with five of the principal users of
 phylografter (listed with their respective taxonomic areas):
@@ -28,8 +28,8 @@ phylografter tool and possible replacements with similar functionality.
 Experienced phylografter users can work quickly, but the learning curve is
 very difficult for new users. Key issues include:
     * general confusion about tasks and outcomes
-    * some input fields are confusing (where will this information
-      appear? and to whom?)
+    * some input fields are confusing _(Where will this information
+      appear? and to whom?)_
     * prescribed sequence of operations is not obvious
 
 Experienced users consider study submission to be a one-time task, as
@@ -89,10 +89,28 @@ Tutorials
 * Easy/minimal version is most important
 * More advanced example, or just a link to help pages?
 
+There's also a user-generated guide for contributors that we might
+formalize or share more widely.
+
 All users were interested in our notion of an ever-present "fitness" or
 quality indicator for the current study.
 
 Easy "embargo" features for pre-publication data, and a simple publication trigger.
+
+As often happens, users have hinted at useful features in the way that
+they've used free-form tags on studies. Common practices so far suggest a
+few tools that might be formalized in the UI:
+* marking a tree or study for deletion
+* marking a tree as "synthesis-worthy"
+* indicating that a tree's OTUs are fully mapped
+
+One user suggested that TreeBASE import should incorporate gene trees "to
+show multiple resolutions of the focal group."
+
+Users are definitely using the search-for-clade and search-for-species
+tools. One request is to add search-for-loci, using barcode or ITI markers.
+(Could these be indexed from trees or other data files? Or would this
+require additional input from the submitter?)
 
 
 ## ROLES & PERMISSIONS
@@ -110,6 +128,32 @@ While volunteer effort is appreciated, the concensus is that the most
 qualified curator/editor for any study is an author.
 
 
+## PRIVACY & OWNERSHIP OF DATA
+
+Users pointed out situations in which study data should be private
+(pre-publication, testing, exploration, unfinished trees). This is clearly
+something we should provide. It might be desirable to restrict unfinished
+trees within a public study, but it's probably just as easy to validate the
+tree prior to accepting it into synthesis.
+
+There should also be a clear indication of the private/public status of any
+study, so that an editor knows the visibility and consequences of what
+they're doing.
+
+Users have different views of "ownership" of study data, with some wanting
+the submitter (owner) to have exclusive control of their studies. Others
+are quite comfortable with the idea of collaborative curation, with
+possible exceptions for critical data like tree structure. As a compromise,
+there was some interest in the idea of "forking" a study, but only if we
+can clearly indicate who's doing what.
+
+Regarding pre-published data, one user felt that we could probably make
+this study data visible, pointing to GenBank's policy on early release. 
+
+She pointed out that all these issues hinge on one over-arching question
+for submitters: _What's your motive? To share, or to publish?_
+
+
 
 ## PAIN POINTS
 
@@ -123,6 +167,24 @@ bottleneck in the submission process. One suggested fix is to provide
 tentative mapping, ie, "pending" submissions whose OTU mapping will
 periodically be tested against the latest taxonomies. It would also be
 great to incorporate new-taxon requests inline in phylografter.
+
+Unrooted trees sometimes require a lot of extra grooming. They also present
+a dilemma, particularly in microbe studies where any root would be an
+arbitrary choice. These users suggested that it would be preferable to
+submit (legitimately) unrooted trees for synthesis as-is, so that other
+sources can suggest the proper orientation/placement of the tree.
+
+When importing data from TreeBASE, phylografter currently imposes a strict
+order of operations. Any deviation from this order means starting over or
+repeating lots of steps manually.
+
+Branch lengths are problematic in a couple of ways. It's not always clear
+whether/how their meaning will be used, so users will sometimes omit this
+information. Also, trees that are imported from TreeBASE sometimes have
+branch-length information stripped (due to TreeBASE's submission
+requirements), so it's not clear whether a phylografter user should
+describe the meaningful branch lengths in the original tree, or the version
+imported from TreeBASE.
 
 
 
@@ -172,11 +234,25 @@ system, see the relative status / quality of each, and help someone to see
 if a study is already in the works (to avoid duplication of effort). It's
 not clear whether the status app should also show private studies.
 
+Users generally hate repetition, and are interested in any tool that
+prevents it. One request was for automatic import whenever data is
+submitted to TreeBASE (or even Dryad), perhaps enabled by an opt-in (or
+opt-out?) checkbox in those sites.
+
 
 ## COMMUNITY OF PRACTICE
 
 We should consider helping new curators to learn from those with more
 experience, and for all to benefit from lessons learned and best practices.
+
+* useful names for trees and studies
+* the intent and visibility of tags
+* best use of comments
+* how to handle common problems
+
+More widely, we might promote best practices for preparing trees for easier
+import. For example, naming (or somehow marking) terminal taxa with a
+GenBank accession number or other ID should make OTU mapping easy.
 
 This might also involve rewarding good work with increased visibility in
 the system, perhaps using a "leader board" or highlighting exemplary
@@ -186,3 +262,4 @@ rewarding the real work being done here and encouraging more.
 
 
 --
+

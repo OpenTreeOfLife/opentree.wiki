@@ -8,6 +8,10 @@ Following is the very limited format for taxonomy source files.  Each
 source taxonomy (NCBI, GBIF, ...) has its own script that converts its
 native format into this format.
 
+There should be one directory per taxonomy; the directory should be named descriptively.  The contents of the directory are files with fixed names.  Example: mycobank/taxonomy.tsv, mycobank/synonyms.tsv.
+
+File taxonomy.tsv:
+
 Four columns, each column followed by tab - vertical bar - tab.
 
 There should be a header row, which looks like:
@@ -31,7 +35,7 @@ Example (from NCBI):
 
 ## Synonyms
 
-Usually there are synonyms.  These go into a second file.  This file should have a header row (although currently the code doesn't handle a header row; I will fix this).  Thereafter there are four columns:
+Usually there are synonyms.  These go into a second file, synonyms.tsv.  This file should have a header row (although currently the code doesn't handle a header row; I will fix this).  Thereafter there are four columns:
 
 Column 1: identifier - the id for the taxon (from the other file) that
 this synonym resolves to
@@ -50,6 +54,8 @@ Example from NCBI:
 
 
 ## Issues
+
+Each taxonomy has overall metadata.  This should be placed in a file as well, but currently is not.  I don't know what format to use (TSV, JSON, etc.).
 
 Some taxonomies use accession ids that are not integers.  This is a
 problem because the code currently assumes the ids are integers.  This

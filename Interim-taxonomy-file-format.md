@@ -22,7 +22,7 @@ Column 2: parent taxon identifier, or the empty string if there is no parent.
 
 Column 3: name - arbitrary text for the taxon name; not necessarily unique within the file.
 
-Column 4: rank, e.g. species, family, class.  If no rank is assigned, or the rank is unknown, put "no rank".
+Column 4: rank, e.g. species, family, class.  Should be all lower case.  If no rank is assigned, or the rank is unknown, put "no rank".
 
 Example (from NCBI):
 

@@ -10,7 +10,7 @@ to the [[Open Tree Taxonomy]] (OTT).
 ## Introduction to patch files
 Patches reside in a series of patch files, which are kept in the
 'opentree' git repository (see
-<https://github.com/OpenTreeOfLife/opentree/tree/master/smasher/edits> ).
+<https://github.com/OpenTreeOfLife/opentree/tree/master/smasher/feed/ott/edits> ).
 The order in which the patch files are processed is not defined, but
 within each patch file the patches are processed in order from top to
 bottom.
@@ -24,6 +24,8 @@ or to details of the way in which they were combined.
 <a name="adding_editing_taxa"/>
 ## Adding / editing taxa in OTT
 In order to add / modify taxa in OTT, you must add the required operation to a text file (a _patch file_) that gets processed at the end of OTT assembly. The simplest way to modify a patch file is directly on github.com (i.e. this site). There are instructions at the bottom of this page for [editing the files locally and uploading to github](#modifying_ott_locally) . 
+
+Names of patch files should end in '.tsv' (for tab-separated values).
 
 1. If you don't already have one, create a GitHub account: use the green _Sign up_ button on the top right. There are more [instructions](https://help.github.com/articles/signing-up-for-a-new-github-account) if you need them). You will also need to ask Rick, Karen, Mark or Stephen to add you to the OpenTreeOfLife organization in order to edit files - just send us your github username. 
 1. Log into GitHub. 

@@ -32,11 +32,21 @@ TODO
 
 ### Fetching a study (public view)
 
-TODO
+_Is this what an anonymous visitor (or anyone by the submitter) sees?_
+
+```bash
+# retrieving study 10 as JSON (TODO: retrieves from public branch only?)
+curl http://dev.opentreeoflife.org/api/api/study/10.json
+```
 
 ### Fetching a work-in-progress (WIP) study
 
-TODO
+_Is this what a study's submitter sees? Can they choose to get the public version?_
+
+```bash
+# retrieving study 10 as a logged-in curator (TODO: tries to retrieve from WIP branch)
+curl -H "Authorization: token abc123def456" http://dev.opentreeoflife.org/api/api/study/10.json
+```
 
 ### Submitting changes to a study
 
@@ -45,4 +55,3 @@ TODO
 ### Deleting a study
 
 TODO
-

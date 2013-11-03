@@ -13,7 +13,36 @@ curl -u "jimallman" https://api.github.com/authorizations
 # ...or the email for your Github account
 curl -u "jim@ibang.com" https://api.github.com/authorizations
 ```
-Either option should prompt for your Github password, then return a JSON structure with your tokens, organized by registered application.
+Either option should prompt for your Github password, then return a JSON structure with your tokens, organized by registered application. You should be able to use any valid token (from any app) with the ```public_repo``` scope.
 
 Here are other tips on managing auth tokens programmatically: http://developer.github.com/v3/oauth/#get-or-create-an-authorization-for-a-specific-app
+
+
+### Listing all available studies
+
+TODO
+
+### Listing your own studies (as a curator) and their status
+
+TODO
+
+### Searching for studies
+
+TODO
+
+### Fetching a study (public view)
+
+TODO
+
+### Fetching a work-in-progress (WIP) study
+
+TODO
+
+### Submitting changes to a study
+
+TODO
+
+### Deleting a study
+
+TODO
 

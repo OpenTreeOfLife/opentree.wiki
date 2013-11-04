@@ -23,17 +23,40 @@ Either option should prompt for your Github password, then return a JSON structu
 Here are other tips on managing auth tokens programmatically: http://developer.github.com/v3/oauth/#get-or-create-an-authorization-for-a-specific-app
 
 
-### Listing all available studies
+### Listing available studies
 
-TODO
+```
+# By convention, this might be the default view for a "collection" URL:
+curl https://dev.opentreeoflife.org/api/api/study
 
-### Listing your own studies (as a curator) and their status
+# ...or possibly shunted from there (if using GET) to the plural form:
+curl https://dev.opentreeoflife.org/api/api/studies
+```
 
-TODO
+### Searching, filtering, sorting, paginating studies
 
-### Searching for studies
+```
+# Add searching, sorting, pagination, filters on the query string
+curl https://dev.opentreeoflife.org/api/api/studies?q=mammal&sort=status,-date&page=3&filter=state-draft
+```
 
-TODO
+### Listing your own studies (as a curator), sorted by status
+
+This is the default __dashboard__ view for a logged-in curator. Of course it's just a special case of the filtered list above.
+```
+# the curator's "dashboard" is just a preset filter
+curl https://dev.opentreeoflife.org/api/api/studies?q=jimallman&sort=-status,-date&page=1&filter=state-draft
+```
+This and other "canned" views might have friendlier URLs:
+```
+curl https://dev.opentreeoflife.org/api/api/studies/dashboard
+
+curl https://dev.opentreeoflife.org/api/api/studies/draft
+
+curl https://dev.opentreeoflife.org/api/api/studies/published
+
+curl https://dev.opentreeoflife.org/api/api/studies/latest
+```
 
 ### Fetching a study (public view)
 

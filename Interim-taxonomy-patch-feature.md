@@ -47,7 +47,7 @@ The columns of a patch file are as follows
 * name1  - the name of a taxon (call it taxon1)
 * rank	 - rank to be associated with taxon1
 * name2	 - the name of another taxon (call it taxon2)
-* context - the name of a taxon that is an ancestor of taxon1 and taxon2 (for homonym disambiguation)
+* context - the name of a taxon that is an ancestor of taxon1 and taxon2 (for homonym disambiguation) - typically this can be at the kingdom level since names are usually unique within any particular code (not always though)
 * sourceInfo - abbreviated information about the source of this taxon, [see below](#sourceInfo)
 
 If neither name1 nor name2 is a homonym (of some other name) then context can be 'life'. Otherwise context should be some non-homonym name with the property that the taxon it names has at most one descendant named name1 (or name2).

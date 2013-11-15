@@ -94,10 +94,12 @@ Its children are altered so that their parent becomes the parent of the deleted 
 ### sourceInfo field
 
 This is used to provide source or provenance information for newly added taxa. If you are adding a new taxon, **under no circumstances should this field be left empty.**
+* The value should be either a [URI](https://tools.ietf.org/html/rfc3986) or a [CURIE](http://www.w3.org/TR/curie/).
 * This should be a reference to an accession in an established taxonomic database.
 * If no such reference is available, it should be a reference to a published description of the taxon in question.
 * If no such reference is available, it should be the DOI for the article reporting the study, assuming it explains the new name (and it should!).
 * If there is no DOI for the article, use the best (most stable) possible URL for the article you can get ahold of.
+* If there is no provenance other than that it's your own unpublished opinion, put your ORCID.
 
 Examples
 * ncbi:1234  - the taxon comes from record 1234 of the NCBI taxonomy
@@ -105,7 +107,8 @@ Examples
 * IF:1234  - Index Fungorum
 * MB:1234  - Mycobank
 * http://dx.doi.org/10.12345  - see published article
-* http:...  - any other URL
+* http://books.google.com/books?isbn=0643099298   - book
+* http://orcid.org/0000-0001-7694-8250  - personal identifier
 
 The system currently (Sept 2013) knows about the above four databases (ncbi: gbif: IF: MB:).  Other source prefixes can be added on request.  Submit the request as an issue in 
 the 'opentree' issue tracker

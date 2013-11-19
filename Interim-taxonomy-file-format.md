@@ -10,6 +10,12 @@ native format into this format.
 
 There should be one directory per taxonomy; the directory should be named descriptively.  The contents of the directory are files with fixed names.  Example: mycobank/taxonomy.tsv, mycobank/synonyms.tsv.
 
+## Character encoding
+
+All files should use the UTF-8 character encoding.  Native taxonomy files often use some other encoding, so conversion might be necessary.  Some aggregated taxonomies on the web have gotten this wrong and are a mess of mixed encodings and spurious re-encodings.
+
+## Taxonomy
+
 File taxonomy.tsv:
 
 Four columns, each column followed by tab - vertical bar - tab.

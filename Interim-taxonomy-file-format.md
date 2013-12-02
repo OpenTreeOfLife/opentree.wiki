@@ -22,7 +22,7 @@ Four columns, each column followed by tab - vertical bar - tab.
 
 There should be a header row, which looks like:
 
-uid	|	parent_uid	|	name	|	rank	|	
+    uid	|	parent_uid	|	name	|	rank	|	
 
 Followed by one row per taxon.
 
@@ -36,17 +36,21 @@ Column 4: rank, e.g. species, family, class.  Should be all lower case.  If no r
 
 Example (from NCBI):
 
-5157	|	1028423	|	Ceratocystis	|	genus	|	
-5156	|	91171	|	Gondwanamyces proteae	|	species	|	
+        5157	|	1028423	|	Ceratocystis	|	genus	|	
+        5156	|	91171	|	Gondwanamyces proteae	|	species	|	
 
 ## Synonyms
 
-Usually there are synonyms.  These go into a second file, synonyms.tsv.  This file should have a header row (although currently the code doesn't handle a header row; I will fix this).  Thereafter there are four columns:
+Usually there are synonyms.  These go into a second file, synonyms.tsv.  This file should have a header row
 
-Column 1: identifier - the id for the taxon (from the other file) that
+        uid	|	parent_uid	|	name	|	rank	|	
+
+Thereafter there are four columns:
+
+Column 1: uid - the id for the taxon (from the taxonomy file) that
 this synonym resolves to
 
-Column 2: synonym - the synonymic taxon name
+Column 2: name - the synonymic taxon name
 
 Column 3: type - typically will be 'synonym' but could be any of the
 NCBI synonym types (authority, common name, etc.)
@@ -56,7 +60,7 @@ and is ignored by taxonomy synthesis.
 
 Example from NCBI:
 
-89373	|	Flexibacteraceae	|	synonym	|	|	
+        89373	|	Flexibacteraceae	|	synonym	|	|	
 
 
 ## Issues

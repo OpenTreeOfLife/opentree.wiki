@@ -9,7 +9,7 @@ The taxonomy is a merge of [SILVA](http://www.arb-silva.de/), [NCBI/Genbank Taxo
 * Incorporates SILVA (minus plants, animals, fungi) and the taxonomy from [study 713](http://reelab.net/phylografter/study/view/713)
 * Incorporates patches from the [[Interim taxonomy patch feature]]
 * More thorough synonym processing
-* The deprecated.tsv file has a column providing a replacement ID for cases where a newly known synonym caused two ids to merge
+* The deprecated.tsv file has a column providing a replacement ID for cases where a newly known synonym caused an ID to be deprecated
 * Updated to latest version of NCBI taxonomy (GBIF hasn't released a new version yet)
 
 ## Version 2.1 release notes

@@ -2,7 +2,15 @@ This page describes the taxonomy used by the Open Tree of Life project.
 
 Some of us were not fond of the name "OTToL," so I'm using a new acronym "OTT" (Open Tree taxonomy), but it's the same idea.
 
-The taxonomy is a merge of the [NCBI/Genbank Taxonomy](https://www.ncbi.nlm.nih.gov/taxonomy) and the [GBIF "nub" taxonomy](http://ecat-dev.gbif.org/about/nub/). There is a list of requirements for potential new inputs into OTT, see below.
+The taxonomy is a merge of [SILVA](http://www.arb-silva.de/), [NCBI/Genbank Taxonomy](https://www.ncbi.nlm.nih.gov/taxonomy), and the [GBIF "nub" taxonomy](http://ecat-dev.gbif.org/about/nub/). There is a list of requirements for potential new inputs into OTT, see below.
+
+## Version 2.3 release notes
+
+* Incorporates SILVA (minus plants, animals, fungi) and the taxonomy from [study 713](http://reelab.net/phylografter/study/view/713)
+* Incorporates patches from the [[Interim taxonomy patch feature]]
+* More thorough synonym processing
+* The deprecated.tsv file has a column providing a replacement ID for cases where a newly known synonym caused two ids to merge
+* Updated to latest version of NCBI taxonomy (GBIF hasn't released a new version yet)
 
 ## Version 2.1 release notes
 

@@ -4,6 +4,8 @@ Some of us were not fond of the name "OTToL," so I'm using a new acronym "OTT" (
 
 The taxonomy is a merge of [SILVA](http://www.arb-silva.de/), [NCBI/Genbank Taxonomy](https://www.ncbi.nlm.nih.gov/taxonomy), and the [GBIF "nub" taxonomy](http://ecat-dev.gbif.org/about/nub/). There is a list of requirements for potential new inputs into OTT, see below.
 
+[Download location](http://files.opentreeoflife.org/ott/)
+
 ## Version 2.3 release notes
 
 * Incorporates SILVA (minus plants, animals, fungi) and the taxonomy from [study 713](http://reelab.net/phylografter/study/view/713)
@@ -25,8 +27,6 @@ The taxonomy is a merge of [SILVA](http://www.arb-silva.de/), [NCBI/Genbank Taxo
 * Fixed Rhodophyta duplications, Ciliophora mapping error, and various other minor problems
 * Removed dubious IRMNG genera from top level of Metazoa and Plantae
 * Editing system implemented, and used to add a list of about 70 fungal species
-
-[Download location](http://dev.opentreeoflife.org/ott/)
 
 ## Version 2.0 release notes
 

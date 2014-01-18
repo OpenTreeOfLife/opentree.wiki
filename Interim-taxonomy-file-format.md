@@ -8,7 +8,7 @@ Following is the very limited format for taxonomy source files.  Each
 source taxonomy (NCBI, GBIF, ...) has its own script that converts its
 native format into this format.
 
-There should be one directory per taxonomy; the directory should be named descriptively.  The contents of the directory are files with fixed names.  Example: mycobank/taxonomy.tsv, mycobank/synonyms.tsv.
+There should be one directory per taxonomy; the directory should be named descriptively.  The contents of the directory are files with fixed names.  Example: mycobank/taxonomy.tsv, mycobank/synonyms.tsv, mycobank/about.md.
 
 ## Character encoding
 
@@ -39,6 +39,10 @@ Example (from NCBI):
         5157	|	1028423	|	Ceratocystis	|	genus	|	
         5156	|	91171	|	Gondwanamyces proteae	|	species	|	
 
+Optional column:
+
+sourceinfo: a comma-separated list of specifiers, each one either a URL or a CURIE.  If a URL, it should be either a DOI in the form of a URL, or a link to some other source such as a database.  URLs begin 'http://' or 'https://' and DOI URLs begin 'http://dx.doi.org/10.'.  A CURIE is an abbreviated URI using a prefix drawn from a known set, e.g. ncbi:1234 is taxon 1234 in the NCBI taxonomy.  Other prefixes include gbif:, if: (Index Fungorum), mb: (Mycobank). New prefixes can be added but this is a manual process, please request explicitly.
+
 ## Synonyms
 
 Usually there are synonyms.  These go into a second file, synonyms.tsv.  This file should have a header row
@@ -62,16 +66,8 @@ Example from NCBI:
 
         89373	|	Flexibacteraceae	|	synonym	|	|	
 
+## Metadata
 
-## Issues
+Overall metadata for the taxonomy should be placed in a file as well.  The metadata format is still under development, so for now you should create a markdown or plain text file called 'about.md' in the same directory as  taxonomy.tsv and synonyms.tsv files.  The file should give the source of the taxonomy (article or database) and any other descriptive information that's available.  The purpose of the metadata is not just explanatory but also to explain how to check the correctness of the taxonomy against its source and make corrections and other improvements.
 
-Each taxonomy has overall metadata.  This should be placed in a file as well, but currently is not.  I don't know what format to use (TSV, JSON, etc.).
-
-Some taxonomies use accession ids that are not integers.  This is a
-problem because the code currently assumes the ids are integers.  This
-is not an essential assumption, just a performance hack.  It can be
-changed but I haven't changed it yet.
-
-Sometimes it's desirable to include additional information, e.g. for
-GBIF it would be good to know the source taxonomy, or for Silva it
-would be good to know the Genbank/EBI accession id.
+When using information from changing sources (databases) the date or dates of retrieval should be recorded.

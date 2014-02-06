@@ -1,3 +1,5 @@
+!!! Do not edit this page - the content is now maintained in the reference-taxonomy repo wiki
+
 This page describes the taxonomy used by the Open Tree of Life project.
 
 Some of us were not fond of the name "OTToL," so I'm using a new acronym "OTT" (Open Tree taxonomy), but it's the same idea.

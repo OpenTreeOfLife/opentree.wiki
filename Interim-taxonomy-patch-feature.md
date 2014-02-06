@@ -1,3 +1,5 @@
+!!! Page moved to https://github.com/OpenTreeOfLife/reference-taxonomy/wiki/Interim-taxonomy-patch-feature
+
 The patch facility permits custom additions and repairs
 to the [[Open Tree Taxonomy]] (OTT). 
 

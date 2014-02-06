@@ -4,6 +4,5 @@ Welcome to the opentree wiki!
 
 [[Provenance UI thoughts]]
 
-Open Tree Reference Taxonomy
-* https://github.com/OpenTreeOfLife/reference-taxonomy/wiki
-* [[Interim Taxonomy Patch Feature]]
+Open Tree Reference Taxonomy: https://github.com/OpenTreeOfLife/reference-taxonomy/wiki
+

@@ -1,5 +1,7 @@
 **This page is obsolete. It has been moved to, and is now being maintained as part of the [reference-taxonomy wiki](https://github.com/OpenTreeOfLife/reference-taxonomy/wiki/Interim-taxonomy-file-format).** 
 
+***
+
 I didn't invent this format, I inherited it from Stephen, who copied it from NCBI...
 
 A better format to use would be Darwin Core Archive, which is used by GBIF.  TBD.

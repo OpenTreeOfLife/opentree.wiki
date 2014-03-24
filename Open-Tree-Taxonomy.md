@@ -1,4 +1,4 @@
-!!! Do not edit this page - the content is now maintained in the reference-taxonomy repo wiki
+!!! Do not edit this page - the content is now maintained in the [reference-taxonomy repo wiki](https://github.com/OpenTreeOfLife/reference-taxonomy/wiki)
 
 This page describes the taxonomy used by the Open Tree of Life project.
 

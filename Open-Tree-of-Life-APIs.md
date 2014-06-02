@@ -43,8 +43,8 @@ Access to input trees: Code for an API for the OpenTree treestore is in [this Gi
 
 | URL                                     | Verb   | Summary                | Parameters | Notes |
 | ----------------------------------------|--------|------------------------|-------|-------|
-| `/study/{STUDYID}`                 | GET    | Get NexSON for `STUDYID` | | |
-| `/findAllStudies`                  | ????   | Returns study IDs for studies matching query |  ???? | 
+| `/study/{STUDYID}`                  | GET    | Get NexSON for `STUDYID` | | |
+| `/findAllStudies`                   | ????   | Returns study IDs for studies matching query |  ???? | 
 
 
 

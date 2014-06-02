@@ -15,10 +15,10 @@ These methods require OTT (Open Tree Taxonomy) IDs, not names. See [taxonomy met
 * get pruned subtree for taxon list
 * get list of studies in synthetic tree
 
-| URL                                     | Verb   | Summary                | Parameters | Notes |
-| ----------------------------------------|--------|------------------------|-------|
-| `/study/{STUDYID}`                 | GET    | Get NexSON for `STUDYID` | | |
-| `/getDraftTreeForOttolID` | POST | Get subtree descended from internal node | treeID, format, maxDepth, subtreeNodeID | |
+| URL                                 | Verb   | Summary                 | Parameters | Notes |
+| ------------------------------------|--------|-------------------------|------------|-------|
+| `/study/{STUDYID}`                  | GET    | Get NexSON for `STUDYID` |      |     |
+| `/getDraftTreeForOttolID`           | POST   | Get subtree descended from internal node | treeID, format, maxDepth, subtreeNodeID | |
 | `/getSyntheticTree` | POST | ??? | ??? | |
 | `/getSourceTreeIDs` | POST | ??? | ??? | Get list of studies in synthetic tree | |
 
@@ -29,7 +29,7 @@ These methods require OTT (Open Tree Taxonomy) IDs, not names. See [taxonomy met
 * 
 
 | URL                                     | Verb   | Summary                | Parameters | Notes |
-| ----------------------------------------|--------|------------------------|-------|
+| ----------------------------------------|--------|------------------------|-------|------|
 | `/contextQueryForNames` | ??? |  | contextName, idInts, idStrings, includeDubious, names, queryString |
 
 
@@ -42,7 +42,7 @@ Access to input trees: Code for an API for the OpenTree treestore is in [this Gi
 * Get list of input trees for the synthetic tree
 
 | URL                                     | Verb   | Summary                | Parameters | Notes |
-| ----------------------------------------|--------|------------------------|-------|
+| ----------------------------------------|--------|------------------------|-------|-------|
 | `/study/{STUDYID}`                 | GET    | Get NexSON for `STUDYID` | | |
 | `/findAllStudies`                  | ????   | Returns study IDs for studies matching query |  ???? | 
 

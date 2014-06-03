@@ -1,8 +1,8 @@
 The Open Tree of Life APIs include services to access the following types of data:
 
-* **synthetic tree**: the single binary draft tree of life that is a combination of the source trees and the opentree reference taxonomy
-* **taxonomy**: the opentree taxonomy (OTT), as well as lists of synonyms and homonyms
-* **source trees**: organized into studies, where a single study can include multiple trees
+* **[synthetic tree](#synthetic-tree-methods)**: the single binary draft tree of life that is a combination of the source trees and the opentree reference taxonomy
+* **[taxonomy](#taxonomy-methods)**: the opentree taxonomy (OTT), as well as lists of synonyms and homonyms
+* **[source trees](#source-tree-methods)**: organized into studies, where a single study can include multiple trees
 
 The base URL for all services:
 

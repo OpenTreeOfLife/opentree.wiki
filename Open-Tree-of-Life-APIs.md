@@ -4,9 +4,9 @@ The Open Tree of Life APIs include services to access the following types of dat
 * **[taxonomy](#taxonomy-methods)**: the opentree taxonomy (OTT), as well as lists of synonyms and homonyms
 * **[source trees](#source-tree-methods)**: organized into studies, where a single study can include multiple trees
 
-The base URL for all services:
+The base URL for all services (including current API version):
 
-	http://api.opentreeoflife.org
+	http://api.opentreeoflife.org/v1
 
 ## Synthetic tree methods
 These methods require OTT (Open Tree Taxonomy) IDs, not names. See [taxonomy methods](#taxonomy) for getting OTT IDs from names.

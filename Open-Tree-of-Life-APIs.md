@@ -61,8 +61,8 @@ In v1 of the API, this will have the tree specifiers parsed out as { “study”
 ## <a name="taxonomy"></a>Taxonomy methods
 
 
-| URL                                     | Verb   | Summary                | 
-| ----------------------------------------|--------|------------------------|
+| URL                                        | Verb   | Summary                | 
+| -------------------------------------------|--------|------------------------|
 | `/taxomachine/v1/autocompleteBoxQuery` | POST | Returns possible matches for a taxon name | 
 
 ### Get posssible OTT IDs for taxon name
@@ -123,7 +123,9 @@ Returns array of study IDs.
 
     GET     /phylesystem/v1/study
     
-Given a studyID, return the [NexSON](http://purl.org/opentree/nexson) of that study. 
+Given a studyID, return a JSON object. The "data" property of that
+object will hold the [NexSON](http://purl.org/opentree/nexson) of that study. 
+More detailed documentation of the possible arguments and return values are at [phylesystem-api/docs/README.md](https://github.com/OpenTreeOfLife/phylesystem-api/blob/master/docs/README.md#fetch-a-study)
 
 *Example:*
 

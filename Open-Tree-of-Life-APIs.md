@@ -131,3 +131,11 @@ Given a studyID, return the [NexSON](http://purl.org/opentree/nexson) of that st
 
 ### Return the studies that include specific OTT IDs
 
+## Other API docs
+The following links provide information about ongoing development: methods being tested, developed or discussed. 
+
+* [documentation of the datastore API](https://github.com/OpenTreeOfLife/phylesystem-api/blob/master/docs/README.md)
+* [list of neo4j methods](https://github.com/OpenTreeOfLife/opentree/blob/master/neo4j_services_docs.md)
+* [Python library for interacting with OpenTree APIs](https://github.com/OpenTreeOfLife/peyotl)
+
+If you have questions or feedback, leave an [issue on GitHub](https://github.com/OpenTreeOfLife/feedback/issues) or join us on IRC on the #opentreeoflife channel on [Freenode](http://freenode.net/). 

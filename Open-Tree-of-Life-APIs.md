@@ -61,8 +61,8 @@ In v1 of the API, this will have the tree specifiers parsed out as { “study”
 ## <a name="taxonomy"></a>Taxonomy methods
 
 
-| URL                                     | Verb   | Summary                | 
-| ----------------------------------------|--------|------------------------|
+| URL                                        | Verb   | Summary                | 
+| -------------------------------------------|--------|------------------------|
 | `/taxomachine/v1/autocompleteBoxQuery` | POST | Returns possible matches for a taxon name | 
 
 ### Get posssible OTT IDs for taxon name

@@ -131,7 +131,6 @@ More detailed documentation of the possible arguments and return values are at [
 
     curl http://api.opentreeoflife.org/phylesystem/v1/study/pg_719
 
-### Return the studies that include specific OTT IDs
 
 ## Other API docs
 The following links provide information about ongoing development: methods being tested, developed or discussed. 

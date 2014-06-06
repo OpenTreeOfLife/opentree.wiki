@@ -133,7 +133,7 @@ More detailed documentation of the possible arguments and return values are at [
 
 
 ## Other API docs
-The following links provide information about ongoing development: methods being tested, developed or discussed. 
+The following links provide information about ongoing development: methods being tested, developed or discussed.  
 
 * [documentation of the datastore API](https://github.com/OpenTreeOfLife/phylesystem-api/blob/master/docs/README.md)
 * [list of neo4j methods](https://github.com/OpenTreeOfLife/opentree/blob/master/neo4j_services_docs.md)

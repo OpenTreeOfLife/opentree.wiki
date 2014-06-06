@@ -8,6 +8,11 @@ The base URL for all services (including current API version):
 
 	http://api.opentreeoflife.org/v1
 
+## Caveats
+* this is the base list of methods to generate ideas for a September 2014 hackathon. We hope that that event will generate ideas (and code!) for additions and improvement
+* the Open Tree APIs are in heavy development. Future version will certainly add new methods, change method parameters, and change return values, but we aim to maintain documented behaviour of v1 methods.  
+* the JSON return values are not consistent between software components. We are working to standardize on the documented [NexSON](http://purl.org/opentree/nexson) format.  
+
 ## Synthetic tree methods
 These methods require OTT (Open Tree Taxonomy) IDs, not names. See [taxonomy methods](#taxonomy) for getting OTT IDs from names.
 

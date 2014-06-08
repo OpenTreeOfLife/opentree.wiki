@@ -31,7 +31,11 @@ These methods require OTT (Open Tree Taxonomy) IDs, not names. See [taxonomy met
 
     POST    /treemachine/v1/getDraftTreeSubtreeForNodes
 
-Returns a subtree of the synthetic tree with tips corresponding to the set of nodes identified by the query input. Accepts either OTT ids (external use) or treemachine node ids (internal use) as input.
+Returns a JSON object with two properties:
+  * `found_nodes` is a list of node identifiers found, and
+  * `subtree` will hold a Newick representation of the synthetic tree with tips corresponding to the set of nodes identified by the query input. Branch lengths may be arbitrary, and the leaf labels of the tree will be taxonomic names
+
+Accepts either OTT ids (external use) or treemachine node ids (internal use) as input.
 
 Parameter nodeIds = array of node ids
 

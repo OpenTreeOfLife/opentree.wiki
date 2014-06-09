@@ -4,9 +4,9 @@ The Open Tree of Life APIs include services to access the following types of dat
 * **[taxonomy](#taxonomy-methods)**: the opentree taxonomy (OTT), as well as lists of synonyms and homonyms
 * **[source trees](#source-tree-methods)**: organized into studies, where a single study can include multiple trees
 
-The base URL for all services (including current API version):
+The base URL for all services:
 
-	http://api.opentreeoflife.org/v1
+	http://api.opentreeoflife.org/
 
 **Caveats**
 
@@ -14,6 +14,10 @@ The base URL for all services (including current API version):
 * the Open Tree APIs are in heavy development. Future version will certainly add new methods, change method parameters, and change return values, but we aim to maintain documented behaviour of v1 methods.  
 * the JSON return values are not consistent between software components. We are working to standardize on the documented [NexSON](http://purl.org/opentree/nexson) format.  
 * [neo4j](http://neo4j.org) implements POST for some methods that really should be GET.  
+
+**Questions / Comments**
+
+If you have questions, or have a problem with any of these methods, please leave an issue in the [feedback issue tracker](https://github.com/OpenTreeOfLife/feedback/issues). 
 
 ## Synthetic tree methods
 These methods require OTT (Open Tree Taxonomy) IDs, not names. See [taxonomy methods](#taxonomy) for methods to get OTT IDs from names. Detailed descriptions below the summary table. 

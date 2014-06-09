@@ -33,7 +33,7 @@ Returns a subtree from the specified synthetic tree, in the desired format ('new
 
 _**N.B.** The next version of this method will implement a limit on the total number of nodes in the subtree._
 
-Parameter treeID = id of the parent synthetic tree (string)
+Parameter treeID = id of the parent synthetic tree (string); defaults to current synthetic tree
 
 Parameter format = desired format, either "arguson" or "newick" (string)
 

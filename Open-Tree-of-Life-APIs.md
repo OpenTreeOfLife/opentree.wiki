@@ -27,6 +27,24 @@ These methods require OTT (Open Tree Taxonomy) IDs, not names. See [taxonomy met
 
 ### Get complete subtree below node
 
+    POST    /treemachine/v1/getSyntheticTree
+ 
+Returns a subtree from the specified synthetic tree, in the desired format.
+
+_**N.B.** The next version of this method will implement a limit on the total number of nodes in the subtree._
+
+Parameter treeID = id/version of synthetic tree (string)
+
+Parameter format = desired format from 'arguson'|'TODO'|'TODO' (string)
+
+Parameter maxDepth = desired depth of subtree (integer)
+
+Parameter subtreeNodeID = starting/root node for subtree (string)
+
+*Example:*
+
+    $ curl -X POST http://api.opentreeoflife.org/treemachine/v1/getSyntheticTree -H "content-type:application/json" -d '{"treeID":"otol.draft.22", "format":"arguson", "maxDepth":"3", "subtreeNodeID":"3534540"}'
+
 ### Get pruned subtree for taxon list
 
     POST    /treemachine/v1/getDraftTreeSubtreeForNodes

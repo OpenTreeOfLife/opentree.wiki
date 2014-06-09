@@ -143,7 +143,7 @@ Returns array of study IDs.
 
 *Example:*
 
-    $ curl http://api.opentreeoflife.org/phylesystem/v1/study_list  
+    $ curl -L http://api.opentreeoflife.org/phylesystem/v1/study_list  
     
 ### Return a single study
 
@@ -155,7 +155,7 @@ More detailed documentation of the possible arguments and return values are at [
 
 *Example:*
 
-    $ curl http://api.opentreeoflife.org/phylesystem/v1/study/pg_719
+    $ curl -L http://api.opentreeoflife.org/phylesystem/v1/study/pg_719
 
 
 ## Other API docs

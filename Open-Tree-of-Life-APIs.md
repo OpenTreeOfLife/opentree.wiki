@@ -29,17 +29,17 @@ These methods require OTT (Open Tree Taxonomy) IDs, not names. See [taxonomy met
 
     POST    /treemachine/v1/getSyntheticTree
  
-Returns a subtree from the specified synthetic tree, in the desired format.
+Returns a subtree from the specified synthetic tree, in the desired format ('newick' or 'arguson'). If format is "newick" then return JSON will have two fields: "newick" and "treeID". If format = "arguson" then the return object will be the form of JSON expected by the [argus tree viewer](https://github.com/OpenTreeOfLife/opentree/blob/master/argus-json-notes.txt).
 
 _**N.B.** The next version of this method will implement a limit on the total number of nodes in the subtree._
 
-Parameter treeID = id/version of synthetic tree (string)
+Parameter treeID = id of the parent synthetic tree (string)
 
-Parameter format = desired format from 'arguson'|'TODO'|'TODO' (string)
+Parameter format = desired format, either "arguson" or "newick" (string)
 
-Parameter maxDepth = desired depth of subtree (integer)
+Parameter maxDepth = desired depth of subtree, i.e. max number of edges between the leaves and root node. A negative number means no limit will be applied. The default value is 5. (integer)
 
-Parameter subtreeNodeID = starting/root node for subtree (string)
+Parameter subtreeNodeID = starting/root node for returned subtree (string)
 
 *Example:*
 

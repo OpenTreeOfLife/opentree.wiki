@@ -39,11 +39,11 @@ _**N.B.** The next version of this method will implement a limit on the total nu
 
 Parameter treeID = id of the parent synthetic tree (string); defaults to current synthetic tree
 
-Parameter format = desired format, either "arguson" or "newick" (string)
+Parameter format = desired format, either "arguson" or "newick" (string); defaults to arguson
 
 Parameter maxDepth = desired depth of subtree, i.e. max number of edges between the leaves and root node. A negative number means no limit will be applied. The default value is 5. (integer)
 
-Parameter subtreeNodeID = starting/root node for returned subtree (string)
+Parameter subtreeNodeID = starting/root node for returned subtree (string); defaults to root of synthetic tree ('cellular organisms')
 
 *Example:*
 

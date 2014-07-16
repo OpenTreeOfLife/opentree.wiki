@@ -89,17 +89,192 @@ In v1 of the API, this will have the tree specifiers parsed out as { “study”
 
 | URL                                        | Verb   | Summary                | 
 | -------------------------------------------|--------|------------------------|
-| `/taxomachine/v1/autocompleteBoxQuery` | POST | Returns possible matches for a taxon name | 
+| `/taxomachine/v1/contextQueryForNames` | POST | Return matches for taxon names using taxonomic contexts using contexts to disambiguate names |
+| `/taxomachine/v1/getContextForNames` | POST | Infer the taxonomic context for a set of taxon names |
+| `/taxomachine/v1/getContextsJSON` | POST | Return the list of available taxonomic contexts |
+| `/taxomachine/v1/autocompleteBoxQuery` | POST | Return possible matches for a taxon name prefix | 
 
-### Get possible OTT IDs for taxon name
+### Return matches for taxon names using taxonomic contexts (to disambiguate names)
+
+    POST    /taxomachine/v1/contextQueryForNames
+
+Accepts one or more taxonomic names and returns information about potential matches for these names to known taxa in OTT. This service uses taxonomic contexts to disambiguate homonyms and misspelled names. Taxonomic contexts are taxonomically uncontested clades that have been designated for use as contexts. A context may be specified using the ```contextName``` parameter, or if not specified then it will be inferred as the shallowest taxonomic context that contains all the unambiguous names in the input set. A name is considered unambiguous if it is not a synonym and has only one exact match to any taxon name in OTT. Once a context has been identified (either specified or by inference), all taxon name matches will performed only against taxa within that context.
+
+For a list of available taxonomic contexts, see the getContexts service. 
+
+*Example:*
+
+    curl -X POST http://api.opentreeoflife.org/taxomachine/v1/contextQueryForNames -H "content-type:application/json" -d '{"names":["Aster","Symphyotrichum","Erigeron","Campanula","Barnadesia"]}' 
+
+Returns JSON containing search parameters and possible matches to names.
+
+```json
+{
+  "context" : "Asterids",
+  "unmatched_name_ids" : [ ],
+  "governing_code" : "ICBN",
+  "matched_name_ids" : [ "Barnadesia", "Campanula", "Erigeron", "Aster", "Symphyotrichum" ],
+  "unambiguous_name_ids" : [ "Barnadesia", "Campanula", "Erigeron", "Aster", "Symphyotrichum" ],
+  "results" : [ {
+    "id" : "Barnadesia",
+    "matches" : [ {
+      "dubious_name" : false,
+      "is_synonym" : false,
+      "flags" : [ ],
+      "is_perfect_match" : true,
+      "search_string" : "barnadesia",
+      "score" : 1.0,
+      "is_approximate_match" : false,
+      "is_homonym" : false,
+      "matched_ott_id" : 515698,
+      "matched_node_id" : 3216888,
+      "rank" : "",
+      "matched_name" : "Barnadesia",
+      "unique_name" : "Barnadesia",
+      "nomenclature_code" : "ICBN",
+      "synonym_or_homonym_status" : "known",
+      "parent_name" : "Barnadesioideae",
+      "source_name" : "ott"
+    } ]
+  }, {
+    "id" : "Campanula",
+    "matches" : [ {
+      "dubious_name" : false,
+      "is_synonym" : false,
+      "flags" : [ ],
+      "is_perfect_match" : true,
+      "search_string" : "campanula",
+      "score" : 1.0,
+      "is_approximate_match" : false,
+      "is_homonym" : false,
+      "matched_ott_id" : 590452,
+      "matched_node_id" : 3241097,
+      "rank" : "",
+      "matched_name" : "Campanula",
+      "unique_name" : "Campanula",
+      "nomenclature_code" : "ICBN",
+      "synonym_or_homonym_status" : "known",
+      "parent_name" : "Campanulaceae",
+      "source_name" : "ott"
+    } ]
+  }, {
+    "id" : "Aster",
+    "matches" : [ {
+      "dubious_name" : false,
+      "is_synonym" : false,
+      "flags" : [ ],
+      "is_perfect_match" : true,
+      "search_string" : "aster",
+      "score" : 1.0,
+      "is_approximate_match" : false,
+      "is_homonym" : false,
+      "matched_ott_id" : 409712,
+      "matched_node_id" : 3231137,
+      "rank" : "",
+      "matched_name" : "Aster",
+      "unique_name" : "Aster",
+      "nomenclature_code" : "ICBN",
+      "synonym_or_homonym_status" : "known",
+      "parent_name" : "Australasian lineages",
+      "source_name" : "ott"
+    } ]
+  }, {
+    "id" : "Erigeron",
+    "matches" : [ {
+      "dubious_name" : false,
+      "is_synonym" : false,
+      "flags" : [ ],
+      "is_perfect_match" : true,
+      "search_string" : "erigeron",
+      "score" : 1.0,
+      "is_approximate_match" : false,
+      "is_homonym" : false,
+      "matched_ott_id" : 643717,
+      "matched_node_id" : 3233546,
+      "rank" : "",
+      "matched_name" : "Erigeron",
+      "unique_name" : "Erigeron",
+      "nomenclature_code" : "ICBN",
+      "synonym_or_homonym_status" : "known",
+      "parent_name" : "North American clade",
+      "source_name" : "ott"
+    } ]
+  }, {
+    "id" : "Symphyotrichum",
+    "matches" : [ {
+      "dubious_name" : false,
+      "is_synonym" : false,
+      "flags" : [ ],
+      "is_perfect_match" : true,
+      "search_string" : "symphyotrichum",
+      "score" : 1.0,
+      "is_approximate_match" : false,
+      "is_homonym" : false,
+      "matched_ott_id" : 1058735,
+      "matched_node_id" : 3234798,
+      "rank" : "",
+      "matched_name" : "Symphyotrichum",
+      "unique_name" : "Symphyotrichum",
+      "nomenclature_code" : "ICBN",
+      "synonym_or_homonym_status" : "known",
+      "parent_name" : "North American clade",
+      "source_name" : "ott"
+    } ]
+  } ]
+}
+```
+
+### Infer the taxonomic context for a set of taxon names
+
+    POST    /taxomachine/v1/getContextForNames
+
+Find the least inclusive taxonomic context that includes all the unambiguous names in the input set. Ambiguous names (i.e. names with exact matches to non-homonym taxa) are indicated in results.
+
+*Example:*
+
+    curl -X POST http://api.opentreeoflife.org/taxomachine/v1/getContextForNames -H "content-type:application/json" -d '{"names":["Pan","Homo","Bos","Mus","Bufo"]}'
+
+```json
+{
+  "context_name" : "Tetrapods",
+  "content_rootnode_ott_id" : 229562,
+  "ambiguous_names" : [ ]
+}
+```
+
+### Return the list of available taxonomic contexts
+
+    POST    /taxomachine/v1/getContextsJSON
+
+Returns a list containing all available taxonomic context names (i.e. all the valid input values for the `contextName` fields of other services), organized by group.
+
+*Example:*
+
+    curl -X POST http://api.opentreeoflife.org/taxomachine/v1/getContextsJSON
+
+Returns JSON containing the list of available taxonomic contexts
+
+```json
+{
+  "FUNGI" : [ "Fungi" ],
+  "BACTERIA" : [ "Bacteria" ],
+  "LIFE" : [ "All life" ],
+  "ANIMALS" : [ "Animals", "Birds", "Tetrapods", "Mammals", "Amphibians", "Vertebrates", "Arthropods", "Molluscs", "Platyhelminthes", "Annelids", "Cnidarians", "Arachnides", "Insects" ],
+  "PLANTS" : [ "Land plants", "Hornworts", "Mosses", "Liverworts", "Vascular plants", "Club mosses", "Ferns", "Seed plants", "Flowering plants", "Monocots", "Eudicots", "Asterids", "Rosids" ]
+}
+```
+
+### Get matches to taxon name prefix
 
     POST    /taxomachine/v1/autocompleteBoxQuery
+
+Assumes the input is a taxon name that may be incomplete (i.e. the beginning of a taxon name such as "Aste", which would match "Aster", "Asteroidea", "Asteraceae", "Aster laevis", etc.). This service is optimized and (obviously) intended for use with autocomplete boxes on web forms. It should not be used for general purpose TNRS queries against OTT (use contextQueryForNames instead).
 
 *Example:*
 
     $ curl -X POST http://api.opentreeoflife.org/taxomachine/v1/autocompleteBoxQuery -H "content-type:application/json" -d '{"queryString":"Endoxyla","contextName":"All life"}' 
     
-Returns JSON of possible matches:
+Returns JSON of taxon name matches:
 
 ```
 [

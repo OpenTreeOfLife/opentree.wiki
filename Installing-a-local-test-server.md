@@ -21,7 +21,7 @@ To avoid confusion, remember to **comment these out** when you're done testing l
 cd ~/.ssh/opentree
 
 scp -i ~/.ssh/opentree/opentree.pem \
- opentree@devtree.opentreeoflife.org:/home/opentree/.ssh/opentree/OPENTREEAPI_OAUTH_TOKEN \
+ opentree@devtree.opentreeoflife.org:/home/opentree/.ssh/OPENTREEAPI_OAUTH_TOKEN \
  .
 
 scp -i ~/.ssh/opentree/opentree.pem \

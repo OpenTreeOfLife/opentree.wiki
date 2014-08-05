@@ -20,9 +20,15 @@ To avoid confusion, remember to **comment these out** when you're done testing l
 ```sh
 cd ~/.ssh/opentree
 
-scp opentree@devtree.opentreeoflife.org:/home/opentree/.ssh/opentree/OPENTREEAPI_OAUTH_TOKEN .
+scp -i ~/.ssh/opentree/opentree.pem \
+ opentree@devtree.opentreeoflife.org:/home/opentree/.ssh/opentree/OPENTREEAPI_OAUTH_TOKEN \
+ .
 
-scp opentree@devtree.opentreeoflife.org:repo/opentree/webapp/private/GITHUB_CLIENT_SECRET ./treeview-GITHUB_CLIENT_SECRET-tree.opentreeoflife.org
+scp -i ~/.ssh/opentree/opentree.pem \
+ opentree@devtree.opentreeoflife.org:repo/opentree/webapp/private/GITHUB_CLIENT_SECRET \
+ ./treeview-GITHUB_CLIENT_SECRET-tree.opentreeoflife.org
 
-scp opentree@devtree.opentreeoflife.org:repo/opentree/curator/private/GITHUB_CLIENT_SECRET ./curation-GITHUB_CLIENT_SECRET-tree.opentreeoflife.org
+scp -i ~/.ssh/opentree/opentree.pem \
+ opentree@devtree.opentreeoflife.org:repo/opentree/curator/private/GITHUB_CLIENT_SECRET \
+ ./curation-GITHUB_CLIENT_SECRET-tree.opentreeoflife.org
 ```

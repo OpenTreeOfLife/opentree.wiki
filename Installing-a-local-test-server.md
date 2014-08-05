@@ -33,3 +33,23 @@ To test a local API server, add this entry:
 To avoid confusion, remember to **comment these out** when you're done testing local servers!
 
 
+### Create local webapp config files
+
+This can be done by copying `config.example` to `config` in these directories:
+- `opentree/webapp/private` for the synthetic-tree viewer
+- `opentree/curator/private` for the study curation app
+
+For the synthetic-tree viewer (as of August 2014), update these settings in `config`:
+```config
+[apis]
+...
+github_client_id = 8cdc1fa7f5a3a416f958
+github_redirect_uri = http://devtree.opentreeoflife.org/opentree/user/login
+...
+[domains]
+treemachine = //devapi.opentreeoflife.org/treemachine/v1
+taxomachine = //devapi.opentreeoflife.org/taxomachine/v1
+oti = //devapi.opentreeoflife.org/oti/v1
+opentree_api = //devapi.opentreeoflife.org/phylesystem/v1
+```
+

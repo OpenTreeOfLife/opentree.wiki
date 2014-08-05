@@ -39,7 +39,7 @@ This can be done by copying `config.example` to `config` in these directories:
 - `opentree/webapp/private` for the synthetic-tree viewer
 - `opentree/curator/private` for the study curation app
 
-For the synthetic-tree viewer (as of August 2014), update these settings in `config`:
+For the **synthetic-tree viewer** (as of August 2014), update these settings in `webapp/private/config`:
 ```config
 [apis]
 ...
@@ -53,3 +53,16 @@ oti = //devapi.opentreeoflife.org/oti/v1
 opentree_api = //devapi.opentreeoflife.org/phylesystem/v1
 ```
 
+For the **curation app** (as of August 2014), update these settings in `curator/private/config`:
+```config
+[apis]
+...
+github_client_id = d731965529a15ef9d529
+github_redirect_uri = http://devtree.opentreeoflife.org/curator/user/login
+...
+[domains]
+treemachine = //devapi.opentreeoflife.org/treemachine/v1
+taxomachine = //devapi.opentreeoflife.org/taxomachine/v1
+oti = //devapi.opentreeoflife.org/oti/v1
+opentree_api = //devapi.opentreeoflife.org/phylesystem/v1
+```

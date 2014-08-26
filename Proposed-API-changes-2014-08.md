@@ -2,32 +2,32 @@
 
 taxomachine:
 - tnrs/contexts
-- tnrs/infercontext
-- tnrs/autocompletequery
-- tnrs/contextquery
+- tnrs/infer_context
+- tnrs/autocomplete_query
+- tnrs/context_query
 - ott/subtree
 - ott/info
-- ott/deprecatedtaxa
-- ott/taxoninfo
+- ott/deprecated_taxa
+- ott/taxon_info
 - ott/flags
 
 treemachine:
-- custom/synthjsonsas
-- custom/taxjsonsas
-- graphoflife/mrca
-- graphoflife/subtree
-- graphoflife/drafttreeinfo
-- graphoflife/ottversion
-- graphoflife/sourcetree
-- graphoflife/drafttree
-- graphoflife/taxoninfo
-- graphoflife/draftchildren
-- import/testnexson (maybe)
+- custom/synth_json_sas
+- custom/tax_json_sas
+- graph_of_life/mrca
+- graph_of_life/subtree
+- graph_of_life/draft_tree_info
+- graph_of_life/ott_version
+- graph_of_life/source_tree
+- graph_of_life/draft_tree
+- graph_of_life/taxon_info
+- graph_of_life/draft_tree_children
+- import/test_nexson (maybe)
 
 oti:
-- indexing/addnexsons
-- indexing/removenexsons
-- queries/allstudies
+- indexing/add_nexsons
+- indexing/remove_nexsons
+- queries/all_studies
 - queries/studies
 - queries/trees
 - queries/nodes
@@ -39,9 +39,9 @@ taxomachine:
 
 - TNRS -> tnrs
     - taxomachine/vN/tnrs/contexts
-    - getContextForNames -> infercontext
-    - autocompleteQuery -> autocompletequery
-    - contextQuery -> contextquery
+    - getContextForNames -> infer_context
+    - autocompleteQuery -> autocomplete_query
+    - contextQuery -> context_query
     - getTaxonomyVersion -> (remove)
         - has been replaced by info service in ott plugin
 - OTTServices -> ott
@@ -49,8 +49,8 @@ taxomachine:
         - moved from getJSONs
         - may be useful, change input format to accept a list of ott ids for a pruned subtree or a single ott id for a clade subtree
     - getTaxonomyInfo -> info
-    - getDeprecatedTaxa -> deprecatedtaxa
-    - getTaxonInfo -> taxoninfo
+    - getDeprecatedTaxa -> deprecated_taxa
+    - getTaxonInfo -> taxon_info
     - getFlaggedTaxonCount -> flags
 - getJSONs -> (remove)
     - getNodeIdJSONFromName -> (remove)
@@ -60,12 +60,12 @@ taxomachine:
 treemachine:
 
 - getSASJsons -> custom
-    - getSynthJson -> synthjsonsas
-    - getTaxonJson -> taxjsonsas
+    - getSynthJson -> synth_json_sas
+    - getTaxonJson -> tax_json_sas
 - PhylografterUpdater -> (remove?)
     - updateGraphFromPhylografter -> (remove?)
         - I'm pretty sure this is obsolete, need to verify with stephen. if not, move to import plugin
-- GoLS -> graphoflife
+- GoLS -> graph_of_life
     - getSourceTreeIds -> (remove)
     - getDraftTreeMRCAForNodes -> (remove?)
         - I think Joseph has replaced this with getMRCA
@@ -74,24 +74,24 @@ treemachine:
     - getMRCA -> mrca
     - getDraftSubtreeForNodes -> subtree
     - getStudyIngestMessagesForNexSON -> (either remove or move to import plugin)
-    - getDraftTreeID -> drafttreeinfo
+    - getDraftTreeID -> draft_tree_info
         - add the info from getSynthesisSources
-    - getTaxonomyVersion -> ottversion
+    - getTaxonomyVersion -> ott_version
     - getSynthesisSourceList -> (remove)
-        - add this functionality to drafttreeinfo
+        - add this functionality to draft_tree_info
     - synthesizeSubtree -> (remove)
         - this initiates a synthesis procedure. not something we want exposed right now
-    - getSourceTree -> sourcetree
-    - getSyntheticTree -> drafttree
+    - getSourceTree -> source_tree
+    - getSyntheticTree -> draft_tree
         - we may want to combine this with the getsubtree method...
     - getDraftTreeForottId -> (remove?)
         - combine this with the subtree method?
     - getDraftTreeForNodeIdD -> (remove)
         - combine this with the subtree method
-    - getNodeIdForottId -> taxoninfo
-    - getDraftTreeChildNodesForNodeID -> draftchildren
+    - getNodeIdForottId -> taxon_info
+    - getDraftTreeChildNodesForNodeID -> draft_children
 - (new, maybe) -> import
-    - getStudyIngestMessagesForNexSON -> testnexson (potentially moved from GoLS)
+    - getStudyIngestMessagesForNexSON -> test_nexson (potentially moved from GoLS)
 
 oti:
 
@@ -99,11 +99,11 @@ oti:
     - install OTT -> (remove)
     - connectAllTreesToOTT -> (remove)
 - IndexServices -> indexing (NOTE: these should not be part of the public api...)
-    - indexNexsons -> addnexsons
-    - unindexNexsons -> removenexsons
+    - indexNexsons -> add_nexsons
+    - unindexNexsons -> remove_nexsons
 - NexsonServices -> (remove; empty)
 - QueryServices -> queries
-    - findAllStudies -> allstudies
+    - findAllStudies -> all_studies
     - singlePropertySearchForStudies -> studies
     - singlePropertySearchForTrees -> trees
     - singlePropertySearcgForTreeNodes -> nodes

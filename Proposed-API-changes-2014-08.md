@@ -70,7 +70,7 @@ treemachine:
     - getDraftTreeMRCAForNodes -> (remove?)
         - I think Joseph has replaced this with getMRCA
     - getTaxonomyMRCAForNodes -> (remove?)
-        - Has this also been superseded by getMRCA?
+        - Has this also been superseded by getMRCA? (JWB: yes. But there was a question of whether this should be 1 service or 2)
     - getMRCA -> mrca
     - getDraftSubtreeForNodes -> subtree
     - getStudyIngestMessagesForNexSON -> (either remove or move to import plugin)

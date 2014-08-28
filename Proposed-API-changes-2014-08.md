@@ -76,10 +76,10 @@ treemachine:
     - getStudyIngestMessagesForNexSON -> (either remove or move to import plugin)
     - getDraftTreeID -> draft_tree_info
         - add the info from getSynthesisSources
-    - getTaxonomyVersion -> ott_version
+    - getTaxonomyVersion -> ott_version <- or 'taxonomy_version'
     - getSynthesisSourceList -> (remove)
         - add this functionality to draft_tree_info
-        - *** WARNING: this is used by [Jim](getSynthesisSourceList) ***
+        - *** WARNING: this is used by [Jim](https://github.com/OpenTreeOfLife/treemachine/issues/61#issuecomment-53734470) ***
         - maybe rename to 'source_list'?
     - synthesizeSubtree -> (remove)
         - this initiates a synthesis procedure. not something we want exposed right now
@@ -87,9 +87,10 @@ treemachine:
     - getSyntheticTree -> draft_tree
         - we may want to combine this with the getsubtree method...
     - getDraftTreeForottId -> (remove?)
-        - combine this with the subtree method?
+        - combine this with the subtree method
     - getDraftTreeForNodeIdD -> (remove)
         - combine this with the subtree method
+    *** I may be missing something here. subtree seems to specify the set of tip taxa requested, while the other method specify the internal node where the tree should be subsetted.
     - getNodeIdForottId -> taxon_info
     - getDraftTreeChildNodesForNodeID -> draft_children
 - (new, maybe) -> import

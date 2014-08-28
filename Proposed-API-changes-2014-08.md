@@ -80,6 +80,7 @@ treemachine:
     - getSynthesisSourceList -> (remove)
         - add this functionality to draft_tree_info
         - *** WARNING: this is used by [Jim](getSynthesisSourceList) ***
+        - maybe rename to 'source_list'?
     - synthesizeSubtree -> (remove)
         - this initiates a synthesis procedure. not something we want exposed right now
     - getSourceTree -> source_tree

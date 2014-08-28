@@ -90,7 +90,7 @@ treemachine:
         - combine this with the subtree method
     - getDraftTreeForNodeIdD -> (remove)
         - combine this with the subtree method
-    *** I may be missing something here. subtree seems to specify the set of tip taxa requested, while the other method specify the internal node where the tree should be subsetted.
+        - *** I may be missing something here. subtree seems to specify the set of tip taxa requested (e.g. duck, human, turtle, sunflower), while the other methods specify the internal node where the tree should be subsetted (e.g. Aves).
     - getNodeIdForottId -> taxon_info
     - getDraftTreeChildNodesForNodeID -> draft_children
 - (new, maybe) -> import

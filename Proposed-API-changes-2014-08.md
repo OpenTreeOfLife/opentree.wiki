@@ -17,7 +17,7 @@ treemachine:
 - graph_of_life/mrca
 - graph_of_life/subtree
 - graph_of_life/draft_tree_info
-- graph_of_life/ott_version
+- graph_of_life/ott_version <- should this be taxonomy_version to be more agnostic?
 - graph_of_life/source_tree
 - graph_of_life/draft_tree
 - graph_of_life/taxon_info

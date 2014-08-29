@@ -24,7 +24,7 @@ treemachine:
 - graph_of_life/draft_tree_children
 - graph_of_life/node_status <- new plugin. is node 1) in graph?, 2) in synth tree?, 3) num children, 4) support trees, 5) trees that do not support node (new to formalize this), 6) other stuff?
 - import/test_nexson (maybe)
-*** as discussed on IRC, need to be explicit about 'subtrees' (completely sampled trees below a certain node), and 'pruned' trees (trees which contain only queried taxa, and none of the intervening taxa).
+- *** as discussed on IRC, need to be explicit about 'subtrees' (completely sampled trees below a certain node), and 'pruned' trees (trees which contain only queried taxa, and none of the intervening taxa).
 
 oti:
 - indexing/add_nexsons

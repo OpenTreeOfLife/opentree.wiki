@@ -22,6 +22,7 @@ treemachine:
 - graph_of_life/draft_tree
 - graph_of_life/taxon_info
 - graph_of_life/draft_tree_children
+- graph_of_life/node_status <- new plugin. is node 1) in graph?, 2) in synth tree?, 3) num children, 4) support trees, 5) trees that do not support node (new to formalize this), 6) other stuff?
 - import/test_nexson (maybe)
 
 oti:

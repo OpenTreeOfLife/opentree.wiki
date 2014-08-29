@@ -1,28 +1,29 @@
 ### New API URLs (complete list)
 
 taxomachine:
-- tnrs/contexts
-- tnrs/infer_context
-- tnrs/autocomplete_query
-- tnrs/context_query
-- ott/subtree
-- ott/info
-- ott/deprecated_taxa
-- ott/taxon_info
-- ott/flags
+- tnrs/contexts *
+- tnrs/infer_context *
+- tnrs/autocomplete_query *
+- tnrs/context_query *
+- taxonomy/subtree *
+- taxonomy/info *
+- taxonomy/deprecated_taxa *
+- taxonomy/taxon_info *
+- taxonomy/flags *
 
 treemachine:
 - custom/synth_json_sas
 - custom/tax_json_sas
-- graph_of_life/mrca
-- graph_of_life/subtree
-- graph_of_life/draft_tree_info
-- graph_of_life/ott_version <- should this be taxonomy_version to be more agnostic?
-- graph_of_life/source_tree
-- graph_of_life/draft_tree
-- graph_of_life/taxon_info
-- graph_of_life/draft_tree_children
-- graph_of_life/node_status <- new plugin. is node 1) in graph?, 2) in synth tree?, 3) num children, 4) support trees, 5) trees that do not support node (new to formalize this), 6) other stuff?
+- graph_of_life/mrca *
+- graph_of_life/subtree *
+- graph_of_life/draft_tree_info *
+- graph_of_life/taxonomy_version *
+- graph_of_life/source_tree *
+- graph_of_life/draft_tree *
+- graph_of_life/taxon_info *
+- graph_of_life/draft_tree_children *
+- graph_of_life/node_status *
+
 - import/test_nexson (maybe)
 - *** as discussed on IRC, need to be explicit about 'subtrees' (completely sampled trees below a certain node), and 'pruned' trees (trees which contain only queried taxa, and none of the intervening taxa).
 
@@ -68,6 +69,8 @@ treemachine:
     - updateGraphFromPhylografter -> (remove?)
         - I'm pretty sure this is obsolete, need to verify with stephen. if not, move to import plugin
 - GoLS -> graph_of_life
+    -  node_status <- new plugin. is node 1) in graph?, 2) in synth tree?, 3) num children, 4) support trees, 5) trees that do not support node (new to formalize this), 6) other stuff?
+
     - getSourceTreeIds -> (remove)
     - getDraftTreeMRCAForNodes -> (remove?)
         - I think Joseph has replaced this with getMRCA

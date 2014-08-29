@@ -14,15 +14,15 @@ taxomachine:
 treemachine:
 - custom/synth_json_sas
 - custom/tax_json_sas
-- graph_of_life/mrca *
-- graph_of_life/subtree *
-- graph_of_life/draft_tree_info *
-- graph_of_life/taxonomy_version *
-- graph_of_life/source_tree *
-- graph_of_life/draft_tree *
-- graph_of_life/taxon_info *
-- graph_of_life/draft_tree_children *
-- graph_of_life/node_status *
+- tree/mrca *
+- tree/subtree *
+- tree/draft_tree_info *
+- tree/taxonomy_version *
+- graph/source_tree *
+- tree/draft_tree *
+- graph/taxon_info *
+- graph/draft_tree_children *
+- graph/node_status *
 
 - import/test_nexson (maybe)
 - *** as discussed on IRC, need to be explicit about 'subtrees' (completely sampled trees below a certain node), and 'pruned' trees (trees which contain only queried taxa, and none of the intervening taxa).

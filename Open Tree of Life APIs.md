@@ -4,11 +4,16 @@ This documentation describes version 2.0 of the Open Tree of Life APIs. There is
 
 The Open Tree of Life APIs include services to access the following types of data:
 
-**[Graph of life](#graph)**<br/> the neo4j graph database used to build the synthetic tree; contains additional nodes and edges (from taxonomy & source trees) that are not in the synthetic tree
-**[Studies containing source trees](#studies)**<br/> Studies (primarily taken from the primary literature), containing the source trees used to build the draft tree of life
-**[Taxonomy](#taxonomy)**<br/> the opentree taxonomy (OTT), which is a synthesis of different input taxonomies
-**[Taxonomic name resolution services](#tnrs)**<br/> methods for resolving taxonomic names to Open Tree of Life Taxonomy identifiers (ott ids)
-**[Tree of life](#tree_of_life)**<br/> the single draft tree of life that is a combination of the source trees and the opentree reference taxonomy
+**[Tree of life](#tree_of_life)** : the single draft tree of life that is a combination of the source trees and the opentree reference taxonomy.
+
+**[Graph of life](#graph)** : the neo4j graph database used to build the synthetic tree; contains additional nodes and edges (from taxonomy & source trees) that are not in the synthetic tree.
+
+**[Taxonomic name resolution services](#tnrs)** : methods for resolving taxonomic names to Open Tree of Life Taxonomy identifiers (ott ids).
+
+**[Taxonomy](#taxonomy)** : the opentree taxonomy (OTT), which is a synthesis of different input taxonomies.
+
+**[Studies containing source trees](#studies)** :  extracted primarily from the scientific literature, containing the source trees used to build the draft tree of life.
+
 
 
 The base URL for all services:
@@ -24,12 +29,14 @@ The base URL for all services:
 
 If you have questions, or have a problem with any of these methods, please leave an issue in the [feedback issue tracker](https://github.com/OpenTreeOfLife/feedback/issues).
 
+
 ## <a name='tree_of_life'></a>Tree of life
 Methods to access information about and representations of the (current) draft tree of life. These methods do not accept taxon names as input, but instead require either:
 - Open Tree Taxonomy identifiers (ott ids), which can be determined by using the [taxonomic name resolution services](#tnrs), or
 - Graph of life node ids, which can be determined using various methods such as [mrca](#mrca).
 
 Detailed descriptions for each method follow below the summary table.
+
 | URL                                        | Verb   | Summary                |
 | -------------------------------------------|--------|------------------------|
 |[`/tree_of_life/about`](#about_tree) | POST | Return information about the current draft tree itself, including a list of source trees and the taxonomy used to build it. |
@@ -38,13 +45,17 @@ Detailed descriptions for each method follow below the summary table.
 |[`/tree_of_life/induced_subtree`](#induced_subtree) | POST | Return the induced subtree on the draft tree that relates a set of nodes. |
 
 ### <a name="about_tree"></a>about (tree of life)
+
 *Return information about the current draft tree itself, including a list of source trees and the taxonomy used to build it.*
+
 ```
 POST    /tree_of_life/about
-``` 
+```
+
 
 
 ##### Parameters:
+
 *Example:*
 
 ```bash
@@ -54,15 +65,20 @@ $
 ```json
 
 ```
+
 
 ### <a name="mrca"></a>mrca
+
 *Return the most recent common ancestor of a set of nodes in the draft tree.*
+
 ```
 POST    /tree_of_life/mrca
-``` 
+```
+
 
 
 ##### Parameters:
+
 *Example:*
 
 ```bash
@@ -72,15 +88,20 @@ $
 ```json
 
 ```
+
 
 ### <a name="subtree_tree"></a>subtree (tree of life)
+
 *Return the complete subtree below a given node.*
+
 ```
 POST    /tree_of_life/subtree
-``` 
+```
+
 
 
 ##### Parameters:
+
 *Example:*
 
 ```bash
@@ -90,15 +111,20 @@ $
 ```json
 
 ```
+
 
 ### <a name="induced_subtree"></a>induced_subtree
+
 *Return the induced subtree on the draft tree that relates a set of nodes.*
+
 ```
 POST    /tree_of_life/induced_subtree
-``` 
+```
+
 
 
 ##### Parameters:
+
 *Example:*
 
 ```bash
@@ -108,9 +134,11 @@ $
 ```json
 
 ```
+
 
 ## <a name='graph'></a>Graph of life
 When we construct the tree of life, we load the taxonomy and input trees (a subset of the trees in the study database) into a neo4j graph database. Due to conflict between trees and taxonomy and the fact that the tree of life is binary, the graph contains nodes and edges not in the tree of life. These methods access the full graph database.
+
 | URL                                        | Verb   | Summary                |
 | -------------------------------------------|--------|------------------------|
 |[`/graph/about`](#about_graph) | POST | Get information about the graph of life itself. |
@@ -118,13 +146,17 @@ When we construct the tree of life, we load the taxonomy and input trees (a subs
 |[`/graph/node_info`](#node_info) | POST | Get information about a node in the graph of life. |
 
 ### <a name="about_graph"></a>about
+
 *Get information about the graph of life itself.*
+
 ```
 POST    /graph/about
-``` 
+```
+
 
 
 ##### Parameters:
+
 *Example:*
 
 ```bash
@@ -134,15 +166,20 @@ $
 ```json
 
 ```
+
 
 ### <a name="source_tree"></a>source_tree
+
 *Return a source tree (including metadata) from the graph of life.*
+
 ```
 POST    /graph/source_tree
-``` 
+```
+
 
 
 ##### Parameters:
+
 *Example:*
 
 ```bash
@@ -152,15 +189,20 @@ $
 ```json
 
 ```
+
 
 ### <a name="node_info"></a>node_info
+
 *Get information about a node in the graph of life.*
+
 ```
 POST    /graph/node_info
-``` 
+```
+
 
 
 ##### Parameters:
+
 *Example:*
 
 ```bash
@@ -170,9 +212,11 @@ $
 ```json
 
 ```
+
 
 ## <a name='tnrs'></a>Taxonomic name resolution services
 Methods for resolving taxonomic names to Open Tree of Life Taxonomy identifiers (ott ids), including finding synonyms / honomyms and performing fuzzy string matching (for matching misspelled names). These methods can use information about taxonomic context to limit search scope and thereby improve performance (e.g. 'search only plants').
+
 | URL                                        | Verb   | Summary                |
 | -------------------------------------------|--------|------------------------|
 |[`/tnrs/match_names`](#match_names) | POST | Returns a list of potential matches to known taxonomic names. |
@@ -181,25 +225,35 @@ Methods for resolving taxonomic names to Open Tree of Life Taxonomy identifiers 
 |[`/tnrs/infer_context`](#infer_context) | POST | Return a [taxonomic context](#contexts) given a list of taxonomic names. |
 
 ### <a name="match_names"></a>match_names
+
 *Returns a list of potential matches to known taxonomic names.*
+
 ```
 POST    /tnrs/match_names
-``` 
+```
+
 Return information about potential matches to a set of taxonomic names. This service uses taxonomic contexts to narrow search parameters and help disambiguate synonyms and homonyms. 
 
 ##### Parameters:
+
 **```names``` : strings**<br/>
 An array of taxon names to be queried.
+
 ```context_name``` : string<br/>
 The name of the taxonomic context to be searched
+
 ```do_approximate_matching``` : boolean<br/>
 A boolean indicating whether or not to perform approximate string (a.k.a. "fuzzy") matching. Will greatly improve speed if this is turned OFF (false). By default, however, it is on (true).
+
 ```ids``` : strings<br/>
 An array of ids to use for identifying names. These will be assigned to each name in the `names` array. If `ids` is provided, then `ids` and `names` must be identical in length.
+
 ```include_deprecated``` : boolean<br/>
 A boolean indicating whether or not to include deprecated taxa in the search.
+
 ```include_dubious``` : boolean<br/>
 Whether to include so-called 'dubious' taxa--those which are not accepted by OTT.
+
 *Example:*
 
 ```bash
@@ -210,20 +264,28 @@ $
 
 ```
 
+
 ### <a name="autocomplete_name"></a>autocomplete_name
+
 *Given a partial (from the beginning) to complete taxonomic name, return a list of potential matches.*
+
 ```
 POST    /tnrs/autocomplete_name
-``` 
+```
+
 Find taxonomic names matching the passed in prefix. Only intended for use with (and optimized for) autocomplete boxes on webforms.
 
 ##### Parameters:
+
 **```name``` : string**<br/>
 A string containing a single name (or partial name prefix) to be queried against the db
+
 ```context_name``` : string<br/>
 The name of the taxonomic context to be searched
+
 ```include_dubious``` : boolean<br/>
 A boolean indicating whether or not suppressed taxa should be included in the results. Defaults to false.
+
 *Example:*
 
 ```bash
@@ -234,14 +296,19 @@ $
 
 ```
 
+
 ### <a name="contexts"></a>contexts
+
 *Return a list of pre-defined taxonomic contexts (i.e. clades), which can be used to limit the scope of tnrs queries.*
+
 ```
 POST    /tnrs/contexts
-``` 
+```
+
 Return information on available taxonomic contexts
 
 ##### Parameters:
+
 *Example:*
 
 ```bash
@@ -252,16 +319,22 @@ $
 
 ```
 
+
 ### <a name="infer_context"></a>infer_context
+
 *Return a [taxonomic context](#contexts) given a list of taxonomic names.*
+
 ```
 POST    /tnrs/infer_context
-``` 
+```
+
 Find the least inclusive taxonomic context defined for the provided set of taxon names.
 
 ##### Parameters:
+
 **```names``` : strings**<br/>
 An array of taxon names to be queried.
+
 *Example:*
 
 ```bash
@@ -272,8 +345,10 @@ $
 
 ```
 
+
 ## <a name='taxonomy'></a>Taxonomy
 Methods for accessing information about the current Open Tree of Life taxonomy. These methods require Open Tree of Life Taxonomy identifiers (ott ids), which can be determined using the [tnrs][#tnrs] to match against taxon names.
+
 | URL                                        | Verb   | Summary                |
 | -------------------------------------------|--------|------------------------|
 |[`/taxonomy/about`](#about_taxonomy) | POST | Return information about the taxonomy, including version. |
@@ -282,13 +357,17 @@ Methods for accessing information about the current Open Tree of Life taxonomy. 
 |[`/taxonomy/taxon`](#taxon) | POST | Given an ott id, return information about the specified taxon. |
 
 ### <a name="about_taxonomy"></a>about (taxonomy)
+
 *Return information about the taxonomy, including version.*
+
 ```
 POST    /taxonomy/about
-``` 
+```
+
 Get information about the taxonomy itself.
 
 ##### Parameters:
+
 *Example:*
 
 ```bash
@@ -299,18 +378,25 @@ $ curl -X POST http://devapi.opentreeoflife.org/v1/taxonomy/about'
 
 ```
 
+
 ### <a name="lica"></a>lica
+
 *Given a set of ott ids, get the taxon that is the least inclusive common ancestor (the LICA) of all the identified taxa.*
+
 ```
 POST    /taxonomy/lica
-``` 
+```
+
 Return information about the least inclusive common ancestral taxon (the LICA) of the identified taxa.
 
 ##### Parameters:
+
 **```ott_ids``` : longs**<br/>
 The ott ids for the taxa of interest.
+
 ```include_lineage``` : boolean<br/>
 Whether or not to include information about the higher level taxa that include the identified LICA.
+
 *Example:*
 
 ```bash
@@ -322,16 +408,22 @@ $ curl -X POST http://devapi.opentreeoflife.org/v1/taxonomy/lica -H  \
 
 ```
 
+
 ### <a name="subtree_taxonomy"></a>subtree (taxonomy)
+
 *Given an ott id, return complete taxonomy subtree descended from specified taxon.*
+
 ```
 POST    /taxonomy/subtree
-``` 
+```
+
 Extract the taxonomic subtree (a subset of the taxonomy) below a given taxon and return it (in newick format).
 
 ##### Parameters:
+
 **```ott_id``` : long**<br/>
 The OTT id of the taxon of interest.
+
 *Example:*
 
 ```bash
@@ -343,18 +435,25 @@ $ curl -X POST http://devapi.opentreeoflife.org/v1/taxonomy/subtree -H 'Content-
 
 ```
 
+
 ### <a name="taxon"></a>taxon
+
 *Given an ott id, return information about the specified taxon.*
+
 ```
 POST    /taxonomy/taxon
-``` 
+```
+
 Get information about a known taxon. If the option to include info about the lineage is used, the information will be provided in an ordered array, with the least inclusive taxa at lower indices (i.e. higher indices are higher taxa).
 
 ##### Parameters:
+
 **```ott_id``` : long**<br/>
 The OTT id of the taxon of interest.
+
 ```include_lineage``` : boolean<br/>
 Whether or not to include information about all the higher level taxa that include this one.
+
 *Example:*
 
 ```bash
@@ -366,8 +465,10 @@ $ curl -X POST http://devapi.opentreeoflife.org/v1/taxonomy/taxon -H  \
 
 ```
 
+
 ## <a name='studies'></a>Studies containing source trees
 Source trees are associated with studies (publications), and one study can contain multiple trees. OpenTree uses a Git repository of NexSON files as the central datastore, called [phylesystem](https://github.com/OpenTreeOfLife/phylesystem). Code for an API for the OpenTree treestore is in [this Github repository](https://github.com/OpenTreeOfLife/phylesystem-api) and there is detailed [documentation of the datastore API](https://github.com/OpenTreeOfLife/phylesystem-api/blob/master/docs/README.md). We also have a study index in neo4j that provides methods that search across studies.
+
 | URL                                        | Verb   | Summary                |
 | -------------------------------------------|--------|------------------------|
 |[`/studies/find_studies`](#find_studies) | POST | Return a list of studies that match a given property. If no property provided, returns a list of all studies. |
@@ -378,21 +479,29 @@ Source trees are associated with studies (publications), and one study can conta
 |[`/study/{STUDY_ID}/file/{FILE_ID}`](#supporting_file) | GET | Return a supporting file attached to a study. |
 
 ### <a name="find_studies"></a>find_studies
+
 *Return a list of studies that match a given property. If no property provided, returns a list of all studies.*
+
 ```
 POST    /studies/find_studies
-``` 
+```
+
 Perform a simple search for indexed studies. To find all studies, omit both the property and the value from your query.
 
 ##### Parameters:
+
 ```exact``` : boolean<br/>
 Whether to perform exact matching ONLY. Defaults to false, i.e. fuzzy matching is enabled. Fuzzy matching is only applicable for some string properties.
+
 ```property``` : string<br/>
 The property to be searched on. A list of searchable properties is available from the getSearchablePropertiesForStudies service.To find all studies, omit both the property and the value from your query.
+
 ```value``` : string<br/>
 The value to be searched. This must be passed as a string, but will be converted to the datatype corresponding to the specified searchable value. To find all studies, omit both the property and the value from your query.
+
 ```verbose``` : boolean<br/>
 Whether or not to include all metadata. By default, only the nexson ids of elements will be returned.
+
 *Example:*
 
 ```bash
@@ -403,22 +512,31 @@ $
 
 ```
 
+
 ### <a name="find_trees"></a>find_trees
+
 *Return a list of trees (and the studies that contain them) that match a given property.*
+
 ```
 POST    /studies/find_trees
-``` 
+```
+
 Perform a simple search for trees in indexed studies
 
 ##### Parameters:
+
 **```property``` : string**<br/>
 The property to be searched on. A list of searchable properties is available from the getSearchablePropertiesForTrees service.
+
 **```value``` : string**<br/>
 The value to be searched. This must be passed as a string, but will be converted to the datatype corresponding to the specified searchable value.
+
 ```exact``` : boolean<br/>
 Whether to perform exact matching ONLY. Defaults to false, i.e. fuzzy matching is enabled. Only applicable for some string properties.
+
 ```verbose``` : boolean<br/>
 Whether or not to include all metadata. By default, only the nexson ids of elements will be returned.
+
 *Example:*
 
 ```bash
@@ -429,14 +547,19 @@ $
 
 ```
 
+
 ### <a name="properties"></a>properties
+
 *Return a list of properties that can be used to search studies and trees.*
+
 ```
 POST    /studies/properties
-``` 
+```
+
 Get a list of properties that can be used to search for studies and trees.
 
 ##### Parameters:
+
 *Example:*
 
 ```bash
@@ -447,16 +570,21 @@ $
 
 ```
 
+
 ### <a name="study"></a>study
+
 *Return a study.*
+
 ```
 GET    /study/{STUDY_ID}
-``` 
+```
+
 Given a studyID, return a JSON object. The 'data' property of that
 object will hold the [NexSON](http://purl.org/opentree/nexson) of that study. 
 More detailed documentation of the possible arguments and return values are at [phylesystem-api/docs/README.md](https://github.com/OpenTreeOfLife/phylesystem-api/blob/master/docs/README.md#fetch-a-study)
 
 ##### Parameters:
+
 *Example:*
 
 ```bash
@@ -466,15 +594,20 @@ $
 ```json
 
 ```
+
 
 ### <a name="tree"></a>tree
+
 *Return a tree from within a study.*
+
 ```
 GET    /study/{STUDY_ID}/tree/{TREE_ID}
-``` 
+```
+
 
 
 ##### Parameters:
+
 *Example:*
 
 ```bash
@@ -484,15 +617,20 @@ $
 ```json
 
 ```
+
 
 ### <a name="supporting_file"></a>supporting file
+
 *Return a supporting file attached to a study.*
+
 ```
 GET    /study/{STUDY_ID}/file/{FILE_ID}
-``` 
+```
+
 
 
 ##### Parameters:
+
 *Example:*
 
 ```bash
@@ -502,6 +640,7 @@ $
 ```json
 
 ```
+
 
 ## Other API docs
 The following links provide information about ongoing development: methods being tested, developed or discussed.  

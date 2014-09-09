@@ -1,17 +1,21 @@
+**Warning: this is a draft version undergoing heavy revision on the week of September 8, 2014**
+
+This documentation describes version 2.0 of the Open Tree of Life APIs. There is also documentation for [version 1.0](https://github.com/OpenTreeOfLife/opentree/wiki/Open-Tree-of-Life-APIs-V1), which is still active but may be deprecated in the future.  
+
 The Open Tree of Life APIs include services to access the following types of data:
 
-* **[synthetic tree](#synthetic-tree-methods)**: the single binary draft tree of life that is a combination of the source trees and the opentree reference taxonomy
-* **[taxonomy](#taxonomy-methods)**: the opentree taxonomy (OTT), as well as lists of synonyms and homonyms
+* **[tree of life](#tree-of-life-methods)**: the single binary draft tree of life that is a combination of the source trees and the opentree reference taxonomy
+* **[graph database](#graph-database-methods)**: the neo4j graph database used to build the synthetic tree; contains additional nodes and edges (from taxonomy & source trees) that are not in the synthetic tree
+* **[tnrs](#tnrs)**: methods for resolving taxonomic names
+* **[taxonomy](#taxonomy-methods)**: the opentree taxonomy (OTT), which is a synthesis of different input taxonomies
 * **[source trees](#source-tree-methods)**: organized into studies, where a single study can include multiple trees
 
 The base URL for all services:
 
-	http://api.opentreeoflife.org/
+	http://api.opentreeoflife.org/v2
 
 **Caveats**
 
-* this doc includes the base list of methods to generate projects for a September 2014 hackathon. We hope that that event will generate ideas (and code!) for additions and improvement
-* the Open Tree APIs are in heavy development. Future version will certainly add new methods, change method parameters, and change return values, but we aim to maintain documented behaviour of v1 methods.  
 * the JSON return values are not consistent between software components. We are working to standardize on the documented [NexSON](http://purl.org/opentree/nexson) format.  
 * [neo4j](http://neo4j.org) implements POST for some methods that really should be GET.  
 
@@ -20,18 +24,19 @@ The base URL for all services:
 If you have questions, or have a problem with any of these methods, please leave an issue in the [feedback issue tracker](https://github.com/OpenTreeOfLife/feedback/issues). 
 
 ## Synthetic tree methods
-These methods require OTT (Open Tree Taxonomy) IDs, not names. See [taxonomy methods](#taxonomy) for methods to get OTT IDs from names. Detailed descriptions below the summary table. 
+These methods require OTT (Open Tree Taxonomy) IDs, not names. See [tnrs](#tnrs) for methods to get OTT IDs from names. Detailed descriptions below the summary table. 
 
 | URL                                 | Verb   | Summary   |              
 |--------------------------------|--------|----------------------|--------| 
-| `/getSyntheticTree` | POST | Returns subtree of synthetic tree starting from specified node |
-| `/getDraftTreeSubtreeForNodes`           | POST   | Get pruned subtree descended for list of taxa |  
-| `/getSynthesisSourceList` | POST | Get list of inputs to the synthetic tree |  
+| `/tree_of_life/about` | POST | Returns information about the draft tree of life: list of source trees, taxonomy version, date constructed |
+| `/tree_of_life/subtree` | POST | Return a complete subtree descended from a specified node |
+| `/tree_of_life/induced_subtree` | POST   | Get pruned subtree  for list of taxa |  
+| `/tree_of_life/mrca` | POST | Return the most recent common ancestor of a set of nodes in the tree of life |  
 
 
 ### Get complete subtree below node
 
-    POST    /treemachine/v1/getSyntheticTree
+    POST    /tree_of_life/subtree
  
 Returns a subtree from the specified synthetic tree, in the desired format ('newick' or 'arguson'). If format is "newick" then return JSON will have two fields: "newick" and "treeID". If format = "arguson" then the return object will be the form of JSON expected by the [argus tree viewer](https://github.com/OpenTreeOfLife/opentree/blob/master/argus-json-notes.txt).
 
@@ -51,7 +56,7 @@ Parameter subtreeNodeID = starting/root node for returned subtree (string); defa
 
 ### Get pruned subtree for taxon list
 
-    POST    /treemachine/v1/getDraftTreeSubtreeForNodes
+    POST    /tree_of_life/induced_subtree
 
 Returns a JSON object with two properties:
   * `found_nodes` is a list of node identifiers found, and
@@ -67,9 +72,9 @@ Parameter ottIds = array of OTT ids
 
     $ curl -X POST http://api.opentreeoflife.org/treemachine/v1/getDraftTreeSubtreeForNodes -H "content-type:application/json" -d '{"ottIds":[515698,515712,149491,876340,505091,840022,692350,451182,301424,876348,515698,1045579,267484,128308,380453,678579,883864,863991,3898562,23821,673540,122251,106729,1084532,541659]}'
 
-### Get list of inputs to synthetic tree
+### Get information about the synthetic tree
 
-    POST    /treemachine/v1/getSynthesisSourceList
+    POST    /tree_of_life/about
 
 Returns all inputs that contributed to the synthetic tree as array of [studyID_treeID]: 
 
@@ -82,17 +87,43 @@ In v1 of the API, this will have the tree specifiers parsed out as { “study”
 
     $ curl -X POST http://api.opentreeoflife.org/treemachine/v1/getSynthesisSourceList
 
+## <a name="graph"></a>Graph database methods
 
+When we construct the tree of life, we load the taxonomy and input trees (a subset of the trees in the study database) into a neo4j graph database. Due to conflict between trees and taxonomy and the fact that the tree of life is binary, the graph contains nodes and edges not in the tree of life. These methods access the full graph database. 
 
-## <a name="taxonomy"></a>Taxonomy methods
+| URL                                        | Verb   | Summary                | 
+| -------------------------------------------|--------|------------------------|
+| /graph/about | POST | Get information about the graph, including a list of source trees stored within it and the taxonomy version |
+| /graph/source_tree | POST | Return the source tree from the graph |
+| /graph/node_info | POST | Return information about any node in the graph |
+
+### Get information about the graph
+
+	POST /graph/about
+	
+### Get a source tree from the graph
+
+	POST /graph/source_tree
+	
+Source trees undergo some modification upon import (e.g. removing tips not mapped to taxonomy, removing duplicate tips). This methods returns the version of the tree in the graph database. 
+
+### Get information about a node in the graph
+
+	POST /graph/node_info
+
+Given a node id or an ott id, return information about the corresponding node in the graph, including whether or not it is in the draft tree, what taxonomic information applies (if any), and what source trees support this node. In the future, will also return the list of source trees that do not support the node as well.
+
+## <a name="tnrs"></a>TNRS methods
+
+Methods for resolving taxonomic names, including finding synonyms / honomyms and translating names into Open Tree Taxonomy (OTT) identifiers. Can use context (i.e. "search only plants" to improve accuracy and performance).
 
 
 | URL                                        | Verb   | Summary                | 
 | -------------------------------------------|--------|------------------------|
-| `/taxomachine/v1/contextQueryForNames` | POST | Return matches for taxon names using taxonomic contexts using contexts to disambiguate names |
-| `/taxomachine/v1/getContextForNames` | POST | Infer the taxonomic context for a set of taxon names |
-| `/taxomachine/v1/getContextsJSON` | POST | Return the list of available taxonomic contexts |
-| `/taxomachine/v1/autocompleteBoxQuery` | POST | Return possible matches for a taxon name prefix | 
+| `/tnrs/match_names` | POST | Returns a list of potential matches to known taxonomic names; includes OTT ids in return. |
+| `/tnrs/autocomplete_name` | POST | Given the beginning of a taxonomic name, return a list of potential matches. Designed explicitly for autocomplete box in the user-interface; should not be used for other purposes |
+| `/tnrs/contexts` | POST | Return a list of pre-defined taxonomic contexts (i.e. clades), which can be used to limit the scope of tnrs queries |
+| `/tnrs/infer_context` | POST | Return a taxonomic context (one of a set of predefined clades that can be used to limit the scope of tnrs queries), given a list of taxonomic names | 
 
 ### Return matches for taxon names using taxonomic contexts (to disambiguate names)
 
@@ -302,17 +333,32 @@ Returns JSON of taxon name matches:
 ] 
 ```
 
-## Source tree methods
-OpenTree uses a Git repository of NexSON files as the central datastore, called [phylesystem](https://github.com/OpenTreeOfLife/phylesystem). Code for an API for the OpenTree treestore is in [this Github repository](https://github.com/OpenTreeOfLife/phylesystem-api) and there is detailed [documentation of the datastore API](https://github.com/OpenTreeOfLife/phylesystem-api/blob/master/docs/README.md). We also have a study index in neo4j that provides methods that search across studies. 
+## <a name="taxonomy"></a>Taxonomy methods
+
 
 | URL                                     | Verb   | Summary                |  
 | ----------------------------------------|--------|------------------------|
-| `/phylesystem/v1/study`                  | GET    | Return a single study ID |
-| `/phylesystem/v1/study_list`                   | GET   | Returns list of all studies |  
+| /taxonomy/subtree | POST | Given an ott id, return complete taxonomy subtree descended from specified taxon | 
+| /taxonomy/lica | POST | Given a set of ott ids, get the taxon that is the least inclusive common ancestor (the LICA) of all the identified taxa | 
+| /taxonomy/about | POST | Return information about the taxonomy, including version | 
+| /taxonomy/taxon | POST | Given an ott id, return information about the specified taxon | 
 
-### Return list of all studies
+## Source tree methods
+Source trees are associated with studies (publications), and one study can contain multiple trees. OpenTree uses a Git repository of NexSON files as the central datastore, called [phylesystem](https://github.com/OpenTreeOfLife/phylesystem). Code for an API for the OpenTree treestore is in [this Github repository](https://github.com/OpenTreeOfLife/phylesystem-api) and there is detailed [documentation of the datastore API](https://github.com/OpenTreeOfLife/phylesystem-api/blob/master/docs/README.md). We also have a study index in neo4j that provides methods that search across studies. 
 
-    GET /phylesystem/v1/study_list
+| URL                                     | Verb   | Summary                |  
+| ----------------------------------------|--------|------------------------|
+| `/studies/find_studies`                  | GET    | Return a list of studies that match a given property. If no property provided, returns a list of all studies |
+| `/studies/find_trees`                   | GET   | Return a list of trees (and the studies that contain them) that match a given property | 
+| `/studies/properties` | GET | Return a list of properties that can be used to search studies and trees | 
+| `/study/{STUDY_ID}` | *  | GET retrieves a study, POST creates, PUT updates, DELETE removes |
+| `/study/{STUDY_ID}/tree/{TREE_ID}` | GET | Return a single tree from a study |
+| `/study/{STUDY_ID}/file/{FILE_ID}` | * | Supporting files: GET retrieves a file, POST creates, PUT updates, DELETE removes |
+
+
+### Return specific (or all) studies
+
+    GET /studies/find_studies
     
 Returns array of study IDs.
 
@@ -320,9 +366,17 @@ Returns array of study IDs.
 
     $ curl -L http://api.opentreeoflife.org/phylesystem/v1/study_list  
     
-### Return a single study
+### Return specific trees
 
-    GET     /phylesystem/v1/study
+    GET /studies/find_trees
+    
+### Return searchable properties
+
+    GET /studies/properties
+    
+### Get (create / update / delete) studies
+
+    GET /study/{STUDY_ID}
     
 Given a studyID, return a JSON object. The "data" property of that
 object will hold the [NexSON](http://purl.org/opentree/nexson) of that study. 
@@ -332,6 +386,13 @@ More detailed documentation of the possible arguments and return values are at [
 
     $ curl -L http://api.opentreeoflife.org/phylesystem/v1/study/pg_719
 
+### Get trees from studies
+
+	GET /study/{STUDY_ID}/tree/{TREE_ID}
+	
+### Get supporting files
+
+	GET /study/{STUDY_ID}/file/{FILE_ID}
 
 ## Other API docs
 The following links provide information about ongoing development: methods being tested, developed or discussed.  

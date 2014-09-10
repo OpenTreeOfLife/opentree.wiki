@@ -232,7 +232,9 @@ Methods for resolving taxonomic names to Open Tree of Life Taxonomy identifiers 
 POST    /tnrs/match_names
 ```
 
-Return information about potential matches to a set of taxonomic names. This service uses taxonomic contexts to narrow search parameters and help disambiguate synonyms and homonyms. 
+Accepts one or more taxonomic names and returns information about potential matches for these names to known taxa in OTT. This service uses taxonomic contexts to disambiguate homonyms and misspelled names. [Taxonomic contexts](#contexts) are uncontested higher taxa that have been selected to allow limits to be applied to the scope of TNRS searches (e.g. 'match names only within flowering plants'). A context may be specified using the `context_name` parameter. If no context is specified then the context will be inferred as the shallowest taxonomic context that contains all unambiguous names in the input set. A name is considered unambiguous if it is not a synonym and has only one exact match to any taxon name in the entire taxonomy. Once a context has been identified (either user-specified or inferred), all taxon name matches will performed only against taxa within that context.
+
+For a list of available taxonomic contexts, see the [contexts](#contexts) service.
 
 ##### Parameters:
 
@@ -257,7 +259,9 @@ Whether to include so-called 'dubious' taxa--those which are not accepted by OTT
 *Example:*
 
 ```bash
-$ 
+$ curl -X POST http://devapi.opentreeoflife.org/v2/tnrs/match_names \
+-H 'content-type:application/json' -d \
+'{"names":["Aster","Symphyotrichum","Erigeron","Barnadesia"]}'
 ```
     
 ```json
@@ -273,7 +277,9 @@ $
 POST    /tnrs/autocomplete_name
 ```
 
-Find taxonomic names matching the passed in prefix. Only intended for use with (and optimized for) autocomplete boxes on webforms.
+Assumes the input is a taxon name that may be incomplete (i.e. the beginning of a taxon name such as 'Ast', which would match 'Astelia', 'Astilbe', 'Aster', 'Asteroidea', 'Asteraceae', 'Astrantia', etc.). If the input string is an exact string match to an existing taxon name, then only the exact match will be returned, (i.e. the input 'Aster' will produce a single result 'Aster'). Name expansion will stop at whitespace, but spaces may be included in the input, and indeed, they *must* be included in the input in order to match species names. For example, 'Garcinia' will only match the genus name 'Garcinia' itself, but 'Garcinia ' (note the trailing space) will match all the species in the genus. Similarly, 'Garcinia m' will match all Garcinia species whose specific epithets start with the letter 'm'.
+
+**IMPORTANT NOTE: This service should not be used for general purpose TNRS queries.** It is optimized for and (obviously) intended for use *only* with autocomplete boxes on web forms. For all name matching purposes other than autocompleting name fields on forms, use the [`match_names`](#match_names) service.
 
 ##### Parameters:
 
@@ -281,15 +287,17 @@ Find taxonomic names matching the passed in prefix. Only intended for use with (
 A string containing a single name (or partial name prefix) to be queried against the db
 
 ```context_name``` : string<br/>
-The name of the taxonomic context to be searched
+The name of the [taxonomic context](#contexts) to be searched
 
 ```include_dubious``` : boolean<br/>
-A boolean indicating whether or not suppressed taxa should be included in the results. Defaults to false.
+A boolean indicating whether or not suppressed taxa should be included in the results. Defaults to false (suppressed taxa are not included).
 
 *Example:*
 
 ```bash
-$ 
+$ curl -X POST http://devapi.opentreeoflife.org/v2/autocomplete_name \
+-H "content-type:application/json" -d \
+'{"name":"Endoxyla","context_name":"All life"}'
 ```
     
 ```json
@@ -305,14 +313,14 @@ $
 POST    /tnrs/contexts
 ```
 
-Return information on available taxonomic contexts
+Taxonomic contexts are available to limit the scope of TNRS searches. These contexts correspond to uncontested higher taxa such as 'Animals' or 'Land plants'. This service returns a list containing all available taxonomic context names, which may be used as input (via the `context_name` parameter) to limit the search scope of other services including [match_names](#match_names) and [autocomplete_name](#autocomplete_name).
 
 ##### Parameters:
 
 *Example:*
 
 ```bash
-$ 
+$ curl -X POST http://api.opentreeoflife.org/v2/tnrs/contexts
 ```
     
 ```json
@@ -328,7 +336,7 @@ $
 POST    /tnrs/infer_context
 ```
 
-Find the least inclusive taxonomic context defined for the provided set of taxon names.
+Find the least inclusive [taxonomic context](#contexts) that includes all the unambiguous names in the input set. Unambiguous names are names with exact matches to non-homonym taxa. Ambiguous names (those *without* exact matches to non-homonym taxa) are indicated in results.
 
 ##### Parameters:
 
@@ -338,7 +346,9 @@ An array of taxon names to be queried.
 *Example:*
 
 ```bash
-$ 
+$ curl -X POST http://devapi.opentreeoflife.org/v2/tnrs/infer_context \
+-H "content-type:application/json" -d \
+'{"names":["Pan","Homo","Mus","Bufo","Drosophila"]}'
 ```
     
 ```json
@@ -347,7 +357,7 @@ $
 
 
 ## <a name='taxonomy'></a>Taxonomy
-Methods for accessing information about the current Open Tree of Life taxonomy. These methods require Open Tree of Life Taxonomy identifiers (ott ids), which can be determined using the [tnrs][#tnrs] to match against taxon names.
+Methods for accessing information about the current Open Tree of Life taxonomy. These methods require Open Tree of Life Taxonomy identifiers (ott ids), which can be determined using the [tnrs](#tnrs) to match against taxon names.
 
 | URL                                        | Verb   | Summary                |
 | -------------------------------------------|--------|------------------------|
@@ -364,14 +374,14 @@ Methods for accessing information about the current Open Tree of Life taxonomy. 
 POST    /taxonomy/about
 ```
 
-Get information about the taxonomy itself.
+Return metadata and information about the taxonomy itself. Currently the available metadata is fairly sparse, but includes (at least) the version, and the location from which the complete taxonomy source files can be downloaded.
 
 ##### Parameters:
 
 *Example:*
 
 ```bash
-$ curl -X POST http://devapi.opentreeoflife.org/v1/taxonomy/about'
+$ curl -X POST http://devapi.opentreeoflife.org/v2/taxonomy/about
 ```
     
 ```json
@@ -387,21 +397,22 @@ $ curl -X POST http://devapi.opentreeoflife.org/v1/taxonomy/about'
 POST    /taxonomy/lica
 ```
 
-Return information about the least inclusive common ancestral taxon (the LICA) of the identified taxa.
+Return information about the least inclusive common ancestral taxon (the LICA) of the identified taxa. A taxonomic LICA is analogous to a most recent common ancestor (MRCA) in a phylogenetic tree. For example, the LICA for the taxa 'Pan' and 'Lemur' in the taxonomy represented by the newick string '(((Pan,Homo,Gorilla)Hominidae,Gibbon)Hominoidea,Lemur)Primates' is 'Primates'.
 
 ##### Parameters:
 
 **```ott_ids``` : longs**<br/>
-The ott ids for the taxa of interest.
+The ott ids (in an array) for the taxa whose LICA is to be found.
 
 ```include_lineage``` : boolean<br/>
-Whether or not to include information about the higher level taxa that include the identified LICA.
+Whether or not to include information about the higher level taxa that include the identified LICA. By default, this option is set to false. If it is set to true, the lineage will be provided in an ordered array, with the least inclusive taxa at lower indices (i.e. higher indices are higher taxa).
 
 *Example:*
 
 ```bash
-$ curl -X POST http://devapi.opentreeoflife.org/v1/taxonomy/lica -H  \
-'content-type:application/json' -d '{"ott_ids":[515698,590452,409712,643717]}'
+$ curl -X POST http://devapi.opentreeoflife.org/v2/taxonomy/lica \
+-H 'content-type:application/json' -d \
+'{"ott_ids":[515698,590452,409712,643717]}'
 ```
     
 ```json
@@ -417,7 +428,7 @@ $ curl -X POST http://devapi.opentreeoflife.org/v1/taxonomy/lica -H  \
 POST    /taxonomy/subtree
 ```
 
-Extract the taxonomic subtree (a subset of the taxonomy) below a given taxon and return it (in newick format).
+Extract and return the inclusive taxonomic subtree i.e. (a subset of the taxonomy) below a given taxon. The taxonomy subtree is returned in newick format.
 
 ##### Parameters:
 
@@ -427,8 +438,8 @@ The OTT id of the taxon of interest.
 *Example:*
 
 ```bash
-$ curl -X POST http://devapi.opentreeoflife.org/v1/taxonomy/subtree -H 'Content-type:application/json' \
- -d '{"ott_id":515698}'
+$ curl -X POST http://devapi.opentreeoflife.org/v2/taxonomy/subtree \
+-H 'Content-type:application/json' -d '{"ott_id":515698}'
 ```
     
 ```json
@@ -444,7 +455,7 @@ $ curl -X POST http://devapi.opentreeoflife.org/v1/taxonomy/subtree -H 'Content-
 POST    /taxonomy/taxon
 ```
 
-Get information about a known taxon. If the option to include info about the lineage is used, the information will be provided in an ordered array, with the least inclusive taxa at lower indices (i.e. higher indices are higher taxa).
+Get information about a known taxon in the taxonomy.
 
 ##### Parameters:
 
@@ -452,13 +463,13 @@ Get information about a known taxon. If the option to include info about the lin
 The OTT id of the taxon of interest.
 
 ```include_lineage``` : boolean<br/>
-Whether or not to include information about all the higher level taxa that include this one.
+Whether or not to include information about all the higher level taxa that include this one. By default, this option is set to false. If it is set to true, the lineage will be provided in an ordered array, with the least inclusive taxa at lower indices (i.e. higher indices are higher taxa).
 
 *Example:*
 
 ```bash
-$ curl -X POST http://devapi.opentreeoflife.org/v1/taxonomy/taxon -H  \
-'content-type:application/json' -d '{"ott_id":515698}'
+$ curl -X POST http://devapi.opentreeoflife.org/v2/taxonomy/taxon \
+-H 'content-type:application/json' -d '{"ott_id":515698}'
 ```
     
 ```json

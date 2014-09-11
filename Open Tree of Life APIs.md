@@ -1,6 +1,6 @@
 **Warning: this is a draft version undergoing heavy revision on the week of September 8, 2014**
 
-This documentation describes version 2.0 of the Open Tree of Life APIs. There is also documentation for [version 1.0](https://github.com/OpenTreeOfLife/opentree/wiki/Open-Tree-of-Life-APIs-V1), which is still active but may be deprecated in the future.  
+This documentation describes version 2.0 of the Open Tree of Life APIs. There is also documentation for [version 1.0](https://github.com/OpenTreeOfLife/opentree/wiki/Open-Tree-of-Life-APIs-V1), which is still active but is deprecated and will eventually be retired.  
 
 The Open Tree of Life APIs include services to access the following types of data:
 
@@ -56,12 +56,13 @@ POST    /tree_of_life/about
 
 ##### Parameters:
 
-*Example:*
+*Example command:*
 
 ```bash
 $ 
 ```
-    
+
+*Example result:*    
 ```json
 
 ```
@@ -79,12 +80,13 @@ POST    /tree_of_life/mrca
 
 ##### Parameters:
 
-*Example:*
+*Example command:*
 
 ```bash
 $ 
 ```
-    
+
+*Example result:*    
 ```json
 
 ```
@@ -102,12 +104,13 @@ POST    /tree_of_life/subtree
 
 ##### Parameters:
 
-*Example:*
+*Example command:*
 
 ```bash
 $ 
 ```
-    
+
+*Example result:*    
 ```json
 
 ```
@@ -125,12 +128,13 @@ POST    /tree_of_life/induced_subtree
 
 ##### Parameters:
 
-*Example:*
+*Example command:*
 
 ```bash
 $ 
 ```
-    
+
+*Example result:*    
 ```json
 
 ```
@@ -157,12 +161,13 @@ POST    /graph/about
 
 ##### Parameters:
 
-*Example:*
+*Example command:*
 
 ```bash
 $ 
 ```
-    
+
+*Example result:*    
 ```json
 
 ```
@@ -180,12 +185,13 @@ POST    /graph/source_tree
 
 ##### Parameters:
 
-*Example:*
+*Example command:*
 
 ```bash
 $ 
 ```
-    
+
+*Example result:*    
 ```json
 
 ```
@@ -203,12 +209,13 @@ POST    /graph/node_info
 
 ##### Parameters:
 
-*Example:*
+*Example command:*
 
 ```bash
 $ 
 ```
-    
+
+*Example result:*    
 ```json
 
 ```
@@ -232,7 +239,9 @@ Methods for resolving taxonomic names to Open Tree of Life Taxonomy identifiers 
 POST    /tnrs/match_names
 ```
 
-Accepts one or more taxonomic names and returns information about potential matches for these names to known taxa in OTT. This service uses taxonomic contexts to disambiguate homonyms and misspelled names. [Taxonomic contexts](#contexts) are uncontested higher taxa that have been selected to allow limits to be applied to the scope of TNRS searches (e.g. 'match names only within flowering plants'). A context may be specified using the `context_name` parameter. If no context is specified then the context will be inferred as the shallowest taxonomic context that contains all unambiguous names in the input set. A name is considered unambiguous if it is not a synonym and has only one exact match to any taxon name in the entire taxonomy. Once a context has been identified (either user-specified or inferred), all taxon name matches will performed only against taxa within that context.
+Accepts one or more taxonomic names and returns information about potential matches for these names to known taxa in OTT. This service uses taxonomic contexts to disambiguate homonyms and misspelled names; a context may be specified using the `context_name` parameter. If no context is specified, then the context will be inferred: the shallowest taxonomic context that contains all unambiguous names in the input set will be used. A name is considered unambiguous if it is not a synonym and has only one exact match to any taxon name in the entire taxonomy.
+
+[Taxonomic contexts](#contexts) are uncontested higher taxa that have been selected to allow limits to be applied to the scope of TNRS searches (e.g. 'match names only within flowering plants'). Once a context has been identified (either user-specified or inferred), all taxon name matches will performed only against taxa within that context.
 
 For a list of available taxonomic contexts, see the [contexts](#contexts) service.
 
@@ -256,16 +265,17 @@ A boolean indicating whether or not to include deprecated taxa in the search.
 ```include_dubious``` : boolean<br/>
 Whether to include so-called 'dubious' taxa--those which are not accepted by OTT.
 
-*Example:*
+*Example command:*
 
 ```bash
 $ curl -X POST http://devapi.opentreeoflife.org/v2/tnrs/match_names \
 -H 'content-type:application/json' -d \
 '{"names":["Aster","Symphyotrichum","Erigeron","Barnadesia"]}'
 ```
-    
-```json
 
+*Example result:*    
+```json
+<html><body><h1>invalid request</h1></body></html>
 ```
 
 
@@ -292,16 +302,17 @@ The name of the [taxonomic context](#contexts) to be searched
 ```include_dubious``` : boolean<br/>
 A boolean indicating whether or not suppressed taxa should be included in the results. Defaults to false (suppressed taxa are not included).
 
-*Example:*
+*Example command:*
 
 ```bash
 $ curl -X POST http://devapi.opentreeoflife.org/v2/autocomplete_name \
 -H "content-type:application/json" -d \
 '{"name":"Endoxyla","context_name":"All life"}'
 ```
-    
-```json
 
+*Example result:*    
+```json
+<html><body><h1>invalid request</h1></body></html>
 ```
 
 
@@ -317,14 +328,15 @@ Taxonomic contexts are available to limit the scope of TNRS searches. These cont
 
 ##### Parameters:
 
-*Example:*
+*Example command:*
 
 ```bash
 $ curl -X POST http://api.opentreeoflife.org/v2/tnrs/contexts
 ```
-    
-```json
 
+*Example result:*    
+```json
+<html><body><h1>invalid request</h1></body></html>
 ```
 
 
@@ -343,16 +355,17 @@ Find the least inclusive [taxonomic context](#contexts) that includes all the un
 **```names``` : strings**<br/>
 An array of taxon names to be queried.
 
-*Example:*
+*Example command:*
 
 ```bash
 $ curl -X POST http://devapi.opentreeoflife.org/v2/tnrs/infer_context \
 -H "content-type:application/json" -d \
 '{"names":["Pan","Homo","Mus","Bufo","Drosophila"]}'
 ```
-    
-```json
 
+*Example result:*    
+```json
+<html><body><h1>invalid request</h1></body></html>
 ```
 
 
@@ -378,14 +391,15 @@ Return metadata and information about the taxonomy itself. Currently the availab
 
 ##### Parameters:
 
-*Example:*
+*Example command:*
 
 ```bash
 $ curl -X POST http://devapi.opentreeoflife.org/v2/taxonomy/about
 ```
-    
-```json
 
+*Example result:*    
+```json
+<html><body><h1>invalid request</h1></body></html>
 ```
 
 
@@ -407,16 +421,17 @@ The ott ids (in an array) for the taxa whose LICA is to be found.
 ```include_lineage``` : boolean<br/>
 Whether or not to include information about the higher level taxa that include the identified LICA. By default, this option is set to false. If it is set to true, the lineage will be provided in an ordered array, with the least inclusive taxa at lower indices (i.e. higher indices are higher taxa).
 
-*Example:*
+*Example command:*
 
 ```bash
 $ curl -X POST http://devapi.opentreeoflife.org/v2/taxonomy/lica \
 -H 'content-type:application/json' -d \
 '{"ott_ids":[515698,590452,409712,643717]}'
 ```
-    
-```json
 
+*Example result:*    
+```json
+<html><body><h1>invalid request</h1></body></html>
 ```
 
 
@@ -435,15 +450,16 @@ Extract and return the inclusive taxonomic subtree i.e. (a subset of the taxonom
 **```ott_id``` : long**<br/>
 The OTT id of the taxon of interest.
 
-*Example:*
+*Example command:*
 
 ```bash
 $ curl -X POST http://devapi.opentreeoflife.org/v2/taxonomy/subtree \
 -H 'Content-type:application/json' -d '{"ott_id":515698}'
 ```
-    
-```json
 
+*Example result:*    
+```json
+<html><body><h1>invalid request</h1></body></html>
 ```
 
 
@@ -465,15 +481,16 @@ The OTT id of the taxon of interest.
 ```include_lineage``` : boolean<br/>
 Whether or not to include information about all the higher level taxa that include this one. By default, this option is set to false. If it is set to true, the lineage will be provided in an ordered array, with the least inclusive taxa at lower indices (i.e. higher indices are higher taxa).
 
-*Example:*
+*Example command:*
 
 ```bash
 $ curl -X POST http://devapi.opentreeoflife.org/v2/taxonomy/taxon \
 -H 'content-type:application/json' -d '{"ott_id":515698}'
 ```
-    
-```json
 
+*Example result:*    
+```json
+<html><body><h1>invalid request</h1></body></html>
 ```
 
 
@@ -502,10 +519,10 @@ Perform a simple search for indexed studies. To find all studies, omit both the 
 ##### Parameters:
 
 ```exact``` : boolean<br/>
-Whether to perform exact matching ONLY. Defaults to false, i.e. fuzzy matching is enabled. Fuzzy matching is only applicable for some string properties.
+Whether to perform exact matching ONLY. Defaults to false, i.e. fuzzy matching is enabled. Fuzzy matching is only available for some string properties.
 
 ```property``` : string<br/>
-The property to be searched on. A list of searchable properties is available from the getSearchablePropertiesForStudies service.To find all studies, omit both the property and the value from your query.
+The property to be searched on. A list of searchable properties is available from the [properties](#properties) service. To find all studies, omit both the property and the value from your query.
 
 ```value``` : string<br/>
 The value to be searched. This must be passed as a string, but will be converted to the datatype corresponding to the specified searchable value. To find all studies, omit both the property and the value from your query.
@@ -513,14 +530,17 @@ The value to be searched. This must be passed as a string, but will be converted
 ```verbose``` : boolean<br/>
 Whether or not to include all metadata. By default, only the nexson ids of elements will be returned.
 
-*Example:*
+*Example command:*
 
 ```bash
-$ 
+$ curl -X POST http://devapi.opentreeoflife.org/v2/studies/find_studies \
+-H 'Content-type: application/json' -d \
+'{"property":"ot:studyId","value":"pg_719","verbose":true}'
 ```
-    
-```json
 
+*Example result:*    
+```json
+<html><body><h1>invalid request</h1></body></html>
 ```
 
 
@@ -532,30 +552,33 @@ $
 POST    /studies/find_trees
 ```
 
-Perform a simple search for trees in indexed studies
+Perform a simple search for trees in indexed studies.
 
 ##### Parameters:
 
 **```property``` : string**<br/>
-The property to be searched on. A list of searchable properties is available from the getSearchablePropertiesForTrees service.
+The property to be searched on. A list of searchable properties is available from the [properties](#properties) service.
 
 **```value``` : string**<br/>
 The value to be searched. This must be passed as a string, but will be converted to the datatype corresponding to the specified searchable value.
 
 ```exact``` : boolean<br/>
-Whether to perform exact matching ONLY. Defaults to false, i.e. fuzzy matching is enabled. Only applicable for some string properties.
+Whether to perform exact matching ONLY. Defaults to false, i.e. fuzzy matching is enabled. Fuzzy matching is only available for some string properties.
 
 ```verbose``` : boolean<br/>
 Whether or not to include all metadata. By default, only the nexson ids of elements will be returned.
 
-*Example:*
+*Example command:*
 
 ```bash
-$ 
+$ curl -X POST http://devapi.opentreeoflife.org/v2/studies/find_trees \
+-H 'Content-type: application/json' -d \
+'{"property":"ot:ottTaxonName","value":"Garcinia"}'
 ```
-    
-```json
 
+*Example result:*    
+```json
+<html><body><h1>invalid request</h1></body></html>
 ```
 
 
@@ -571,14 +594,15 @@ Get a list of properties that can be used to search for studies and trees.
 
 ##### Parameters:
 
-*Example:*
+*Example command:*
 
 ```bash
-$ 
+$ curl -X POST http://devapi.opentreeoflife.org/v2/studies/properties
 ```
-    
-```json
 
+*Example result:*    
+```json
+<html><body><h1>invalid request</h1></body></html>
 ```
 
 
@@ -596,12 +620,13 @@ More detailed documentation of the possible arguments and return values are at [
 
 ##### Parameters:
 
-*Example:*
+*Example command:*
 
 ```bash
 $ 
 ```
-    
+
+*Example result:*    
 ```json
 
 ```
@@ -619,12 +644,13 @@ GET    /study/{STUDY_ID}/tree/{TREE_ID}
 
 ##### Parameters:
 
-*Example:*
+*Example command:*
 
 ```bash
 $ 
 ```
-    
+
+*Example result:*    
 ```json
 
 ```
@@ -642,12 +668,13 @@ GET    /study/{STUDY_ID}/file/{FILE_ID}
 
 ##### Parameters:
 
-*Example:*
+*Example command:*
 
 ```bash
 $ 
 ```
-    
+
+*Example result:*    
 ```json
 
 ```

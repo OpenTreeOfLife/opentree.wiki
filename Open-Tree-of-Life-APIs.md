@@ -39,14 +39,14 @@ Detailed descriptions for each method follow below the summary table.
 
 | URL                                        | Verb   | Summary                |
 | -------------------------------------------|--------|------------------------|
-|[`/tree_of_life/about`](#about_tree) | POST | Return information about the current draft tree itself, including a list of source trees and the taxonomy used to build it. |
+|[`/tree_of_life/about`](#about_tree) | POST | Return information about the current draft tree itself. |
 |[`/tree_of_life/mrca`](#mrca) | POST | Return the most recent common ancestor of a set of nodes in the draft tree. |
 |[`/tree_of_life/subtree`](#subtree_tree) | POST | Return the complete subtree below a given node. |
 |[`/tree_of_life/induced_subtree`](#induced_subtree) | POST | Return the induced subtree on the draft tree that relates a set of nodes. |
 
 ### <a name="about_tree"></a>about (tree of life)
 
-*Return information about the current draft tree itself, including a list of source trees and the taxonomy used to build it.*
+*Return information about the current draft tree itself.*
 
 ```
 POST    /tree_of_life/about
@@ -55,6 +55,8 @@ POST    /tree_of_life/about
 Returns summary information about the current draft tree of life, including information about the list of source trees and the taxonomy used to build it.
 
 ##### Parameters:
+
+*Parameters with bold type definitions are required.*
 
 *Example command:*
 
@@ -89,6 +91,8 @@ POST    /tree_of_life/mrca
 Get the MRCA of a set of nodes on the current draft tree. Accepts any combination of node ids and ott ids as input. Returns information about the most recent common ancestor (MRCA) node as well as the most recent taxonomic ancestor (MRTA) node (the closest taxonomic node to the MRCA node in the synthetic tree; the MRCA and MRTA may be the same node). Node ids that are not in the synthetic tree are dropped from the MRCA calculation. For a valid ott id that is not in the synthetic tree (i.e. it is not recovered as monophyletic from the source tree information), the taxonomic descendants of the node are used in the MRCA calculation. Returns any unmatched node ids / ott ids.
 
 ##### Parameters:
+
+*Parameters with bold type definitions are required.*
 
 ```node_ids``` : longs<br/>
 A set of node ids
@@ -135,6 +139,8 @@ Return a complete subtree of the draft tree descended from some specified node. 
 
 ##### Parameters:
 
+*Parameters with bold type definitions are required.*
+
 ```node_id``` : long<br/>
 The node id of the node in the tree that should serve as the root of the tree returned. This argument may not be used in combination with `ott_id`.
 
@@ -172,6 +178,8 @@ Return a tree with tips corresponding to the nodes identified in the input set(s
 **WARNING: there is currently a known bug if any of the input nodes is the parent of another, the returned tree may be incorrect.** Please avoid this input case.
 
 ##### Parameters:
+
+*Parameters with bold type definitions are required.*
 
 ```node_ids``` : longs<br/>
 Node ids indicating nodes to be used as tips in the induced tree
@@ -218,6 +226,8 @@ Returns summary information about the entire graph database, including identifie
 
 ##### Parameters:
 
+*Parameters with bold type definitions are required.*
+
 *Example command:*
 
 ```bash
@@ -248,6 +258,8 @@ POST    /graph/source_tree
 Returns summary information about a node in the graph. The node of interest may be specified using *either* a node id, or an ott id, **but not both**. If the specified node or ott id is not in the graph, an error will be returned.
 
 ##### Parameters:
+
+*Parameters with bold type definitions are required.*
 
 ```include_lineage``` : boolean<br/>
 Include the ancestral lineage of the node in the draft tree. If this argument is `true`, then a list of all the ancestors of this node in the draft tree, down to the root of the tree itself, will be included in the results. Higher list indices correspond to more incluive (i.e. deeper) ancestors, with the immediate parent of the specified node occupying position 0 in the list.
@@ -284,6 +296,8 @@ POST    /graph/node_info
 Returns summary information about a node in the graph. The node of interest may be specified using *either* a node id, or an ott id, **but not both**. If the specified node or ott id is not in the graph, an error will be returned.
 
 ##### Parameters:
+
+*Parameters with bold type definitions are required.*
 
 ```include_lineage``` : boolean<br/>
 Include the ancestral lineage of the node in the draft tree. If this argument is `true`, then a list of all the ancestors of this node in the draft tree, down to the root of the tree itself, will be included in the results. Higher list indices correspond to more incluive (i.e. deeper) ancestors, with the immediate parent of the specified node occupying position 0 in the list.
@@ -343,6 +357,8 @@ Accepts one or more taxonomic names and returns information about potential matc
 For a list of available taxonomic contexts, see the [contexts](#contexts) service.
 
 ##### Parameters:
+
+*Parameters with bold type definitions are required.*
 
 **```names``` : strings**<br/>
 An array of taxon names to be queried.
@@ -483,6 +499,8 @@ If name expansion identifies a valid genus name, the results will not include sp
 
 ##### Parameters:
 
+*Parameters with bold type definitions are required.*
+
 **```name``` : string**<br/>
 A string containing a single name (or partial name prefix) to be queried against the db
 
@@ -536,6 +554,8 @@ Taxonomic contexts are available to limit the scope of TNRS searches. These cont
 
 ##### Parameters:
 
+*Parameters with bold type definitions are required.*
+
 *Example command:*
 
 ```bash
@@ -565,6 +585,8 @@ POST    /tnrs/infer_context
 Find the least inclusive [taxonomic context](#contexts) that includes all the unambiguous names in the input set. Unambiguous names are names with exact matches to non-homonym taxa. Ambiguous names (those *without* exact matches to non-homonym taxa) are indicated in results.
 
 ##### Parameters:
+
+*Parameters with bold type definitions are required.*
 
 **```names``` : strings**<br/>
 An array of taxon names to be queried.
@@ -609,6 +631,8 @@ Return metadata and information about the taxonomy itself. Currently the availab
 
 ##### Parameters:
 
+*Parameters with bold type definitions are required.*
+
 *Example command:*
 
 ```bash
@@ -636,6 +660,8 @@ POST    /taxonomy/lica
 Return information about the least inclusive common ancestral taxon (the LICA) of the identified taxa. A taxonomic LICA is analogous to a most recent common ancestor (MRCA) in a phylogenetic tree. For example, the LICA for the taxa 'Pan' and 'Lemur' in the taxonomy represented by the newick string '(((Pan,Homo,Gorilla)Hominidae,Gibbon)Hominoidea,Lemur)Primates' is 'Primates'.
 
 ##### Parameters:
+
+*Parameters with bold type definitions are required.*
 
 **```ott_ids``` : longs**<br/>
 The ott ids (in an array) for the taxa whose LICA is to be found.
@@ -680,6 +706,8 @@ Extract and return the inclusive taxonomic subtree i.e. (a subset of the taxonom
 
 ##### Parameters:
 
+*Parameters with bold type definitions are required.*
+
 **```ott_id``` : long**<br/>
 The OTT id of the taxon of interest.
 
@@ -709,6 +737,8 @@ POST    /taxonomy/taxon
 Get information about a known taxon in the taxonomy.
 
 ##### Parameters:
+
+*Parameters with bold type definitions are required.*
 
 **```ott_id``` : long**<br/>
 The OTT id of the taxon of interest.
@@ -760,6 +790,8 @@ Perform a simple search for indexed studies. To find all studies, omit both the 
 
 ##### Parameters:
 
+*Parameters with bold type definitions are required.*
+
 ```exact``` : boolean<br/>
 Whether to perform exact matching ONLY. Defaults to false, i.e. fuzzy matching is enabled. Fuzzy matching is only available for some string properties.
 
@@ -799,6 +831,8 @@ POST    /studies/find_trees
 Perform a simple search for trees in indexed studies.
 
 ##### Parameters:
+
+*Parameters with bold type definitions are required.*
 
 **```property``` : string**<br/>
 The property to be searched on. A list of searchable properties is available from the [properties](#properties) service.
@@ -1005,6 +1039,8 @@ Get a list of properties that can be used to search for studies and trees.
 
 ##### Parameters:
 
+*Parameters with bold type definitions are required.*
+
 *Example command:*
 
 ```bash
@@ -1034,6 +1070,8 @@ More detailed documentation of the possible arguments and return values (includi
 
 ##### Parameters:
 
+*Parameters with bold type definitions are required.*
+
 *Example command:*
 
 ```bash
@@ -1058,6 +1096,8 @@ GET    /study/{STUDY_ID}/tree/{TREE_ID}
 Given a studyID and the ID of one of its trees, return a JSON object for the tree. More detailed documentation of the possible arguments and return values (including as NEXUS or newick) are at [phylesystem-api/docs/README.md](https://github.com/OpenTreeOfLife/phylesystem-api/blob/docv2/docs/README.md#fine-grained-access-via-get)
 
 ##### Parameters:
+
+*Parameters with bold type definitions are required.*
 
 *Example command:*
 

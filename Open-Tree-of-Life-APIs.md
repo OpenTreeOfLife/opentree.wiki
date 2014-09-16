@@ -2247,23 +2247,47 @@ The ott id of the node of interest. This argument may not be combined with `node
 *Example command:*
 
 ```bash
-$ curl -X POST http://devapi.opentreeoflife.org/v2/graph/node_info -H "content-type:application/json" -d '{"node_id":3019459}'
+$ curl -X POST http://devapi.opentreeoflife.org/v2/graph/node_info -H "content-type:application/json" -d '{"ott_id":810751}'
 ```
 
 *Example result:*    
 ```json
 {
-  "synth_sources" : [ "pg_2926_6757_a2c48df995ddc9fd208986c3d4225112550c8452", "pg_2573_5959_a2c48df995ddc9fd208986c3d4225112550c8452", "taxonomy", "pg_420_522_a2c48df995ddc9fd208986c3d4225112550c8452" ],
+  "synth_sources" : [ {
+    "study_id" : "pg_2853",
+    "git_sha" : "a2c48df995ddc9fd208986c3d4225112550c8452",
+    "tree_id" : "6624"
+  }, {
+    "study_id" : "taxonomy",
+    "git_sha" : "",
+    "tree_id" : ""
+  }, {
+    "study_id" : "pg_420",
+    "git_sha" : "a2c48df995ddc9fd208986c3d4225112550c8452",
+    "tree_id" : "522"
+  } ],
   "in_synth_tree" : true,
-  "rank" : "class",
+  "rank" : "family",
   "in_graph" : true,
-  "name" : "Aves",
-  "num_tips" : 14088,
-  "ott_id" : 81461,
-  "num_synth_children" : 14088,
-  "tax_source" : "ncbi:8782,gbif:212,irmng:1142",
-  "tree_sources" : [ "pg_2573_5959_a2c48df995ddc9fd208986c3d4225112550c8452", "taxonomy", "pg_420_522_a2c48df995ddc9fd208986c3d4225112550c8452" ],
-  "node_id" : 3019459
+  "name" : "Trochilidae",
+  "num_tips" : 371,
+  "ott_id" : 810751,
+  "num_synth_children" : 371,
+  "tax_source" : "ncbi:9242,gbif:5289,irmng:104628",
+  "tree_sources" : [ {
+    "study_id" : "pg_2853",
+    "git_sha" : "a2c48df995ddc9fd208986c3d4225112550c8452",
+    "tree_id" : "6624"
+  }, {
+    "study_id" : "taxonomy",
+    "git_sha" : "",
+    "tree_id" : ""
+  }, {
+    "study_id" : "pg_420",
+    "git_sha" : "a2c48df995ddc9fd208986c3d4225112550c8452",
+    "tree_id" : "522"
+  } ],
+  "node_id" : 3021732
 }
 ```
 

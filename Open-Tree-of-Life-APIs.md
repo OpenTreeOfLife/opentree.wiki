@@ -64,7 +64,7 @@ Return a list of source studies
 *Example command:*
 
 ```bash
-$ curl -X POST http://devapi.opentreeoflife.org/v2/tree_of_life/about -H "content-type:application/json"  -d '{"study_list":false}'
+$ curl -X POST http://api.opentreeoflife.org/v2/tree_of_life/about -H "content-type:application/json"  -d '{"study_list":false}'
 
 ```
 
@@ -106,7 +106,7 @@ A set of ott ids
 *Example command:*
 
 ```bash
-$ curl -X POST http://devapi.opentreeoflife.org/v2/tree_of_life/mrca -H "content-type:application/json" -d '{"ott_ids":[412129, 536234]}'
+$ curl -X POST http://api.opentreeoflife.org/v2/tree_of_life/mrca -H "content-type:application/json" -d '{"ott_ids":[412129, 536234]}'
 ```
 
 *Example result:*    
@@ -156,7 +156,7 @@ The identifier for the synthesis tree. We currently only support a single draft 
 *Example command:*
 
 ```bash
-$ curl -X POST http://devapi.opentreeoflife.org/v2/tree_of_life/subtree -H "content-type:application/json" -d '{"ott_id":3599390}'
+$ curl -X POST http://api.opentreeoflife.org/v2/tree_of_life/subtree -H "content-type:application/json" -d '{"ott_id":3599390}'
 ```
 
 *Example result:*    
@@ -193,7 +193,7 @@ OTT ids indicating nodes to be used as tips in the induced tree
 *Example command:*
 
 ```bash
-$ curl -X POST http://devapi.opentreeoflife.org/v2/tree_of_life/induced_subtree -H "content-type:application/json" -d '{"ott_ids":[292466, 501678, 267845, 666104, 316878, 102710, 176458]}'
+$ curl -X POST http://api.opentreeoflife.org/v2/tree_of_life/induced_subtree -H "content-type:application/json" -d '{"ott_ids":[292466, 501678, 267845, 666104, 316878, 102710, 176458]}'
 ```
 
 *Example result:*    
@@ -234,7 +234,7 @@ Returns summary information about the entire graph database, including identifie
 *Example command:*
 
 ```bash
-$ curl -X POST http://devapi.opentreeoflife.org/v2/graph/about
+$ curl -X POST http://api.opentreeoflife.org/v2/graph/about
 ```
 
 *Example result:*    
@@ -279,7 +279,7 @@ The name of the return format. The only currently supported format is newick.
 *Example command:*
 
 ```bash
-$ curl -X POST http://devapi.opentreeoflife.org/v2/graph/source_tree -H "content-type:applicatin/json" -d '{"study_id":"pg_420", "tree_id":"522", "git_sha":"a2c48df995ddc9fd208986c3d4225112550c8452"}'
+$ curl -X POST http://api.opentreeoflife.org/v2/graph/source_tree -H "content-type:applicatin/json" -d '{"study_id":"pg_420", "tree_id":"522", "git_sha":"a2c48df995ddc9fd208986c3d4225112550c8452"}'
 ```
 
 *Example result:*    
@@ -316,7 +316,7 @@ The ott id of the node of interest. This argument may not be combined with `node
 *Example command:*
 
 ```bash
-$ curl -X POST http://devapi.opentreeoflife.org/v2/graph/node_info -H "content-type:application/json" -d '{"ott_id":810751}'
+$ curl -X POST http://api.opentreeoflife.org/v2/graph/node_info -H "content-type:application/json" -d '{"ott_id":810751}'
 ```
 
 *Example result:*    
@@ -740,6 +740,9 @@ Extract and return the inclusive taxonomic subtree i.e. (a subset of the taxonom
 **```ott_id``` : long**<br/>
 The OTT id of the taxon of interest.
 
+```label_format``` : string<br/>
+The format for the labels. If provided, this must be one of the options: ["name", "id", "name_and_id","original_name"], indicating whether the node labels should contain (respecitvely) just the cleaned name (i.e. with punctuation and whitespace replaced with underscores), just the ott id, the cleaned name and as well as the ott id (default), or the original name without punctuation removed.
+
 *Example command:*
 
 ```bash
@@ -750,7 +753,7 @@ $ curl -X POST http://devapi.opentreeoflife.org/v2/taxonomy/subtree \
 *Example result:*    
 ```json
 {
-  "subtree" : "(Barnadesia_sp._1151,Barnadesia_arborea,Barnadesia_pycnophylla,Barnadesia_polyacantha,Barnadesia_parviflora,Barnadesia_odorata,Barnadesia_glomerata,Barnadesia_dombeyana,(Barnadesia_lehmannii_var._villosa,Barnadesia_lehmannii_var._lehmannii)Barnadesia_lehmannii,Barnadesia_jelskii,Barnadesia_caryophylla,Barnadesia_sp._Palmer_180,Barnadesia_spinosa)Barnadesia"
+  "subtree" : "(Barnadesia_sp_1151_ott825484,Barnadesia_arborea_ott503052,Barnadesia_pycnophylla_ott503043,Barnadesia_polyacantha_ott503045,Barnadesia_parviflora_ott503064,Barnadesia_odorata_ott503066,Barnadesia_glomerata_ott503056,Barnadesia_dombeyana_ott503058,(Barnadesia_lehmannii_var_villosa_ott1084322,Barnadesia_lehmannii_var_lehmannii_ott1084324)Barnadesia_lehmannii_ott503060,Barnadesia_jelskii_ott503062,Barnadesia_caryophylla_ott515696,Barnadesia_sp_Palmer_180_ott124782,Barnadesia_spinosa_ott13308)Barnadesia_ott515698;"
 }
 ```
 
@@ -774,6 +777,9 @@ The OTT id of the taxon of interest.
 
 ```include_lineage``` : boolean<br/>
 Whether or not to include information about all the higher level taxa that include this one. By default, this option is set to false. If it is set to true, the lineage will be provided in an ordered array, with the least inclusive taxa at lower indices (i.e. higher indices are higher taxa).
+
+```list_terminal_descendants``` : boolean<br/>
+Provide a list of terminal OTT ids contained by this taxon.
 
 *Example command:*
 
@@ -1079,8 +1085,8 @@ $ curl -X POST http://devapi.opentreeoflife.org/v2/studies/properties
 *Example result:*    
 ```json
 {
-  "tree_properties" : [ "ot:studyPublicationReference", "is_deprecated", "ot:focalCladeOTTTaxonName", "ot:studyLastEditor", "ot:comment", "ot:studyModified", "ot:studyLabel", "ot:studyId", "ot:dataDeposit", "ot:studyUploaded", "ot:authorContributed", "ot:studyYear", "ot:focalCladeTaxonName", "ot:tag", "ot:curatorName", "ot:studyPublication", "ot:focalCladeOTTId", "ot:focalClade" ],
-  "study_properties" : [ "ot:studyPublicationReference", "is_deprecated", "ot:focalCladeOTTTaxonName", "ot:studyLastEditor", "ot:comment", "ot:studyModified", "ot:studyLabel", "ot:studyId", "ot:dataDeposit", "ot:studyUploaded", "ot:authorContributed", "ot:studyYear", "ot:focalCladeTaxonName", "ot:tag", "ot:curatorName", "ot:studyPublication", "ot:focalCladeOTTId", "ot:focalClade" ]
+  "tree_properties" : [ "is_deprecated", "ot:treebaseTreeId", "ot:branchLengthMode", "ot:comment", "ot:branchLengthDescription", "ot:nodeLabelMode", "ot:originalLabel", "ot:studyId", "ot:ottId", "ot:treeModified", "ot:treebaseOTUId", "ot:tag", "ot:treeLastEdited", "ot:inferenceMethod", "ot:ottTaxonName", "ot:branchLengthTimeUnits", "ot:nodeLabelDescription", "oti_tree_id" ],
+  "study_properties" : [ "ot:studyPublicationReference", "is_deprecated", "ot:focalCladeOTTTaxonName", "ot:studyLastEditor", "ot:studyLabel", "ot:comment", "ot:studyModified", "ot:studyId", "ot:dataDeposit", "ot:studyUploaded", "ot:authorContributed", "ot:studyYear", "ot:focalCladeTaxonName", "ot:tag", "ot:curatorName", "ot:studyPublication", "ot:focalCladeOTTId", "ot:focalClade" ]
 }
 ```
 

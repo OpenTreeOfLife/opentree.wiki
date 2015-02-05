@@ -46,9 +46,13 @@ Or by the phylogenetic network:
 
 <img src="http://phylo.bio.ku.edu/ot/st/5.png" alt="network5" height="200"></img>
 
-But not by the unresolved tree:
+But not by the set of all trees that resolve the:
 
 <img src="http://phylo.bio.ku.edu/ot/st/6.png" alt="tree6" height="200"></img>
+
+or any other tree because the rooted triplet `((A,C),B)` is not a valid solution.
+
+We hope to prove part (A) of the conjecture by describing an algorithm.
 
 ### "phyloreference placement"
 

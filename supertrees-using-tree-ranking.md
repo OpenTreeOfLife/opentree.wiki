@@ -42,7 +42,13 @@ The follwing set of trees that can be produced by taking the union of all resolu
 <img src="http://phylo.bio.ku.edu/ot/st/3.png" alt="tree3" height="200"></img>
 <img src="http://phylo.bio.ku.edu/ot/st/4.png" alt="tree4" height="200"></img>
 
-Or the phylogenetic network:
+Or by the phylogenetic network:
+
+<img src="http://phylo.bio.ku.edu/ot/st/5.png" alt="network5" height="200"></img>
+
+But not by the unresolved tree:
+
+<img src="http://phylo.bio.ku.edu/ot/st/6.png" alt="tree6" height="200"></img>
 
 ### "phyloreference placement"
 

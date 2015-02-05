@@ -37,12 +37,13 @@ The proof of (B) is straightforward. Consider the inputs:
 <img src="http://phylo.bio.ku.edu/ot/st/1.png" alt="tree1" height="200"></img>
 <img src="http://phylo.bio.ku.edu/ot/st/2.png" alt="tree2" height="150"></img>
 
-The follwing set of trees that can be produced by resolving:
+The follwing set of trees that can be produced by taking the union of all resolutions of both of these trees:
 
 <img src="http://phylo.bio.ku.edu/ot/st/3.png" alt="tree3" height="200"></img>
 <img src="http://phylo.bio.ku.edu/ot/st/4.png" alt="tree4" height="200"></img>
 
-but
+Or the phylogenetic network:
+
 ### "phyloreference placement"
 
 

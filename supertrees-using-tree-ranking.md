@@ -36,6 +36,21 @@ The taxonomic input is a pruned version of OTT created by reading in OTT (2.8) a
 ## algorithmic implications
 The strong preference for grouping based on tree-ranking simplifies the supertree construction problem considerably.
 
+### Preprocessing step 1: pruning tips mapped to non-monophyletic groups.
+Note that the tips of the input trees need not be mapped to a terminal taxon in the pruned OTT.
+The interpretation of such tips is not always clear. We assume the following of a tree, `t`, that has a tip mapped to a higher taxon `Y`:
+
+  * The presence of a `Y` as a tip in `t` should **not** be taken as evidence of the monophyly of the taxon.
+  * If building the supertree with all of the inputs except for the fact that `Y` is pruned from `t` returns a supertree in which `Y` is monophyletic, then we say that the analysis supports the monophyly of `Y`. Note that this is often easy to check by performing small scale synthesis only trees that support or reject the monophyly of `Y`.
+  * If the analysis without `Y` in `t` supports the monophyly of `Y`, then replacing `Y` with a polytomy of all of the contained tips under `Y` conveys the same phylogenetic information as `t` with the exception of the fact that the "taxonomically expansion" appears to provide support for monophyly.
+  * If the analysis without `Y` in `t` rejects the monophyly of `Y`, then the input tree with `Y` as a tip label is difficult to interpret. We assume in these cases, it is acceptable to prune `Y` off `t` because that information from `t` is ambiguous.
+
+We will consider adopting a more aggressive form of pruning to avoid ambiguous inputs: if any of the phyloenetic trees reject the monophyly of the taxon `Y`, then we will prune `Y` from `t`.
+This decision is convenient, but also justifiable because the algorithm has detected that there is some controversy about the meaning of the input.
+
+If no tree rejects the monophyly of the taxon, then the taxonomy will support its monophyly. So the lack of reject of monophyly by a phylogenetic input implies support for monophyly from the full analysis (which includes the taxonomic tree). 
+
+
 ### Conjecture 1: The set of equally optimal trees (A) can be expressed as a forest of rooted phylogenetic networks, but (B) may not necessarily be expressable as a tree.
 
 We will use the phrase "phylogenetic graph" to refer to a direct graph in which each connected component in which each connected component is a phylogenetic network (contains no directed cycles). 

@@ -32,9 +32,17 @@ The tree-ranking simplifies the supertree construction problem considerably.
 
 One can think of an incompletely resolved tree (a tree with polytomies) as representing the set of trees that can be obtained by fully resolving the polytomies (but retaining all groupings in the original trees).
 
-The proof of (B) is straightforward:
-<img src="http://phylo.bio.ku.edu/ot/st/1.svg" alt="tree1"></img>
+The proof of (B) is straightforward. Consider the inputs:
 
+<img src="http://phylo.bio.ku.edu/ot/st/1.png" alt="tree1" height="200"></img>
+<img src="http://phylo.bio.ku.edu/ot/st/2.png" alt="tree2" height="150"></img>
+
+The follwing set of trees that can be produced by resolving:
+
+<img src="http://phylo.bio.ku.edu/ot/st/3.png" alt="tree3" height="200"></img>
+<img src="http://phylo.bio.ku.edu/ot/st/4.png" alt="tree4" height="200"></img>
+
+but
 ### "phyloreference placement"
 
 

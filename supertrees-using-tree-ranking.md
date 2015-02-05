@@ -34,9 +34,11 @@ Of course, emailing comments is another way to provide feedback (see the [opentr
 
 The taxonomic input is a pruned version of OTT created by reading in OTT (2.8) and pruning taxa that have certain flags **Needs documentation!**
 ## algorithmic implications
-The tree-ranking simplifies the supertree construction problem considerably.
+The strong preference for grouping based on tree-ranking simplifies the supertree construction problem considerably.
 
 ### Conjecture 1: The set of equally optimal trees (A) can be expressed as a forest of rooted phylogenetic networks, but (B) may not necessarily be expressable as a tree.
+
+We will use the phrase "phylogenetic graph" to refer to a direct graph in which each connected component in which each connected component is a phylogenetic network (contains no directed cycles). 
 
 One can think of an incompletely resolved tree (a tree with polytomies) as representing the set of trees that can be obtained by fully resolving the polytomies (but retaining all groupings in the original trees).
 
@@ -77,9 +79,15 @@ The procedure that we will call "phyloreference placement" of `X` consists of:
     3. if a path is found, then `X` is attached by creating a loop from the start node of the path to the end node and and adding a parent for `X` along that path.
     4. if the object defined by the phyloreference for `X` does not exist, then the descendant leaf set of the grandparent of `X` is calculated. The LICA of these leaves in `N` will serve as the parent of the `X` when it is attached to the graph.
 
-### Conjecture 2: If a leaf is only present in one input it can be added to the supertree using phyloreference placement as a post-processing step without altering the result.
+### Conjecture 2: prune then "phylogenetic placement" works for single-source clades.
+
+If there exists a node `X` in one input trees, `t` such that all of the leaves correspond to taxa which are not found in any of the of the input trees other than `t`, then we call the group defined by `X` a "single-source clade".
 
 
+If we were to find the phylogenetic graph that represents the optimal solution it would be identical to the solution that one could obtain by:
+  1. pruning the single-source clade from the input tree,
+  2. finding the optimal phylogenetic graph for the pruned inputs,
+  3. using phyloreferencing placement to attach `X` to the graph.
 
 
 ## technical links

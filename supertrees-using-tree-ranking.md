@@ -18,10 +18,10 @@ Of course, emailing comments is another way to provide feedback (see the [opentr
 *Note*: MTH put together this list. #3 may not be agreed upon by all participants.
 
   1. produce a full supertree: The set of taxa associated with leaves of the supertree is the set of "terminals" in the taxonomic input.
-  2. Display as many groupings from the curated input trees as possible.
-    1. *ranked trees property*: If the scoring criterion was a count of the number of groupings, then this would surely by an NP-hard problem **REF needed**. So we use a tree-based ranking system to resolve conflicts for simplicity.
+  2. Display as many groupings from the curated input trees as possible. If the scoring criterion was a count of the number of groupings, then this would surely by an NP-hard problem **REF needed**. 
+    1. *ranked trees property*: For simplicity of implementation, we use a tree-based ranking system to resolve conflicts for simplicity.
     2. *taxonomy last property*: the taxonomy is the lowest ranked input
-  3. Display no unsupported groupings (*sensu* the definition describe [in this doc](https://github.com/OpenTreeOfLife/treemachine/blob/nonsense-1/nonsense/iteb_support_theorem.md))
+  3. Display no unsupported groupings *sensu* the definition describe [in this doc](https://github.com/OpenTreeOfLife/treemachine/blob/nonsense-1/nonsense/iteb_support_theorem.md).
 
 ## technical links
 See [this page](https://github.com/OpenTreeOfLife/treemachine/wiki/MaxWeightOfInputTreeEdgesDisplayed) for one discussion of a scoring criterion which MTH thinks could be viewed as a criterion that the automated "tree synthesis" attempts to solve.

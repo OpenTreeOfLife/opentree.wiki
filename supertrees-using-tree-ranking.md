@@ -104,6 +104,11 @@ If we were to find the phylogenetic graph that represents the optimal solution i
   2. finding the optimal phylogenetic graph for the pruned inputs,
   3. using phyloreferencing placement to attach `X` to the graph.
 
+### Conjecture 3: Building the phylogenetic graph by adding one tree at a time produces the optimal solution.
+Because of the strong preference for groupings from trees of high importance, the algorithm does not need to consider the downstream consequences of adding a split.
+A greedy approach works because the addition of weight to the score from satisfying one edge from a high importance tree is larger than the score benefit from adding *all* of the groupings from trees of lower importance.
+
+*note*: should also demonstrate that the order that you try to add groups from within the same tree does not have side effects - in the sense that any order of additions of groups from a tree to a network will result in the same output. This seems intuitive because all of the groupings within the same tree are compatible. But I am not certain if it holds, given that we are adding to phylogenetic network (rather than a tree).
 
 ## technical links
 See [this page](https://github.com/OpenTreeOfLife/treemachine/wiki/MaxWeightOfInputTreeEdgesDisplayed) for one discussion of a scoring criterion which MTH thinks could be viewed as a criterion that the automated "tree synthesis" attempts to solve.

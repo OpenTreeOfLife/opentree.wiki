@@ -24,7 +24,15 @@ Of course, emailing comments is another way to provide feedback (see the [opentr
   3. Display no unsupported groupings *sensu* the definition describe [in this doc](https://github.com/OpenTreeOfLife/treemachine/blob/nonsense-1/nonsense/iteb_support_theorem.md).
   4. *this one definitely needs some work:* we might want some statement about the placement of groups that appear in only one source tree. Perhaps: when there is a large set of attachment points to which a group can be attached and still display the same set of input tree edges, then the group should be attached at the point closest to the root that is consistent with these displayed set.  This placement is in the spirit of the Adams consensus of all of the attachment points.
 
+#### other assumptions:
+  1. the tips of all input trees have been mapped to a common taxonomy (a pruned version of OTT in our case),
+  2. if more than one species maps to the same OTT ID, then the tree has been pruned until this is not the case.
+  3. if a tip maps to a higher taxon in OTT and another tip in the tree maps to taxon within the higher taxon, then one of the tips has been pruned (process repeated until the condition no longer applies).
+  4. labels of internal nodes in the input phylogeny are ignored by the supertree algorithm.
+  5. any redundant nodes (nodes of out-degree=1) have been suppressed.
+  6. all trees are rooted.
 
+The taxonomic input is a pruned version of OTT created by reading in OTT (2.8) and pruning taxa that have certain flags **Needs documentation!**
 ## algorithmic implications
 The tree-ranking simplifies the supertree construction problem considerably.
 
@@ -50,14 +58,28 @@ But not by the set of all trees that resolve the:
 
 <img src="http://phylo.bio.ku.edu/ot/st/6.png" alt="tree6" height="200"></img>
 
-or any other tree because the rooted triplet `((A,C),B)` is not a valid solution.
+or any other tree because no tree displaying the rooted triplet `((A,C),B)` is a valid solution.
 
 We hope to prove part (A) of the conjecture by describing an algorithm.
 
 ### "phyloreference placement"
+Consider the case of an clade or single tip referred to as `X` is present in an input tree, `t`, but:
+
+  1. no taxa assigned to `X` a have been added to a directed phylogengetic network, `N`, and
+  2. `N` has all of the other taxa from in `t` a connected component.
+  3. the edge that connects `X` to the rest of `t` is not a edge adjacent to a root with out-degree=2. 
+
+The procedure that we will call "phyloreference placement" of `X` consists of:
+  1. generating a phylogenetic definition of the node or edge that `X` attaches to in `t` which uses as designators all of the relevant leaf taxa `t` except the taxa under `X`. This could be the definition of an edge (if the parent of `X` is bifurcating, or a node if the parent of `X` is a polytomy). In the case of a node definition the phyloreference is a statement of all of the taxa that descend from the node. For an edge definition, the descendant taxa of the edge and the "outgroup" are all included in the definition.
+  2. looking for a corresponding edge, path, or node in `N` based on the definition:
+    1. if an edge is found, `X` is added to the `N` creating a parent for it that bisects the edge;
+    2. if a node is found, then it is treated as the parent to `X`
+    3. if a path is found, then `X` is attached by creating a loop from the start node of the path to the end node and and adding a parent for `X` along that path.
+    4. if the object defined by the phyloreference for `X` does not exist, then the descendant leaf set of the grandparent of `X` is calculated. The LICA of these leaves in `N` will serve as the parent of the `X` when it is attached to the graph.
+
+### Conjecture 2: If a leaf is only present in one input it can be added to the supertree using phyloreference placement as a post-processing step without altering the result.
 
 
-### Conjecture 2: If a leaf is only present in one input it can be added to the supertree using phyloreference placement as a post-processing step
 
 
 ## technical links

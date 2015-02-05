@@ -28,9 +28,12 @@ Of course, emailing comments is another way to provide feedback (see the [opentr
 ## algorithmic implications
 The tree-ranking simplifies the supertree construction problem considerably.
 
-### Conjecture 1: The set of equally optimal trees can be expressed as a forest of rooted phylogenetic networks. But not necessarily a tree.
+### Conjecture 1: The set of equally optimal trees (A) can be expressed as a forest of rooted phylogenetic networks, but (B) may not necessarily be expressable as a tree.
 
-One can think of an incompletely resolved tree (a tree with polytomies) as representing the set of trees that can be obtained by fully resolving the polytomies (but retaining all groupings in the original trees).  
+One can think of an incompletely resolved tree (a tree with polytomies) as representing the set of trees that can be obtained by fully resolving the polytomies (but retaining all groupings in the original trees).
+
+The proof of (B) is straightforward:
+<img src="http://phylo.bio.ku.edu/ot/st/1.svg" alt="tree1"></img>
 
 ### "phyloreference placement"
 

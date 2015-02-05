@@ -24,6 +24,20 @@ Of course, emailing comments is another way to provide feedback (see the [opentr
   3. Display no unsupported groupings *sensu* the definition describe [in this doc](https://github.com/OpenTreeOfLife/treemachine/blob/nonsense-1/nonsense/iteb_support_theorem.md).
   4. *this one definitely needs some work:* we might want some statement about the placement of groups that appear in only one source tree. Perhaps: when there is a large set of attachment points to which a group can be attached and still display the same set of input tree edges, then the group should be attached at the point closest to the root that is consistent with these displayed set.  This placement is in the spirit of the Adams consensus of all of the attachment points.
 
+
+## algorithmic implications
+The tree-ranking simplifies the supertree construction problem considerably.
+
+### Conjecture 1: The set of equally optimal trees can be expressed as a forest of rooted phylogenetic networks. But not necessarily a tree.
+
+One can think of an incompletely resolved tree (a tree with polytomies) as representing the set of trees that can be obtained by fully resolving the polytomies (but retaining all groupings in the original trees).  
+
+### "phyloreference placement"
+
+
+### Conjecture 2: If a leaf is only present in one input it can be added to the supertree using phyloreference placement as a post-processing step
+
+
 ## technical links
 See [this page](https://github.com/OpenTreeOfLife/treemachine/wiki/MaxWeightOfInputTreeEdgesDisplayed) for one discussion of a scoring criterion which MTH thinks could be viewed as a criterion that the automated "tree synthesis" attempts to solve.
 This page will discuss some algorithmic considerations about this style of synthesis.

@@ -36,7 +36,15 @@ The taxonomic input is a pruned version of OTT created by reading in OTT (2.8) a
 ## algorithmic implications
 The strong preference for grouping based on tree-ranking simplifies the supertree construction problem considerably.
 
-### Preprocessing step 1: pruning tips mapped to non-monophyletic groups.
+### Preprocessing: mapping to deepest
+One very important processing step that treemachine does is [remapping a tip in a tree to the deepest taxon](https://github.com/OpenTreeOfLife/treemachine/blob/da4f461faf27d69407ff352236b212b647a68753/src/main/java/opentree/GraphImporter.java#L330) that it could be considered to exemplify.
+MTH does not know if this step is discussed in any publication.
+
+Operationally, this step consists of finding the deepest node in the taxonomy that is an ancestor of the tip's taxonomic label, but which is not an ancestor of any taxa that are the "outgroup" of that leaf with respect to the input tree.
+
+
+
+### Preprocessing step 2: pruning tips mapped to non-monophyletic groups.
 Note that the tips of the input trees need not be mapped to a terminal taxon in the pruned OTT.
 The interpretation of such tips is not always clear. We assume the following of a tree, `t`, that has a tip mapped to a higher taxon `Y`:
 
@@ -113,9 +121,6 @@ A greedy approach works because the addition of weight to the score from satisfy
 ## technical links
 See [this page](https://github.com/OpenTreeOfLife/treemachine/wiki/MaxWeightOfInputTreeEdgesDisplayed) for one discussion of a scoring criterion which MTH thinks could be viewed as a criterion that the automated "tree synthesis" attempts to solve.
 This page will discuss some algorithmic considerations about this style of synthesis.
-
-
-
 
 
 

@@ -36,7 +36,9 @@ The taxonomic input is a pruned version of OTT created by reading in OTT (2.8) a
 ## algorithmic implications
 The strong preference for grouping based on tree-ranking simplifies the supertree construction problem considerably.
 
-### Preprocessing: mapping to deepest
+### Preprocessing: mapping to deepest taxon
+#### The tip-as-deepest-taxon-exemplar approach
+
 One very important processing step that treemachine does is [remapping a tip in a tree to the deepest taxon](https://github.com/OpenTreeOfLife/treemachine/blob/da4f461faf27d69407ff352236b212b647a68753/src/main/java/opentree/GraphImporter.java#L330) that it could be considered to exemplify.
 MTH does not know if this step is discussed in any publication.
 
@@ -65,20 +67,35 @@ and the second tree :
 
 Because of this reinterpretation, the first and second tree are now seen as in conflict. 
 Using the tree ranking, the former is preferred, and the taxonomy fills out the tip labels. 
-Thus the "tip-as-taxon-exemplar solution" is:
+Thus the "tip-as-deepest-taxon-exemplar solution" is:
 
 <img src="http://phylo.bio.ku.edu/ot/st/10.png" alt="taxon as exemplar" height="150"></img>
 
-#### Which to prefer "phylo-only" or "tip-as-taxon-exemplar" ?
+#### Which to prefer "phylo-only" or "tip-as-deepest-taxon-exemplar" ?
 Frustratingly, it is probably not the case that one of these solutions is always best.
 Treemachine's "tip-as-taxon-exemplar" approach allows many more trees to make overlapping statements, so it leads to correctly highlighting the conflict in many cases.
 
-For example that A1 and A2 were the chimps *Pan troglodytes* and *Pan bonobo* respectively; B1 and B2 were two species in the genus *Equus* (horses); and C1 and C2 were two lemmings (cute little things in the genus *Lemmus*).  If that were the case, then it is highly unlikely that the taxonomic understanding of the tips is so wrong that A, B, and C are not actually exemplars of the same, real taxon. Clearly the two phylogenies are conflicting with respect to the relationships between Primates, Rodents, and Perissodactyls. The "phylo-only" solution implies that *Pan troglodytes* would be closer to one of the *Equus* species than it is to *Pan bonobo*. Which is just silly.
+Imagine that A1 and A2 were the chimps *Pan troglodytes* and *Pan bonobo* respectively; B1 and B2 were two species in the genus *Equus* (horses); and C1 and C2 were two lemmings (cute little things in the genus *Lemmus*).  If that were the case, then the taxonomy would have many more level in this case, but the deepest-taxon-exemplified by the leaves would be something like Primates, Perissodactyla, and Rodentia. It is highly unlikely that the taxonomic understanding of the tips is so wrong that these deeper groups are not monophyletic with respect to these tips. Clearly this would be a case of two phylogenies conflicting with respect to the relationships between Primates, Rodents, and Perissodactyls. The "phylo-only" solution would imply that *Pan troglodytes* is more closely related one of the *Equus* species than it is to *Pan bonobo*. Which is just silly.
 
 However, if the phylo-only solution is an appealing one if the tips are all closely related species in some poorly studied taxon with  lots of "wastebin" groups.
-For example, if all 6 species were in the notoriously difficult [Lygosominae group](http://en.wikipedia.org/wiki/Lygosominae) of skinks, then we might be much happier to believe that the phylo-only solution is a better statement of what we know. If there were more species in A, B, and C which are not sampled in an input phylogeny, then they should go in a polytomy at the base of the phylo-only solution, because the phylo-only solution reveals the fact that A, B, and C are not monophyletic taxa.
+For example, if all 6 species were in the notoriously difficult [Lygosominae group](http://en.wikipedia.org/wiki/Lygosominae) of skinks, then we might be much happier to believe that the phylo-only solution is a better statement of what we know. We can make some statements about the species that have been sampled in a phylogeny. All other members of these "taxa" should just be attatched as a polytomy at the base of the phylo-only solution, because the phylo-only solution reveals the fact that A, B, and C are not monophyletic taxa.
 
+One could imagine counting the intervening number of higher taxa to decide which of these approaches should be used.
+That could lead to some easy rule like "you can remap back X levels but no more in the taxonomy."
+But that sounds arbitrary, too sensitive to the taxonomic input, and not terribly transparent (unless you are staring at the taxonomic tree when interpreting the synthetic tree).
 
+### Proposal for preprocessing step 1: remap tips to deepest uncontested taxon which they exemplify.
+This would entail:
+  1. reading in the taxonomy,
+  2. reading in each of the input trees (with no remapping of leaves to deeper taxa)
+  3. flagging an each taxon for which there is some conflict (at least one tree disagrees with the monophyly of the group). Mark these taxonomic nodes as "contested taxa" 
+  4. reprocessing the tips of the input trees and remapping each leaf by moving to higher taxon that the leaf could exemplify (as treemachine does), but with the modification that the remapping stops at a taxon if the parent of the taxon is a contested taxon.
+
+Note that this would not have any special abilities to force the mapping into the preffered interpretation of taxonomic labels. Getting that right seems to involve some biological knowledge.
+
+If the tips in the example above were from wastebin groups, then this proposal would not detect the problem. In the inputs above there is no evidence of non-monophyly of A, B, or C in any single input tree (the evidence of non monophyly is in the phylo-only solution).  So in the example above, the " remap tips to deepest uncontested taxon" approach would be the same as the "remap tips to deepest taxon"
+
+However, adopting the "remap tips to deepest uncontested taxon" approach to supertrees would mean that any cases of the taxonomy of wastebin groups being taken to seriously has an obvious, data curation solution: add a tree that provides evidence for the non-monophyly of the taxa. If someone added such a tree, then the next run of the supertree algorithm will see the conflict, and would treat the input labels of these 2 trees differently - they would stay tied to taxa closer to the species names that the study curator mapped the tips to.
 
 ### Preprocessing step 2: pruning tips mapped to non-monophyletic groups.
 Note that the tips of the input trees need not be mapped to a terminal taxon in the pruned OTT.

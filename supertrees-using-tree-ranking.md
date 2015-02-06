@@ -42,7 +42,21 @@ MTH does not know if this step is discussed in any publication.
 
 Operationally, this step consists of finding the deepest node in the taxonomy that is an ancestor of the tip's taxonomic label, but which is not an ancestor of any taxa that are the "outgroup" of that leaf with respect to the input tree.
 
+To understand why this is important, consider the following inputs. 
 
+The highest ranked tree: <img src="http://phylo.bio.ku.edu/ot/st/7.png" alt="tree7" height="150"></img>
+The second tree:
+<img src="http://phylo.bio.ku.edu/ot/st/8.png" alt="tree2" height="150"></img>
+
+And the taxonomic tree: 
+<img src="http://phylo.bio.ku.edu/ot/st/9.png" alt="tree2" height="150"></img>
+
+Note that the phylogenetic inputs have no overlap in their leaf sets.
+Thus, directly applyting the tree ranking score criterion (called WSITED on [this page](https://github.com/OpenTreeOfLife/treemachine/wiki/MaxWeightOfInputTreeEdgesDisplayed)) to these inputs would return the following "phylo-only" tree.
+
+phylo-only solution: <img src="http://phylo.bio.ku.edu/ot/st/11.png" alt="tree2" height="150"></img>
+
+That solution displays both of the groups from the input trees, but lacks any of the 3 higher level taxa.
 
 ### Preprocessing step 2: pruning tips mapped to non-monophyletic groups.
 Note that the tips of the input trees need not be mapped to a terminal taxon in the pruned OTT.

@@ -54,9 +54,31 @@ And the taxonomic tree:
 Note that the phylogenetic inputs have no overlap in their leaf sets.
 Thus, directly applyting the tree ranking score criterion (called WSITED on [this page](https://github.com/OpenTreeOfLife/treemachine/wiki/MaxWeightOfInputTreeEdgesDisplayed)) to these inputs would return the following "phylo-only" tree.
 
-phylo-only solution: <img src="http://phylo.bio.ku.edu/ot/st/11.png" alt="tree2" height="150"></img>
+phylo-only solution: <img src="http://phylo.bio.ku.edu/ot/st/11.png" alt="phyloonly" height="150"></img>
 
 That solution displays both of the groups from the input trees, but lacks any of the 3 higher level taxa.
+
+Because of the treemachine remapping to the deepest exemplified taxon, it would preprocess the inputs to:
+The highest ranked tree: <img src="http://phylo.bio.ku.edu/ot/st/remapped7.png" alt="remapped7" height="150"></img>
+and the second tree :
+<img src="http://phylo.bio.ku.edu/ot/st/remapped8.png" alt="remapped8" height="150"></img>
+
+Because of this reinterpretation, the first and second tree are now seen as in conflict. 
+Using the tree ranking, the former is preferred, and the taxonomy fills out the tip labels. 
+Thus the "tip-as-taxon-exemplar solution" is:
+
+<img src="http://phylo.bio.ku.edu/ot/st/10.png" alt="taxon as exemplar" height="150"></img>
+
+#### Which to prefer "phylo-only" or "tip-as-taxon-exemplar" ?
+Frustratingly, it is probably not the case that one of these solutions is always best.
+Treemachine's "tip-as-taxon-exemplar" approach allows many more trees to make overlapping statements, so it leads to correctly highlighting the conflict in many cases.
+
+For example that A1 and A2 were the chimps *Pan troglodytes* and *Pan bonobo* respectively; B1 and B2 were two species in the genus *Equus* (horses); and C1 and C2 were two lemmings (cute little things in the genus *Lemmus*).  If that were the case, then it is highly unlikely that the taxonomic understanding of the tips is so wrong that A, B, and C are not actually exemplars of the same, real taxon. Clearly the two phylogenies are conflicting with respect to the relationships between Primates, Rodents, and Perissodactyls. The "phylo-only" solution implies that *Pan troglodytes* would be closer to one of the *Equus* species than it is to *Pan bonobo*. Which is just silly.
+
+However, if the phylo-only solution is an appealing one if the tips are all closely related species in some poorly studied taxon with  lots of "wastebin" groups.
+For example, if all 6 species were in the notoriously difficult [Lygosominae group](http://en.wikipedia.org/wiki/Lygosominae) of skinks, then we might be much happier to believe that the phylo-only solution is a better statement of what we know. If there were more species in A, B, and C which are not sampled in an input phylogeny, then they should go in a polytomy at the base of the phylo-only solution, because the phylo-only solution reveals the fact that A, B, and C are not monophyletic taxa.
+
+
 
 ### Preprocessing step 2: pruning tips mapped to non-monophyletic groups.
 Note that the tips of the input trees need not be mapped to a terminal taxon in the pruned OTT.

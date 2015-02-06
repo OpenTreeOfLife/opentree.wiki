@@ -58,7 +58,7 @@ Thus, directly applyting the tree ranking score criterion (called WSITED on [thi
 
 phylo-only solution: <img src="http://phylo.bio.ku.edu/ot/st/11.png" alt="phyloonly" height="150"></img>
 
-That solution displays both of the groups from the input trees, but lacks any of the 3 higher level taxa.
+That solution displays both of the groups from the input phylogenies, but lacks any of the 3 higher level taxa from the taxonomic input.
 
 Because of the treemachine remapping to the deepest exemplified taxon, it would preprocess the inputs to:
 The highest ranked tree: <img src="http://phylo.bio.ku.edu/ot/st/remapped7.png" alt="remapped7" height="150"></img>

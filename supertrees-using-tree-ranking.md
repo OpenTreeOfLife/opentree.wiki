@@ -69,7 +69,7 @@ Because of this reinterpretation, the first and second tree are now seen as in c
 Using the tree ranking, the former is preferred, and the taxonomy fills out the tip labels. 
 Thus the "tip-as-deepest-taxon-exemplar solution" is:
 
-<img src="http://phylo.bio.ku.edu/ot/st/10.png" alt="taxon as exemplar" height="150"></img>
+<img src="http://phylo.bio.ku.edu/ot/st/deepest-exemplifies.png" alt="taxon as exemplar" height="150"></img>
 
 #### Which to prefer "phylo-only" or "tip-as-deepest-taxon-exemplar" ?
 Frustratingly, it is probably not the case that one of these solutions is always best.

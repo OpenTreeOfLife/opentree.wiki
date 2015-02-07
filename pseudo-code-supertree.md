@@ -141,7 +141,7 @@ for ott_id, nodes in ottId2leaf.items():
         uniq_o2n[ott_id] = ex
     else:
         uniq_o2n[ott_id] = nodes[0]
-if len(uniq_o2n) < 3:
+if len(uniq_o2n) is less than 3:
     raise CurationError({'tree_errors': 'fewer than 3 nodes mapped to unique, non-nested OTT taxa'}, prov)
 suppressed_internals = tree.prune(pruned_leaves)
 suppressed_internals.extend(tree.prune(pruned_higher_taxon))

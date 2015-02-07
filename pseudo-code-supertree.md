@@ -187,7 +187,7 @@ for input_tree in inputs:
                 remap.append((leaf, taxon, new_taxon))
 suppressed_internals = tree.prune(prune)
 store_level_2_remapping(tree)
-if tree.num_tips < 3:
+if tree.num_tips is less than 3:
     WARN('removing of leaves that were mapped to contested higher taxa resulted in an uninformative input...')
 tree.remap_taxa(remap)
 store_level_3_remapping(tree)
@@ -200,7 +200,7 @@ taxonomy.write_newick(open(pruned_taxo_filepath, 'w'), internal_names=True)
 </pre>
 
 
-### Step 3. Prune singeltons from input set
+### Step 3. Prune singletons from input set
 
 Input
 

@@ -13,6 +13,8 @@ Web2py uses a `@cache` decorator to designate controller actions whose responses
 ```
 The "query string" portion of this key is reconstructed from `request.vars`, so it captures all arguments, whether originally sent via `GET` or `POST`. For example, this is needed to distinguish calls to `getSyntheticTree`, which would otherwise all return a single response (a single arguson view).
 
+When a cached controller action is called, web2py will check the cache to see if there's a response under the proposed key. If found, this is returned immediately; if not found, the controller action is called normally, and its result stored in the cache before being returned to the caller.
+
 ### How to call APIs for cached results
 
 Since **phylesystem-api** (a web2py app) is the default recipient for calls to `api.opentreeoflife.org`, we've added the caching hooks there. This also makes for [a single, generic controller action `cached` in the default controller](https://github.com/OpenTreeOfLife/phylesystem-api/blob/1bc79164cf585b2a0c2783749eba348081159601/controllers/default.py#L127-L174). Any Open Tree API method can be called via this proxy, simply by adding `cached/` immediately after the domain for an API method.

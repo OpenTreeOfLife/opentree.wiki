@@ -8,8 +8,8 @@ Initially, cached values are stored in RAM and set to never expire. To clear all
 
 Web2py uses a `@cache` decorator to designate controller actions whose responses will be cached. [Arguments to this decorator](https://github.com/OpenTreeOfLife/phylesystem-api/blob/1bc79164cf585b2a0c2783749eba348081159601/controllers/default.py#L128-L130) are evaluated on each request, include one which lets us define a unique **cache key** for each method call and its arguments, for example:
 ```
-  /cached/taxomachine/v1/getContextsJSON
-  /cached/treemachine/v1/getSyntheticTree?format=arguson&maxDepth=3&subtreeNodeID=170042&treeID=otol.draft.22
+  taxomachine/v1/getContextsJSON
+  treemachine/v1/getSyntheticTree?format=arguson&maxDepth=3&subtreeNodeID=170042&treeID=otol.draft.22
 ```
 The "query string" portion of this key is reconstructed from `request.vars`, so it captures all arguments, whether originally sent via `GET` or `POST`. For example, this is needed to distinguish calls to `getSyntheticTree`, which would otherwise all return a single response (a single arguson view).
 

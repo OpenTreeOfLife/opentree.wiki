@@ -96,22 +96,26 @@ If the tips in the example above were from wastebin groups, then this proposal w
 
 On the positive side, adopting the "remap tips to deepest uncontested taxon" approach to supertrees would mean that any cases of the taxonomy of wastebin groups being taken to seriously has an obvious, data curation response: "Someone, please add a tree that provides evidence for the non-monophyly of the taxa". If someone added such a tree, then the next run of the supertree algorithm will see the conflict, and would treat the input labels of these 2 trees differently - they would stay tied to taxa closer to the species names that the study curator mapped the tips to.
 
-## algorithmic implications
-The strong preference for grouping based on tree-ranking simplifies the supertree construction problem considerably.
-
 ### Preprocessing step 2: pruning tips mapped to non-monophyletic groups.
 Note that the tips of the input trees need not be mapped to a terminal taxon in the pruned OTT.
 The interpretation of such tips is not always clear. We assume the following of a tree, `t`, that has a tip mapped to a higher taxon `Y`:
 
   * The presence of a `Y` as a tip in `t` should **not** be taken as evidence of the monophyly of the taxon.
-  * If building the supertree with all of the inputs except for the fact that `Y` is pruned from `t` returns a supertree in which `Y` is monophyletic, then we say that the analysis supports the monophyly of `Y`. Note that this is often easy to check by performing small scale synthesis only trees that support or reject the monophyly of `Y`.
+  * If building the supertree with all of the inputs except for the fact that `Y` is pruned from `t` returns a supertree in which `Y` is monophyletic, then we say that the analysis supports the monophyly of `Y`. Note that, in many cases, this might be easy to check by performing small scale synthesis only trees that support or reject the monophyly of `Y`.
   * If the analysis without `Y` in `t` supports the monophyly of `Y`, then replacing `Y` with a polytomy of all of the contained tips under `Y` conveys the same phylogenetic information as `t` with the exception of the fact that the "taxonomically expansion" appears to provide support for monophyly.
-  * If the analysis without `Y` in `t` rejects the monophyly of `Y`, then the input tree with `Y` as a tip label is difficult to interpret. We assume in these cases, it is acceptable to prune `Y` off `t` because that information from `t` is ambiguous.
+  * If the analysis without `Y` in `t` rejects the monophyly of `Y`, then the input tree with `Y` as a tip label is difficult to interpret. We assume in these cases, it is acceptable to prune `Y` off of tree `t` because that information from `t` about this group of species is ambiguous.
 
-We will consider adopting a more aggressive form of pruning to avoid ambiguous inputs: if any of the phyloenetic trees reject the monophyly of the taxon `Y`, then we will prune `Y` from `t`.
-This decision is convenient, but also justifiable because the algorithm has detected that there is some controversy about the meaning of the input.
+
+
+#### Proposal for preprocessing step #2: prune tips mapped to contested taxa
+We will consider adopting a more aggressive form of pruning to avoid ambiguous inputs: if any of the phyloenetic trees reject the monophyly of the taxon `Y`, then we will prune `Y` from `t`. In other words, if (based on the trees other than `t`), `Y` is a "contested taxon", then we will prune `Y` when processing `t`. This decision is convenient, but also justifiable because the algorithm has detected that there is some controversy about the meaning of the input.
 
 If no tree rejects the monophyly of the taxon, then the taxonomy will support its monophyly. So the lack of reject of monophyly by a phylogenetic input implies support for monophyly from the full analysis (which includes the taxonomic tree). 
+
+If a tip is mapped to a non-leaf taxon, and it is not pruned, then it will be subjected to the "remap to deepest uncontested taxon" rule described as preprocessing step 1.
+
+## Algorithmic implications
+The strong preference for grouping based on tree-ranking simplifies the supertree construction problem considerably.
 
 
 ### Conjecture 1: The set of equally optimal trees (A) can be expressed as a forest of rooted phylogenetic networks, but (B) may not necessarily be expressable as a tree.

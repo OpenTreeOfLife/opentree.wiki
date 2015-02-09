@@ -146,7 +146,7 @@ or any other tree because no tree displaying the rooted triplet `((A,C),B)` is a
 
 We hope to prove part (A) of the conjecture by describing an algorithm.
 
-### "phyloreference placement"
+### Terminology: "phyloreference placement"
 Consider the case of an clade or single tip referred to as `X` is present in an input tree, `t`, but:
 
   1. no taxa assigned to `X` a have been added to a directed phylogengetic network, `N`, and
@@ -161,9 +161,9 @@ The procedure that we will call "phyloreference placement" of `X` consists of:
     3. if a path is found, then `X` is attached by creating a loop from the start node of the path to the end node and and adding a parent for `X` along that path.
     4. if the object defined by the phyloreference for `X` does not exist, then the descendant leaf set of the grandparent of `X` is calculated. The LICA of these leaves in `N` will serve as the parent of the `X` when it is attached to the graph.
 
-### Conjecture 2: prune then "phylogenetic placement" works for single-source clades.
+### Conjecture 2: The procedure "prune off singletons, infer the graph, then use 'phylogenetic placement' to add the singletons" finds the optimal solution.
 
-If there exists a node `X` in one input trees, `t` such that all of the leaves correspond to taxa which are not found in any of the of the input trees other than `t`, then we call the group defined by `X` a "single-source clade".
+If there exists a node `X` in one input trees, `t` such that all of the leaves correspond to taxa which are not found in any of the of the input trees other than `t`, then we call the group defined by `X` a "single-source clade" or a "singleton."
 
 
 If we were to find the phylogenetic graph that represents the optimal solution it would be identical to the solution that one could obtain by:
@@ -171,7 +171,7 @@ If we were to find the phylogenetic graph that represents the optimal solution i
   2. finding the optimal phylogenetic graph for the pruned inputs,
   3. using phyloreferencing placement to attach `X` to the graph.
 
-### Conjecture 3: Building the phylogenetic graph by adding one tree at a time produces the optimal solution.
+### Conjecture 3: Building the phylogenetic graph by adding one tree at a time (in rank order) produces the optimal solution.
 Because of the strong preference for groupings from trees of high importance, the algorithm does not need to consider the downstream consequences of adding a split.
 A greedy approach works because the addition of weight to the score from satisfying one edge from a high importance tree is larger than the score benefit from adding *all* of the groupings from trees of lower importance.
 

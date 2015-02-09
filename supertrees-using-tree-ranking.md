@@ -33,8 +33,6 @@ Of course, emailing comments is another way to provide feedback (see the [opentr
   6. all trees are rooted.
 
 The taxonomic input is a pruned version of OTT created by reading in OTT (2.8) and pruning taxa that have certain flags **Needs documentation!**
-## algorithmic implications
-The strong preference for grouping based on tree-ranking simplifies the supertree construction problem considerably.
 
 ### Preprocessing: mapping to deepest taxon
 #### The tip-as-deepest-taxon-exemplar approach
@@ -44,7 +42,7 @@ MTH does not know if this step is discussed in any publication.
 
 Operationally, this step consists of finding the deepest node in the taxonomy that is an ancestor of the tip's taxonomic label, but which is not an ancestor of any taxa that are the "outgroup" of that leaf with respect to the input tree.
 
-To understand why this is important, consider the following inputs. 
+To understand why this is important, consider the following inputs:
 
 The highest ranked tree: <img src="http://phylo.bio.ku.edu/ot/st/7.png" alt="tree7" height="150"></img>
 The second tree:
@@ -60,16 +58,18 @@ phylo-only solution: <img src="http://phylo.bio.ku.edu/ot/st/11.png" alt="phyloo
 
 That solution displays both of the groups from the input phylogenies, but lacks any of the 3 higher level taxa from the taxonomic input.
 
-Because of the treemachine remapping to the deepest exemplified taxon, it would preprocess the inputs to:
+Because of the treemachine remapping to the deepest exemplified taxon. To do this, we note that `A1` (in the first tree is the only representative of group `A` in that tree. Thus, we could view the leaf that a curator has mapped to taxon `A1` as (narrowly) merely making a statement about that species. Or we could view it as making a statement about the entire group `A`.  Moving one further node back in the taxonomy would reach a taxon `A+B+C`; this taxon is represented multiple times in tree 1 (by different tips). Thus, the deepest taxon that uniquely maps to `A1` is the group `A`; treemachine would interpret the input tree as if it were mapped to `A`. This procedure would preprocess the inputs to:
+
 The highest ranked tree: <img src="http://phylo.bio.ku.edu/ot/st/remapped7.png" alt="remapped7" height="150"></img>
 and the second tree :
 <img src="http://phylo.bio.ku.edu/ot/st/remapped8.png" alt="remapped8" height="150"></img>
 
-Because of this reinterpretation, the first and second tree are now seen as in conflict. 
-Using the tree ranking, the former is preferred, and the taxonomy fills out the tip labels. 
-Thus the "tip-as-deepest-taxon-exemplar solution" is:
+When viewed in terms of the deep taxon exemplified, the first and second tree are now seen as in conflict. 
+Using the tree ranking, the former is preferred. This leads to a "skeleton" of the phylogeny that looks like tree 1. Onto that backbone, the taxonomy can fill out the tip labels. Thus the "tip-as-deepest-taxon-exemplar solution" is:
 
 <img src="http://phylo.bio.ku.edu/ot/st/deepest-exemplifies.png" alt="taxon as exemplar" height="150"></img>
+## algorithmic implications
+The strong preference for grouping based on tree-ranking simplifies the supertree construction problem considerably.
 
 #### Which to prefer "phylo-only" or "tip-as-deepest-taxon-exemplar" ?
 Frustratingly, it is probably not the case that one of these solutions is always best.

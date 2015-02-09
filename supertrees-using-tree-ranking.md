@@ -68,8 +68,6 @@ When viewed in terms of the deep taxon exemplified, the first and second tree ar
 Using the tree ranking, the former is preferred. This leads to a "skeleton" of the phylogeny that looks like tree 1. Onto that backbone, the taxonomy can fill out the tip labels. Thus the "tip-as-deepest-taxon-exemplar solution" is:
 
 <img src="http://phylo.bio.ku.edu/ot/st/deepest-exemplifies.png" alt="taxon as exemplar" height="150"></img>
-## algorithmic implications
-The strong preference for grouping based on tree-ranking simplifies the supertree construction problem considerably.
 
 #### Which to prefer "phylo-only" or "tip-as-deepest-taxon-exemplar" ?
 Frustratingly, it is probably not the case that one of these solutions is always best.
@@ -96,6 +94,9 @@ Note that this would not have any special abilities to force the mapping into th
 If the tips in the example above were from wastebin groups, then this proposal would not detect the problem. In the inputs above there is no evidence of non-monophyly of A, B, or C in any single input tree (the evidence of non monophyly is in the phylo-only solution).  So in the example above, the " remap tips to deepest uncontested taxon" approach would be the same as the "remap tips to deepest taxon"
 
 However, adopting the "remap tips to deepest uncontested taxon" approach to supertrees would mean that any cases of the taxonomy of wastebin groups being taken to seriously has an obvious, data curation solution: add a tree that provides evidence for the non-monophyly of the taxa. If someone added such a tree, then the next run of the supertree algorithm will see the conflict, and would treat the input labels of these 2 trees differently - they would stay tied to taxa closer to the species names that the study curator mapped the tips to.
+
+## algorithmic implications
+The strong preference for grouping based on tree-ranking simplifies the supertree construction problem considerably.
 
 ### Preprocessing step 2: pruning tips mapped to non-monophyletic groups.
 Note that the tips of the input trees need not be mapped to a terminal taxon in the pruned OTT.

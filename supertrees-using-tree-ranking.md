@@ -88,13 +88,13 @@ This would entail:
   1. reading in the taxonomy,
   2. reading in each of the input trees (with no remapping of leaves to deeper taxa)
   3. flagging an each taxon for which there is some conflict (at least one tree disagrees with the monophyly of the group). Mark these taxonomic nodes as "contested taxa" 
-  4. reprocessing the tips of the input trees and remapping each leaf by moving to higher taxon that the leaf could exemplify (as treemachine does), but with the modification that the remapping stops at a taxon if the parent of the taxon is a contested taxon.
+  4. reprocessing the tips of the input trees and remapping each leaf by moving to higher taxon that the leaf could exemplify (as treemachine does), but with the modification that the remapping stops at a taxon if the parent of the taxon is a "contested taxon".
 
-Note that this would not have any special abilities to force the mapping into the preffered interpretation of taxonomic labels. Getting that right seems to involve some biological knowledge.
+Note that this would not have any special abilities to force the mapping into the preferred interpretation of taxonomic labels. Getting that right on a consistent basis seems to involve some biological knowledge about the trustworthiness of the taxonomy.
 
-If the tips in the example above were from wastebin groups, then this proposal would not detect the problem. In the inputs above there is no evidence of non-monophyly of A, B, or C in any single input tree (the evidence of non monophyly is in the phylo-only solution).  So in the example above, the " remap tips to deepest uncontested taxon" approach would be the same as the "remap tips to deepest taxon"
+If the tips in the example above were from wastebin groups, then this proposal would not detect the problem. In the inputs above there is no evidence of non-monophyly of A, B, or C in any single input tree (the evidence of non monophyly is in the phylo-only solution).  So in the example above, the "remap tips to deepest uncontested taxon" approach would be the same as the "remap tips to deepest taxon."
 
-However, adopting the "remap tips to deepest uncontested taxon" approach to supertrees would mean that any cases of the taxonomy of wastebin groups being taken to seriously has an obvious, data curation solution: add a tree that provides evidence for the non-monophyly of the taxa. If someone added such a tree, then the next run of the supertree algorithm will see the conflict, and would treat the input labels of these 2 trees differently - they would stay tied to taxa closer to the species names that the study curator mapped the tips to.
+On the positive side, adopting the "remap tips to deepest uncontested taxon" approach to supertrees would mean that any cases of the taxonomy of wastebin groups being taken to seriously has an obvious, data curation response: "Someone, please add a tree that provides evidence for the non-monophyly of the taxa". If someone added such a tree, then the next run of the supertree algorithm will see the conflict, and would treat the input labels of these 2 trees differently - they would stay tied to taxa closer to the species names that the study curator mapped the tips to.
 
 ## algorithmic implications
 The strong preference for grouping based on tree-ranking simplifies the supertree construction problem considerably.

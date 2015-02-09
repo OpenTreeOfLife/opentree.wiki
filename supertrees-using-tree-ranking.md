@@ -2,7 +2,7 @@
 
 
 ## General background on how the supertree relates to the Open Tree of Life project
-The overall goal of the project is to summarize what is known about phylogenetic relationships in a transparent manner with a clear connection to analyses and the published studies that different clads.
+The overall goal of the project is to summarize what is known about phylogenetic relationships in a transparent manner with a clear connection to analyses and the published studies that different clades.
 Comprehensive coverage of published phylogenetic statements is a *very* long term goal which would require work from a large community of biologists.
 The short-term goal for the supertree presented on the [tree browser](https://tree.opentreeoflife.org) is to summarize a small set of well-curated inputs in a clear manner.
 
@@ -22,7 +22,7 @@ Of course, emailing comments is another way to provide feedback (see the [opentr
     1. *ranked trees property*: For simplicity of implementation, we use a tree-based ranking system to resolve conflicts for simplicity.
     2. *taxonomy last property*: the taxonomy is the lowest ranked input
   3. Display no unsupported groupings *sensu* the definition describe [in this doc](https://github.com/OpenTreeOfLife/treemachine/blob/nonsense-1/nonsense/iteb_support_theorem.md).
-  4. *this one definitely needs some work:* we might want some statement about the placement of groups that appear in only one source tree. Perhaps: when there is a large set of attachment points to which a group can be attached and still display the same set of input tree edges, then the group should be attached at the point closest to the root that is consistent with these displayed set.  This placement is in the spirit of the Adams consensus of all of the attachment points.
+  4. *this one definitely needs some work:* we might want some statement about the placement of groups that appear in only one source tree. Perhaps: when there is a large set of attachment points to which a group can be attached and still display the same set of input tree edges, then the group should be attached at the point closest to the root that is consistent with these displayed set.  This placement is in the spirit of the Adams consensus (see this [nice write up by Rod Page](http://taxonomy.zoology.gla.ac.uk/rod/cplite/ch4.pdf); for a more mathematical discussion, see [this excellent review by David Bryant](http://www.maths.otago.ac.nz/~dbryant/Papers/03ConsensusAMS.pdf)) of all of the attachment points.
 
 #### other assumptions:
   1. the tips of all input trees have been mapped to a common taxonomy (a pruned version of OTT in our case),

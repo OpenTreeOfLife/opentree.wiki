@@ -70,17 +70,18 @@ Using the tree ranking, the former is preferred. This leads to a "skeleton" of t
 <img src="http://phylo.bio.ku.edu/ot/st/deepest-exemplifies.png" alt="taxon as exemplar" height="150"></img>
 
 #### Which to prefer "phylo-only" or "tip-as-deepest-taxon-exemplar" ?
-Frustratingly, it is probably not the case that one of these solutions is always best.
+Frustratingly, it is probably not the case that one of these strategies is always best.
 Treemachine's "tip-as-taxon-exemplar" approach allows many more trees to make overlapping statements, so it leads to correctly highlighting the conflict in many cases.
 
+##### An intrepretation of the case that is an argument for "tip-as-deepest-taxon-exemplar" strategy:
 Imagine that A1 and A2 were the chimps *Pan troglodytes* and *Pan bonobo* respectively; B1 and B2 were two species in the genus *Equus* (horses); and C1 and C2 were two lemmings (cute little things in the genus *Lemmus*).  If that were the case, then the taxonomy would have many more level in this case, but the deepest-taxon-exemplified by the leaves would be something like Primates, Perissodactyla, and Rodentia. It is highly unlikely that the taxonomic understanding of the tips is so wrong that these deeper groups are not monophyletic with respect to these tips. Clearly this would be a case of two phylogenies conflicting with respect to the relationships between Primates, Rodents, and Perissodactyls. The "phylo-only" solution would imply that *Pan troglodytes* is more closely related one of the *Equus* species than it is to *Pan bonobo*. Which is just silly.
 
+##### An intrepretation of the case that is an argument for "phylo-only" strategy:
 However, if the phylo-only solution is an appealing one if the tips are all closely related species in some poorly studied taxon with  lots of "wastebin" groups.
-For example, if all 6 species were in the notoriously difficult [Lygosominae group](http://en.wikipedia.org/wiki/Lygosominae) of skinks, then we might be much happier to believe that the phylo-only solution is a better statement of what we know. We can make some statements about the species that have been sampled in a phylogeny. All other members of these "taxa" should just be attatched as a polytomy at the base of the phylo-only solution, because the phylo-only solution reveals the fact that A, B, and C are not monophyletic taxa.
+For example, if all 6 species were in the notoriously difficult [Lygosominae group](http://en.wikipedia.org/wiki/Lygosominae) of skinks, then we might be much happier to believe that the phylo-only solution is a better statement of what we know. Based on the phylogenetic estimates, we *can* make some statements about the species that have been sampled in a phylogeny. All other members of these problematic "taxa" probably  *should* simply be attatched as a polytomy at the base of the phylo-only solution. The phylo-only solution reveals the fact that A, B, and C are not monophyletic taxa; so we need more phyloegenetic estimates that cover these species.
 
-One could imagine counting the intervening number of higher taxa to decide which of these approaches should be used.
-That could lead to some easy rule like "you can remap back X levels but no more in the taxonomy."
-But that sounds arbitrary, too sensitive to the taxonomic input, and not terribly transparent (unless you are staring at the taxonomic tree when interpreting the synthetic tree).
+###### Possible modification of the "deepest taxon" rule
+One could imagine counting the intervening number of higher taxa to decide which of these approaches should be used. That could lead to some easy rule like "you can remap back some number, `X`, levels in the taxonomy, but no more." So this would be a deeper taxon rule. This sounds arbitrary, too sensitive to the taxonomic input, and not terribly transparent (unless you are staring at the taxonomic tree when interpreting the synthetic tree) to MTH. So (as of the initial writing on 9-Feb-2015) this does not seem worth pursuing.
 
 ### Proposal for preprocessing step 1: remap tips to deepest uncontested taxon which they exemplify.
 This would entail:

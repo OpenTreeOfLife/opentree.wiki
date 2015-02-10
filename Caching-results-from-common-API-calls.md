@@ -29,6 +29,21 @@ https://api.opentreeoflife.org/cached/treemachine/v1/getSyntheticTree
 ```
 That's it! To use caching for common API calls in the tree-view app, we've simply modified its config file to [include `CACHED_` versions of some API base URLs](https://github.com/OpenTreeOfLife/opentree/blob/7dae329bdd3e5a5544571e6684938bc6e52ee2a2/webapp/private/config.example#L30-L33), and [updated cache-worthy method URLs to use them](https://github.com/OpenTreeOfLife/opentree/blob/7dae329bdd3e5a5544571e6684938bc6e52ee2a2/webapp/private/config.example#L44).
 
+### Clearing stale cache entries
+
+For tree-view (arguson) responses, this is done by simply restarting apache, which resets the RAM cache. 
+
+We're also using the `@cache` decorator in the main webapp to cache "local comments" (tied to a particular node, taxon, or URL) in RAM. These are subject to more frequent changes, from the curation UI **or** users working directly in [the 'feedback' issue tracker on GitHub](https://github.com/OpenTreeOfLife/feedback/issues).
+
+This is handled (imperfectly) using a combination of methods:
+
+- A GitHub webhook provides notification when an issue (or issue comment) is created. This pings the `/plugin_localcomments/clear_local_comments` [(described here)](https://github.com/OpenTreeOfLife/opentree/pull/593), which analyses the JSON payload and tries to clear only the related cache items.
+
+- The "delete comment" and "close issue" buttons in curation UI will also clear the cache. Currently this is a brute-force clearing of **all** cached comments, since we lack the context to be more discriminating.
+
+- Since GitHub's webhook can't be triggered by modifying or deleting comments on GitHub itself, we only store these results for 5 minutes. This should hopefully provide a balance of performance under load and adequate freshness.
+
+ 
 ### Special considerations for disk-based caching
 
 If caching these variables in RAM creates problems, we can [change a single line of code](https://github.com/OpenTreeOfLife/phylesystem-api/blob/1bc79164cf585b2a0c2783749eba348081159601/controllers/default.py#L130) to switch to a filesystem-based "disk cache". These values would survive a web2py restart, so the cache would need to be cleared explicitly using either of these [web2py cache methods](http://web2py.com/books/default/chapter/29/04/the-core#cache):

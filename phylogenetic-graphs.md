@@ -46,7 +46,7 @@ If the grouping is not compatible, make note of that split as an undisplayed spl
 
   1. The edges are directed.
   2. there are no *directed* cycles.
-  3. There are 3 types of edges:
+  3. There are 2 sorts of adjectives types of edges: looped vs unlooped. dangling vs rooted. So there are four types of edges. All edges to terminals are unlooped.
     * *unlooped* edge type: These are the edges that are most like a directed edge in a phylogenetic tree. If the set of trees can be displayed in a consensus tree, then each edge makes a group of phylogenetic statements on the full set of leaves. These edges make similar statements about all of the leaves in their connected component of the graph.
     * *looped* edges: these edges create "bubbles" in the graph. They can be used to make phylogenetic statements about a subset of the full set of leaves.
     * *dangling* edges: if a connected component of the graph has multiple roots then each edge that is has only one root as its ancestor is a dangling edge.

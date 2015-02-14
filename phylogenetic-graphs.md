@@ -75,7 +75,7 @@ These inputs are all pairwise compatible and jointly compatible. After adding th
 
 <img src="http://phylo.bio.ku.edu/ot/st/pt-temp-3+2.png" alt="tree1" height="200"></img>
 
-with the looped edges shown in red and the red node being the degenerate node that closes the loop. 
+with the looped edges shown in red and the red nodes being the degenerate nodes at the end the loop. 
 
 #### interpreting loops
 The loop is a statement of partial relative placement of some of the taxa. If we were trying to simply add `E` (from tree 2) to the top tree, it would be unclear where on the path from the MRCA of `A+F` to the  MRCA of `A+B` we should attach `E`. In fact `E` could be on a "side-branch" - such as sister to `D` and the resulting tree would still satisfy both trees.
@@ -86,9 +86,13 @@ Note that a polytomy of `E`, `C`, and `D` would not correctly capture the statem
 
 Also note that this graph makes some statements that are not in either input, but must be true of any solution that satisfies both trees. For example, `A+E` form a group that excludes `G`. Thus we see that the structure can detect some incompatibilities with subsequent inputs that would not be found if we just scanned all input trees for clades that conflict with a grouping.
 
+Note that for the nodes inside the loop (but not the degenerate nodes at the ends), the complete set of descendant taxa in the final graph is not known. For example the node that is the parent of `E` must have `E`, `B`, and `A` as descendants (or the node could later be merged with another node in the graph, but the resulting node will still have these descendants).
+Similarly the "outgroup" taxa (`F` and `G`) must be outside of the loop must *not* be descendants of that node. 
+But subsequently the loop may be close by another tree; at that point the node may be merged with the parent of `C`, or the parent of `D`; or the node may be placed along any of the edges in the "`C` + `D` side" of the loop.
+So we do not know whether the node that is currently the parent of `E` will have `C` or `D` as descendants.
+The graph structure (and rules to be described later) will guarantee that,  in the final graph, if the MRCA of `E` and `A` is an ancestor of `D`, then it will also be an ancestor of `C`.
 
-
-
+####
 
 
 

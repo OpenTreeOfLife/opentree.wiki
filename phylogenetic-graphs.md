@@ -51,7 +51,7 @@ If the grouping is not compatible, make note of that split as an undisplayed spl
     * *looped* edges: these edges create "bubbles" in the graph. They can be used to make phylogenetic statements about a subset of the full set of leaves.
     * *dangling* edges: if a connected component of the graph has multiple roots then each edge that whose ancestors include only a proper subset of all of roots is considered to be a dangling edge. In some sense, a dangling edge is a type of looped edge.
 
-Every node in the graph has a unique set of taxa descended from it with the exception of the hybrid nodes created to close a the terminal end of a loop. These nodes may have a set of descendants that is identical to their child node.
+Every node in the graph has a unique set of taxa descended from it with the exception of the nodes created to close the ends of a loops. These nodes may have a set of descendants that is identical to their child node.
 
 ### Some properties of these graphs when they are used in the suggested pipeline.
   
@@ -59,21 +59,32 @@ Every node in the graph has a unique set of taxa descended from it with the exce
 
 ### Example
 Consider an example with 3 ranked inputs. The highest priority tree is:
+
 <img src="http://phylo.bio.ku.edu/ot/st/pg-input-3.png" alt="tree1" height="200"></img>
 
 The second ranked tree is:
+
 <img src="http://phylo.bio.ku.edu/ot/st/pg-input-2.png" alt="tree1" height="200"></img>
 
 and the tree with the lowest priority is:
+
 <img src="http://phylo.bio.ku.edu/ot/st/pg-input-1.png" alt="tree1" height="200"></img>
 
 
+These inputs are all pairwise compatible and jointly compatible. After adding the first input, the phylogenetic graph would be identical to that input tree. After the second input is added, the graph would be:
 
+<img src="http://phylo.bio.ku.edu/ot/st/pt-temp-3+2.png" alt="tree1" height="200"></img>
 
+with the looped edges shown in red and the red node being the degenerate node that closes the loop. 
 
+#### interpreting loops
+The loop is a statement of partial relative placement of some of the taxa. If we were trying to simply add `E` (from tree 2) to the top tree, it would be unclear where on the path from the MRCA of `A+F` to the  MRCA of `A+B` we should attach `E`. In fact `E` could be on a "side-branch" - such as sister to `D` and the resulting tree would still satisfy both trees.
 
+Each "side" of the loop make some statements (e.g. `C` is closer to `A` than `D` is), but these statements can be mixed and matched with the statements on the other "side" of the loop to generate final trees that satisfy the phylogenetic statement made on both branches.
 
+Note that a polytomy of `E`, `C`, and `D` would not correctly capture the statement: "`C` is closer to `A` than `D` is".
 
+Also note that this graph makes some statements that are not in either input, but must be true of any solution that satisfies both trees. For example, `A+E` form a group that excludes `G`. Thus we see that the structure can detect some incompatibilities with subsequent inputs that would not be found if we just scanned all input trees for clades that conflict with a grouping.
 
 
 

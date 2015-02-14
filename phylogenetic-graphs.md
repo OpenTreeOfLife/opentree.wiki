@@ -1,14 +1,14 @@
 ## Phylogenetic graph for the finding a supertree based on ranks
-See [supertrees using tree ranking page](./supertrees-using-tree-ranking.md) for some broader discussion of the role of a phylogenetic network.
-This page discusses how to construct a "phylogenetic graph" or "phylogenetic network" used in step 5 "build a phylogenetic graph for each subproblem" of a pipeline for producing a supertree [is here.](./pseudo-code-supertree.md).
+See [supertrees using tree ranking page](https://github.com/OpenTreeOfLife/opentree/wiki/supertrees-using-tree-ranking) for some broader discussion of the role of a phylogenetic network.
+This page discusses how to construct a "phylogenetic graph" or "phylogenetic network" used in step 5 "build a phylogenetic graph for each subproblem" of a pipeline for producing a supertree [is here.](https://github.com/OpenTreeOfLife/opentree/wiki/pseudo-code-supertree).
 
 ### input
 The input is a ranked set of trees with a full tree from the taxonomy as the lowest ranked input.
 
 #### Comments on mapping of tips
-There is [a proposal](./supertrees-using-tree-ranking#Proposal-for-preprocessing-step-1:-remap-tips-to-deepest-uncontested-taxon-which-they-exemplify.) to remap tips to the deepeset uncontested taxon that they examplify. So tips of the tree may be associated with higher taxa.
+There is [a proposal](https://github.com/OpenTreeOfLife/opentree/wiki/supertrees-using-tree-ranking#Proposal-for-preprocessing-step-1:-remap-tips-to-deepest-uncontested-taxon-which-they-exemplify.) to remap tips to the deepest uncontested taxon that they examplify. So tips of the tree may be associated with higher taxa.
 
-This page assumes that a [this proposal](./supertrees-using-tree-ranking#Preprocessing-step-2:-pruning-tips-mapped-to-non-monophyletic-groups.) or something similar is adpoted to prune any tip that was mapped by a curator to a higher taxon which is contested.
+This page assumes that a [this proposal](https://github.com/OpenTreeOfLife/opentree/wiki/supertrees-using-tree-ranking#Preprocessing-step-2:-pruning-tips-mapped-to-non-monophyletic-groups.) or something similar is adpoted to prune any tip that was mapped by a curator to a higher taxon which is contested.
 
 Thus we assume that, at this point in the pipeline, the inputs that are higher taxa are uncontested higher taxa.
 

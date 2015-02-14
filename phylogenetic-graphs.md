@@ -49,13 +49,23 @@ If the grouping is not compatible, make note of that split as an undisplayed spl
   3. There are 2 sorts of adjectives types of edges: looped vs unlooped. dangling vs rooted. So there are four types of edges. All edges to terminals are unlooped.
     * *unlooped* edge type: These are the edges that are most like a directed edge in a phylogenetic tree. If the set of trees can be displayed in a consensus tree, then each edge makes a group of phylogenetic statements on the full set of leaves. These edges make similar statements about all of the leaves in their connected component of the graph.
     * *looped* edges: these edges create "bubbles" in the graph. They can be used to make phylogenetic statements about a subset of the full set of leaves.
-    * *dangling* edges: if a connected component of the graph has multiple roots then each edge that is has only one root as its ancestor is a dangling edge.
+    * *dangling* edges: if a connected component of the graph has multiple roots then each edge that whose ancestors include only a proper subset of all of roots is considered to be a dangling edge. In some sense, a dangling edge is a type of looped edge.
+
+Every node in the graph has a unique set of taxa descended from it with the exception of the hybrid nodes created to close a the terminal end of a loop. These nodes may have a set of descendants that is identical to their child node.
 
 ### Some properties of these graphs when they are used in the suggested pipeline.
   
-1. because of the tree ranking, the graph will be start as a phylogenetic tree identical to the highest ranked tree.
-2. the lowest ranked taxonomy or the structure of the inputs created by the divide-and-conquer stage will assure that all of the dangling edges will be converted to looped edges or unlooped edges at the end of the procedure. (MTH: I think that if we can't guarantee this, then we should be subdividing more until we can).
+  1. because of the tree ranking, the graph will be start as a phylogenetic tree identical to the highest ranked tree.
 
+### Example
+Consider an example with 3 ranked inputs. The highest priority tree is:
+<img src="http://phylo.bio.ku.edu/ot/st/pg-input-3.png" alt="tree1" height="200"></img>
+
+The second ranked tree is:
+<img src="http://phylo.bio.ku.edu/ot/st/pg-input-2.png" alt="tree1" height="200"></img>
+
+and the tree with the lowest priority is:
+<img src="http://phylo.bio.ku.edu/ot/st/pg-input-1.png" alt="tree1" height="200"></img>
 
 
 

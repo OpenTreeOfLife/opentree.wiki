@@ -92,7 +92,17 @@ But subsequently the loop may be close by another tree; at that point the node m
 So we do not know whether the node that is currently the parent of `E` will have `C` or `D` as descendants.
 The graph structure (and rules to be described later) will guarantee that,  in the final graph, if the MRCA of `E` and `A` is an ancestor of `D`, then it will also be an ancestor of `C`.
 
-####
+#### dangling edges
+If we add the third tree, we obtain a graph shown here:
+
+<img src="http://phylo.bio.ku.edu/ot/st/pt-temp-3+2+1.png" alt="tree1" height="200"></img>
+
+dangling edges are blue. The edges that are both in a loop and dangling, are purple.
+
+The dangling components of the graph are treated just like loops with the common ancestral node simply being deeper in the tree than any of the roots of the dangling components.
+
+### Closing loops
+
 
 
 

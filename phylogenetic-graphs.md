@@ -103,6 +103,31 @@ The dangling components of the graph are treated just like loops with the common
 
 ### Closing loops
 
+#### possible next tree A+D vs E
+If there were another input that says `A+D` are closer to each other than `E`, then the loop formed earlier would be closed.
+This information forces the parent of `E` to be on the edge that connects the start of the loop to the parent of `D`. 
+There is no other location for `E` to go (and satify all of the inputs). So the looped part of the graph would just be come pectinate with `E`, then `D`, then `C`, branching off the lineage that leads to `A`.
+The hybrid node for the dangling portion would remain.
+
+#### possible next tree A+C vs E
+If the 4th input said that `C` was closer to `A` than `E` is, then the loop would not close in an obvious way.
+The parent of `C` would unambiguously map to the daughter edge of the parent of `E`.
+But the parent of `E` could still map to 3 edges in the loop. 
+So the loop would only shrink to:
+
+<img src="http://phylo.bio.ku.edu/ot/st/pt-temp-3+2+1-alt0.png" alt="tree1" height="200"></img>
+
+Actually, this represents a special case. Whenver both sides of a loop just have on internal edge, the loop expressed the same ambiguity as a polytomy. So more processing could get rid of this loop with this graph:
+
+<img src="http://phylo.bio.ku.edu/ot/st/pt-temp-3+2+1-alt0-v1.png" alt="tree1" height="200"></img>
+
+#### possible next tree A+C+E vs F
+If the fourth tree just provided redundant information, the loop would not close.
+Note that if the new tree just said  `A+C+E` form a clade that excludes `F`, then it might seem that we have learned that the parent of `E` should be the same as the parent of `C`.
+However, if that fourth tree lacks `D`, then the set of edges represented by that polytomy (as possible attachments points for `E` include all of the edges in the loop). 
+The new tree is not clarifying where in the loop the parent of `E` will attach, so the uncertainty expressed by the loop is still relevant.
+
+
 
 
 

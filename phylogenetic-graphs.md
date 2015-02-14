@@ -5,6 +5,8 @@ This page discusses how to construct a "phylogenetic graph" or "phylogenetic net
 ### input
 The input is a ranked set of trees with a full tree from the taxonomy as the lowest ranked input.
 
+
+
 #### Comments on mapping of tips
 There is [a proposal](https://github.com/OpenTreeOfLife/opentree/wiki/supertrees-using-tree-ranking#Proposal-for-preprocessing-step-1:-remap-tips-to-deepest-uncontested-taxon-which-they-exemplify.) to remap tips to the deepest uncontested taxon that they examplify. So tips of the tree may be associated with higher taxa.
 
@@ -33,6 +35,26 @@ We would like to take these inputs and find the set of trees that has the highes
 So it is better to display "4 groupings from tree 4, and none from trees 0-3" than it is to display "3 groupings from tree 4, and *all* of the groupings from the lower ranked inputs".
 
 The set of trees may be very large, so we would like to have a compact structure that represents the entire set.
+As discussed [here](https://github.com/OpenTreeOfLife/opentree/wiki/supertrees-using-tree-ranking#conjecture-1-the-set-of-equally-optimal-trees-a-can-be-expressed-as-a-forest-of-rooted-phylogenetic-networks-but-b-may-not-necessarily-be-expressable-as-a-tree), MTH conjectures that a phylogenetic graph will be able to accomplish this.
+This document will try to describe the rules for such graphs.
+
+The summary of the supertree strategy is: walk through ranked list of trees. For each tree, walk through each grouping. For each grouping decide if it is compatible with the current phylogenetic graph or not. If it is, update the graph. If the information from the grouping is not redundant with previously constructed information, then this will change the structure of the graph. At minimum it will entail making note of the association between the graph edge and the input edge.
+
+If the grouping is not compatible, make note of that split as an undisplayed split, but do not alter the graph.
+
+## Properties
+
+  1. The edges are directed.
+  2. there are no *directed* cycles.
+  3. There are 3 types of edges:
+    * *unlooped* edge type: These are the edges that are most like a directed edge in a phylogenetic tree. If the set of trees can be displayed in a consensus tree, then each edge makes a group of phylogenetic statements on the full set of leaves. These edges make similar statements about all of the leaves in their connected component of the graph.
+    * *looped* edges: these edges create "bubbles" in the graph. They can be used to make phylogenetic statements about a subset of the full set of leaves.
+    * *dangling* edges: if a connected component of the graph has multiple roots then each edge that is has only one root as its ancestor is a dangling edge.
+
+### Some properties of these graphs when they are used in the suggested pipeline.
+  
+1. because of the tree ranking, the graph will be start as a phylogenetic tree identical to the highest ranked tree.
+2. the lowest ranked taxonomy or the structure of the inputs created by the divide-and-conquer stage will assure that all of the dangling edges will be converted to looped edges or unlooped edges at the end of the procedure. (MTH: I think that if we can't guarantee this, then we should be subdividing more until we can).
 
 
 

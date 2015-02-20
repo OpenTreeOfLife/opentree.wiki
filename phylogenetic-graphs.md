@@ -35,7 +35,25 @@ We would like to take these inputs and find the set of trees that has the highes
 So it is better to display "4 groupings from tree 4, and none from trees 0-3" than it is to display "3 groupings from tree 4, and *all* of the groupings from the lower ranked inputs".
 
 The set of trees may be very large, so we would like to have a compact structure that represents the entire set.
-As discussed [here](https://github.com/OpenTreeOfLife/opentree/wiki/supertrees-using-tree-ranking#conjecture-1-the-set-of-equally-optimal-trees-a-can-be-expressed-as-a-forest-of-rooted-phylogenetic-networks-but-b-may-not-necessarily-be-expressable-as-a-tree), MTH conjectures that a phylogenetic graph will be able to accomplish this.
+
+### Single phylogenetic graph does not suffice
+As discussed [here](https://github.com/OpenTreeOfLife/opentree/wiki/supertrees-using-tree-ranking#conjecture-1-the-set-of-equally-optimal-trees-a-can-be-expressed-as-a-forest-of-rooted-phylogenetic-networks-but-b-may-not-necessarily-be-expressable-as-a-tree), MTH conjectured that a phylogenetic graph will be able to accomplish this.
+He later found that this conjecture was not correct. 
+The counter example is simple:
+
+    Tree 1: ((((A,B),C),D),E)
+    Tree 2: (((A,B),F),E)
+    Tree 3: ((C,G),F)
+
+The set of trees compatible with all of these splits cannot be described in single phylogenetic graph of the type described below. 
+The attachment points for `G` depend on the resolution of the loop that has `C` and `D` on one side and `F` on the other.
+
+The watered down conjecture is that the set of trees can be described as a set of phylogenetic graphs. This is trivially true, because the set of trees is a set of phylogenetic graphs.
+
+MTH feels that these graphs are still worth pursuing as compact representation of the set of optimal trees; but the algorithms to produce the set of graphs will have to be able to detect cases in which multiple graphs are required.
+
+### rules for phylogenetic graphs to be used for tree-ranked based supertree
+
 This document will try to describe the rules for such graphs.
 
 The summary of the supertree strategy is: walk through ranked list of trees. For each tree, walk through each grouping. For each grouping decide if it is compatible with the current phylogenetic graph or not. If it is, update the graph. If the information from the grouping is not redundant with previously constructed information, then this will change the structure of the graph. At minimum it will entail making note of the association between the graph edge and the input edge.

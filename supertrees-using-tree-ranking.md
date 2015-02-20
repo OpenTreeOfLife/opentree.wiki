@@ -2,7 +2,7 @@
 
 
 ## General background on how the supertree relates to the Open Tree of Life project
-The overall goal of the project is to summarize what is known about phylogenetic relationships in a transparent manner with a clear connection to analyses and the published studies that different clades.
+The overall goal of the project is to summarize what is known about phylogenetic relationships in a transparent manner with a clear connection to analyses and the published studies that support different clades.
 Comprehensive coverage of published phylogenetic statements is a *very* long term goal which would require work from a large community of biologists.
 The short-term goal for the supertree presented on the [tree browser](https://tree.opentreeoflife.org) is to summarize a small set of well-curated inputs in a clear manner.
 

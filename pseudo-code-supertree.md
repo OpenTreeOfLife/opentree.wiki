@@ -1,4 +1,10 @@
-proposed tree-rank based synthesis:
+# proposed tree-rank based synthesis:
+
+**Note**: this is being turned into code [described here](https://github.com/OpenTreeOfLife/otcetera/blob/master/supertree/README.md).
+As it is a work-in-progress, there will probably be some discrepancies between
+that pipeline and this one. Hopefully, we'll clean this up soon...
+
+
 
 Input:
   * OTT pruned by treemachine and expressed in newick

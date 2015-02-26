@@ -72,7 +72,7 @@ self-explanatory.
 ### Step 3B: read in each input tree and "thread" the tree onto the taxonomic scaffold.
 Here we map each node of an input to a node of the taxonomy and we create "path pairings". 
 
-The mapping of source tree node `n` to taxonomic node `M` is accomplished by:
+The "NodePair" mapping of source tree node `n` to taxonomic node `M` is accomplished by:
   * if `n` is a leaf, then `L(t,n)` is guaranteed to be a taxon. So `M` is defined to be the node of the taxonomy (not
     necessarily a leaf) for which `L(t,n) = L(M)`. (*Note* we'll need a rule for handling [Gregg's paradox](http://iphylo.blogspot.de/2009/10/wikipedia-and-gregg-paradox.html); with some extra bookeepping to make sure that we realize that many 
     artifactual nodes-of-outdegree=1 are produces by pruning in step 2. Using the taxonomic node furthest to the root in
@@ -93,6 +93,75 @@ data structure that stores this mapping is a "PathPair":
 Note that `inputTreeParentNode` will always be the parent of `inputTreeChildNode` (because in the source tree, the "path"
 is just an edge).
 
-`taxoChildNode` may be identical to `taxoParentNode`
+`taxoChildNode` may be identical to `taxoParentNode`. Or it can be a descendant of `taxoParentNode`. Whenever the 2 nodes
+are identical, you have a loop in the mapping which is indicative of an input tree providing 
+information about how to resolve the polytomy.
+
+Each node will store a mapping of input tree identity to the list of nodes in that input that map to the tree.
+
+Similarly each edge in the taxonomy stores a mapping of source tree to references to any PathPair instances that cross the
+edge.
+
+
 
 ### Step 3C: post-order sweep over the taxonomy making supertree decisions and building up the phylogenetic graph of life.
+
+The steps here are:
+
+  * Is this taxonomic node contested? This can be determined quickly. If any source tree has more than one PathPair that crosses a node's subtending edge, then the node is contested.
+  * If the node is contested, then it should be "collapsed":
+    1. switching all references to the node in "NodePairs" or "PathPairs" to make them refer to its' parent instead.
+    2. add a pseudo source tree for the taxon as monophyletic (so that if the full resolution of the parent allows for monophyly [despite the fact that the grouping is contested by at least one tree], the taxonomic tree can still exert its preference for monophyly.)
+
+  * If the node is not contested, then it should be resolved. We plan on doing this by greeding construction of a phylogenetic graph (described in the other pipeline), but with an additional "map deeper" step.
+
+#### "map deeper" step
+Whenever we resolve a node during the postorder traversal we are greedily resolving it subtree. To 
+make the phylogenetic statements from trees that pass through the node be more comparable, we can also remap the lineages passing 
+through the node such that they are mapped to the lowest branch in the subgraph that they traverse.
+This could correspond to mapping the tip to the taxon that was just accepted; or it might entail (for some graphs with multiple roots)
+noting them as terminating in an arbitarily named non-taxonmic node.
+
+
+## An Example:
+
+Inputs:
+
+    highest #0: ((A1,B1),C1);
+    next #1:  ((A2,C2),B2);
+    taxonomy #2: ((A1,A2)A,(B1,B2)B,(C1,C2)C);
+
+The internals of each tree would map to the root of the taxonomy.
+
+So none of the taxanomic groups would be contested.
+
+Since each taxon just has 2 members it is full resolved. So, after iterating over the 3 non-root internals, the tree would look like
+the taxonomy. But note that the "map deeper" step would remap the edges passing through these clades such that the first two inputs are effectively:
+
+    remapped highest #0: ((A,B),C);
+    remapped next #1:  ((A,C),B);
+
+At the root, there will be 2 loops. applying them in order favors the A+B grouping. Thus the final tree would be (((A1,A2)A,(B1,B2)B),(C1,C2)C)
+
+## Example:
+
+Inputs:
+
+    highest #0: ((A1,B1),C1);
+    next #1:  ((A2,C2),B2);
+    third #2:  (((A1,A3),B2),A2);
+    taxonomy #3: ((A1,A2,A3)A,(B1,B2,C3)B,(C1,C2,C3)C);
+
+All of internals other than `(A1,A3)` of tree #2, would map to the root of the taxonomy. The node `(A1,A3)` maps to `A` in the taxonomy.
+
+
+Thus `A` is contested (there will be 2 paths from tree #2 that pass through `A`).
+
+Since each taxon just has 2 members it is full resolved. So, after iterating over the 3 non-root internals, the tree would look like
+the taxonomy. But note that the "map deeper" step would remap the edges passing through these clades such that the first two inputs are effectively:
+
+    remapped highest #0: ((A,B),C);
+    remapped next #1:  ((A,C),B);
+
+At the root, there will be 2 loops. applying them in order favors the A+B grouping. Thus the final tree would be (((A1,A2)A,(B1,B2)B),(C1,C2)C)
+

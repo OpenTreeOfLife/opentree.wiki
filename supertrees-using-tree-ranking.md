@@ -1,5 +1,7 @@
 ## Constructing supertrees from trees with ranks
 
+As of 26-Feb-2015 some of us (MTH and EJM) are pursuing
+supertrees via "ranked trees on a taxonomic scaffold" as a strategy.
 
 ## General background on how the supertree relates to the Open Tree of Life project
 The overall goal of the project is to summarize what is known about phylogenetic relationships in a transparent manner with a clear connection to analyses and the published studies that support different clades.

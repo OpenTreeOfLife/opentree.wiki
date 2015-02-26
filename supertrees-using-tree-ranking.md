@@ -180,7 +180,7 @@ See https://github.com/OpenTreeOfLife/opentree/wiki/phylogenetic-graphs
 Because of the strong preference for groupings from trees of high importance, the algorithm does not need to consider the downstream consequences of adding a split.
 A greedy approach works because the addition of weight to the score from satisfying one edge from a high importance tree is larger than the score benefit from adding *all* of the groupings from trees of lower importance.
 
-*note*: should also demonstrate that the order that you try to add groups from within the same tree does not have side effects - in the sense that any order of additions of groups from a tree to a network will result in the same output. This seems intuitive because all of the groupings within the same tree are compatible. But I am not certain if it holds, given that we are adding to phylogenetic network (rather than a tree).
+*note*: should also demonstrate that the order that you try to add groups from within the same tree does not have side effects - in the sense that any order of additions of groups from a tree to a network will result in the same output. This seems intuitive because all of the groupings within the same tree are compatible. But I am not certain if it holds, given that we are adding to phylogenetic network (rather than a tree). **NOTE** (MTH 26-Feb) turns out this is not true. The A, B, C example discussed above in "The tip-as-deepest-taxon-exemplar approach" is a counter example. **END NOTE**
 #### end of old text for conjecture #3
 
 ## technical links

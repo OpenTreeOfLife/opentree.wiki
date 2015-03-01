@@ -108,7 +108,9 @@ edge.
 
 The steps here are:
 
-  * Is this taxonomic node contested? This can be determined quickly. If any source tree has more than one PathPair that crosses a node's subtending edge, then the node is contested.
+  * Is this taxonomic node contested? This can be determined quickly. A taxonomic node is contested if any single source tree has:
+    * more than one PathPair that cross the node's subtending edge AND
+    * the set of source tree parent nodes in the these paths includes multiple nodes (this second condition assures that a polytomy including multiple nodes from the taxon and a node from an external group is not considered to be contesting of the node. Such polytomies can be resolved in a manner consistent with the taxonomy, so they should not be considered as conflict).
   * If the node is contested, then it should be "collapsed":
     1. switching all references to the node in "NodePairs" or "PathPairs" to make them refer to its' parent instead.
     2. add a pseudo source tree for the taxon as monophyletic (so that if the full resolution of the parent allows for monophyly [despite the fact that the grouping is contested by at least one tree], the taxonomic tree can still exert its preference for monophyly.)

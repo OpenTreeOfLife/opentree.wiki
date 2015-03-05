@@ -6,8 +6,7 @@ This page describes an alternative supertree method summarized by:
 This doc builds off of the [supertrees using tree ranking](supertrees-using-tree-ranking) doc; so that is considered background reading.
 
 ## Motivation
-It seems that procedure for finding an optimal to the  "max weight of input tree edges displayed" criterion may not scale well 
-- even when using our crude tree-based ranks.
+It seems that procedure for finding an optimal to the  "max weight of input tree edges displayed" criterion may not scale well even when using our crude tree-based ranks.
 
 MTH recently realized that:
 

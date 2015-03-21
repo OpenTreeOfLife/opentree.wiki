@@ -11,8 +11,10 @@ It seems that procedure for finding an optimal to the  "max weight of input tree
 MTH recently realized that:
 
   1. the set of optimal phylogenetic graphs (during the step of adding each new tree) may require the use of a set of phylogenetic graphs rather than just one. (each member of the set would need to be built upon until it was obvious that it was sub-optimal),
-  2. the presence of an taxonomic group that is not contested by any input is not sufficient to guarantee that the group will be present the final trees. This complicates the requirements for the "divide" step of the divide-and-conquer method.
+  2. the presence of an taxonomic group that is not contested by any input is not sufficient to guarantee that the group will be present the final trees. This complicates the requirements for the "divide" step of the divide-and-conquer method. Note that Rod Page's modified mincut supertrees algorithm ([pdf here](http://taxonomy.zoology.gla.ac.uk/rod/papers/wabi.pdf)) modified the original mincut approach (Charles Semple and Mike Steel 2000 [pdf here](http://www.math.canterbury.ac.nz/~c.semple/papers/SS00.pdf)) to retain uncontestedgroups when feasible. Here were are assuring that the set of uncontentested groups that we constrain to be present are jointly compatible because they all come from one tree (the phylogenetic interpretation of the taxonomy).
   3. the order which you choose to add group *from one tree* affects the output graph. So an exact method would need to follow up each possibility.
+
+
 
 ## Justification
 A high priority desirable property for a method for producing the final tree is that 
@@ -24,7 +26,7 @@ Making the constraint that "taxonomic groups that are not contested by any input
   1. is very easy to explain,
   2. makes an obvious fix apparent (if you know genus X is not monophyletic, please add a tree that you know of which
     contests its monophyly).
-  3. makes the construction of the tree easier.
+  3. makes the construction of the tree easier (by making it easy to break the problem into several subproblems; working on the set of inputs that was used for the open tree draft version 2 tree, there are 6354 such problems that have more than one input).
 
 
 ## Sketch of an algorithm/pipeline

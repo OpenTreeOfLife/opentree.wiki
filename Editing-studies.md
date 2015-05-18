@@ -12,5 +12,5 @@ For a tree to be included in the synthetic tree:
 ## Adding a new tree
 On the main [curator page](https://tree.opentreeoflife.org/curator), click the ``Add new study`` button:
 
-![[Add new tree]](images/add_new_tree.png)
+![Add new tree](images/add_new_tree.png)
 

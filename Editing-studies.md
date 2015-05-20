@@ -4,7 +4,7 @@ The [Open Tree of Life curator application](https://tree.opentreeoflife.org/cura
 * [Adding a new study](#add_study)
 * [Adding a tree to a study](#add_tree)
 * [Tree metadata](#tree_metadata)
-* [OTU mapping](#otu_mapping)
+* [OTU mapping](#OTU-mapping)
 
 <h2>Minimal curation requirements for synthesis</h2>
 For a tree to be included in the synthetic tree:

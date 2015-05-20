@@ -28,12 +28,18 @@ The most important bits here are to make sure that the trees are rooted correctl
 
 You can add metadata about the tree:
 
-![Import options](images/tree_properties.png)
+![Tree metadata](images/tree_properties.png)
 
 Add specificy the ingroup node or root node (you can also select an edge and re-root on that edge):
 
-![Import options](images/root_ingroup.png)
+![Roots and ingroupss](images/root_ingroup.png)
 
 ## OTU mapping
+Combining trees (with other tres, or other data) requires that we map the tip lables to a common set of taxonomic names. Select the taxonomic names that you want to map, and click "Map selected OTUs" on the right side.  
+
+* If you have a large number of OTUs, or homonyms, you can improve the accruacy and efficiency by limiting the mapping to names in a specified higher taxa.
+* if the names contain lab codes, accession numbers, etc, you can modify the name before mapping, either manually or by using regular expressions to pattern match. 
+
+![OTU mapping](images/otu_mapping.png)
 
 

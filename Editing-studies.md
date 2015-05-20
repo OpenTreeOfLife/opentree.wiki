@@ -11,10 +11,10 @@ For a tree to be included in the synthetic tree:
 * the tree needs to be rooted (and the location of the root confirmed by a curator)
 * the ingroup clade that was the focus of the study much be identified
 * the tree must be marked as "preferred"
-* tip labels in the tree must be mapped to taxonomic names in the Open Tree Taxonomy
+* tip labels in the tree must be mapped to taxonomic names in the Open Tree Taxonomy _[jimA: maybe some indication here of whether partial mapping is OK, versus all-or-nothing]_
 
 <h2 id="add_study">Adding a new study</h2>
-Trees in Open Tree of Life are associated with published studies (one or more tree per study). To add a new study, on the main [curator page](https://tree.opentreeoflife.org/curator), click the ``Add new study`` button:
+Trees in Open Tree of Life are associated with published studies (one or more trees per study). To add a new study, on the main [curator page](https://tree.opentreeoflife.org/curator), click the ``Add new study`` button:
 
 ![Add new study](images/add_new_study.png)
 
@@ -25,7 +25,7 @@ You have the option of importing trees from [TreeBASE](http://treebase.org) or u
 <h2 id="add_tree">Adding trees to studies</h2>
 The Trees tab has all info about trees for a study. If you imported from TreeBASE, all of the tree associated with the study should already be imported. You can add additional trees, but there will be a warning message. 
 
-If this is a non-TreeBASE study, you can paste in a tree or upload a file. On the lright side of the window (you may want to hide the help text):
+If this is a non-TreeBASE study, you can paste in a tree or upload a file. On the right side of the window (you may want to hide the help text):
 
 ![Add tree](images/add_tree.png)
 
@@ -36,14 +36,14 @@ You can add metadata about the tree:
 
 ![Tree metadata](images/tree_properties.png)
 
-Add specificy the ingroup node or root node (you can also select an edge and re-root on that edge):
+Add specify the ingroup node or root node (you can also select an edge and re-root on that edge):
 
-![Roots and ingroupss](images/root_ingroup.png)
+![Roots and ingroups](images/root_ingroup.png)
 
 <h2 id="otu_mapping">OTU mapping</h2>
-Combining trees (with other tres, or other data) requires that we map the tip lables to a common set of taxonomic names. Select the taxonomic names that you want to map, and click "Map selected OTUs" on the right side.  
+Combining trees (with other trees, or other data) requires that we map the tip labels to a common set of taxonomic names. Select the taxonomic names that you want to map, and click "Map selected OTUs" on the right side.  
 
-* If you have a large number of OTUs, or homonyms, you can improve the accruacy and efficiency by limiting the mapping to names in a specified higher taxa.
+* If you have a large number of OTUs, or homonyms, you can improve the accuracy and efficiency by limiting the mapping to names in a specified higher taxa.
 * if the names contain lab codes, accession numbers, etc, you can modify the name before mapping, either manually or by using regular expressions to pattern match. 
 
 ![OTU mapping](images/otu_mapping.png)

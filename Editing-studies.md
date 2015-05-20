@@ -28,6 +28,7 @@ The Trees tab has all info about trees for a study. If you imported from TreeBAS
 If this is a non-TreeBASE study, you can paste in a tree or upload a file. On the right side of the window (you may want to hide the help text):
 
 ![Add tree](images/add_tree.png)
+<img src="images/add_tree.png" alt="Add tree" style="width: 100px;"/>
 
 <h2 id="tree_metadata">Tree metadata</h2>
 The most important bits here are to make sure that the trees are rooted correctly and that the ingroup is specific (relationships in the outgroup can be strange, so we prune those off for synthesis). You can also add general metadata about the tree, which helps with tree ranking and general reuse. On the Trees tab, select a tree from the list to open the tree editing list. 

@@ -1,6 +1,8 @@
 The [Open Tree of Life curator application](https://tree.opentreeoflife.org/curator) allows users to add and edit trees in the OpenTree database. You will need a [GitHub account](https://github.com/join) to start. 
 
-## Minimal curation requirements for synthesis
+* [Minimual curation requirements for synthesis](#curation_reqs)
+
+<h2 id"curation_reqs"> Minimal curation requirements for synthesis</h2>
 For a tree to be included in the synthetic tree:
 * the tree needs to be rooted (and the location of the root confirmed by a curator)
 * the ingroup clade that was the focus of the study much be identified

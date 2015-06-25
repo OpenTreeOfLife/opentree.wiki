@@ -223,6 +223,7 @@ When we construct the tree of life, we load the taxonomy and input trees (a subs
 
 
 *Deprecated methods*
+
 | URL                                        | Verb   | Summary                |
 | -------------------------------------------|--------|------------------------|
 |[`/graph/source_tree`](#source_tree) |     | *Deprecated*: Source trees used in synthesis are currently only available by a download |

@@ -3,6 +3,7 @@
 (This assumes that you have permission to connect to the current server via SSH. If not, you'll need to create your own keys and register your webapps with GitHub.)
 
 ```sh
+mkdir -p ~/.ssh/opentree
 cd ~/.ssh/opentree
 
 scp -i ~/.ssh/opentree/opentree.pem \

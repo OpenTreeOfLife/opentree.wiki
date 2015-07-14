@@ -99,3 +99,37 @@ sudo python $PATH_TO_WEB2PY/web2py.py -p 80 -a '<recycle>'
 ```
 (`$PATH_TO_WEB2PY` is a directory path where web2py has been previously installed)
 
+For convenience, you can invoke this from a tiny shell script `run-local-test-server.sh`:
+```bash
+sudo python $PATH_TO_WEB2PY/web2py.py -p 80 -a '<recycle>'
+```
+Again, you'll want to replace `$PATH_TO_WEB2PY` to reflect your own system, or define it in your environment.
+
+#### Adding support for HTTPS (secure connections)
+
+If you need to support secure connections to the local test server (needed for many features), we'll need to add a web2py options file to bind port 443 with our supporting SSL key + certs. This, combined with the DNS tweaks above, will give the expected behavior.
+
+This `multiport_options.py` file lists the ports needed, plus the location of key and cert files in the local filesystem:
+```python
+import os
+interfaces = [(
+                 '0.0.0.0',
+                 80
+              ),
+              (
+                 '0.0.0.0',
+                 443,
+                 '~/.ssh/opentree/ssl-keys/opentreeoflife.org.key',
+                 '~/.ssh/opentree/ssl-keys/STAR_opentreeoflife_org.crt'
+              )]
+password = '<recycle>'
+pid_filename = 'httpserver.pid'
+log_filename = 'httpserver.log'
+folder = os.getcwd()
+```
+
+Here's another tiny shell script `run-secure-test-server.sh` that I use to launch web2py using these options:
+```bash
+sudo python $PATH_TO_WEB2PY/web2py.py --verbose -L multiport_options.py
+# NOTE that multiport_options.py *must* be located in web2py/ (alongside web2py.py) to import properly!
+```

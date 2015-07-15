@@ -108,6 +108,15 @@ ln -s $PATH_TO_OPENTREE_REPO/curator curator
 ```
 (`$PATH_TO_WEB2PY` is a directory path where web2py has been previously installed.)
 
+### Customize web2py's site-wide routing behavior 
+
+We'll use our modified "SITE.routes.py" instead of the default. This routing file works in tandem with the opentree app router and lets us have proper URLs with hyphens instead of underscores.
+```bash
+# return to main web2py directory
+cd $PATH_TO_WEB2PY
+cp $PATH_TO_OPENTREE_REPO/SITE.routes.py routes.py
+```
+
 ### Run the local app server
 
 Now it's time to start your local server (and webapps). Since we've modified `/etc/hosts` to point to `devtree.opentreeoflife.org` on `localhost`, we need run web2py on port 80. This in turn requires us to use `sudo` to start the server:

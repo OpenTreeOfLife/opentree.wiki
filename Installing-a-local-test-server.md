@@ -73,7 +73,7 @@ oti = //devapi.opentreeoflife.org/oti/v1
 opentree_api = //devapi.opentreeoflife.org/phylesystem/v1
 ```
 
-### Create Python virtual environment and run the local server
+### Create Python virtual environment
 
 As usual, it's best to run this project with Python's [virtualenv](https://virtualenv.pypa.io/en/latest/). To do this, create an isolated environment called `opentree` (preferably using **python2.7** for best web2py compatibility):
 ```bash
@@ -108,6 +108,8 @@ ln -s $PATH_TO_OPENTREE_REPO/curator curator
 ```
 (`$PATH_TO_WEB2PY` is a directory path where web2py has been previously installed.)
 
+### Run the local app server
+
 Now it's time to start your local server (and webapps). Since we've modified `/etc/hosts` to point to `devtree.opentreeoflife.org` on `localhost`, we need run web2py on port 80. This in turn requires us to use `sudo` to start the server:
 ```bash
 sudo python $PATH_TO_WEB2PY/web2py.py -p 80 -a '<recycle>'
@@ -119,7 +121,7 @@ sudo python $PATH_TO_WEB2PY/web2py.py -p 80 -a '<recycle>'
 ```
 Again, you'll want to replace `$PATH_TO_WEB2PY` to reflect your own system, or define it in your environment.
 
-#### Adding support for HTTPS (secure connections)
+### Adding support for HTTPS (secure connections)
 
 If you need to support secure connections to the local test server (needed for many features), we'll need to add a web2py options file to bind port 443 with our supporting SSL key + certs. This, combined with the DNS tweaks above, will give the expected behavior.
 

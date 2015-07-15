@@ -3,7 +3,18 @@
 * [virtualenv](https://virtualenv.pypa.io/en/latest/)
 * [web2py **v2.8.2**](https://github.com/web2py/web2py/archive/R-2.8.2.zip)
 
+
+### Install and patch web2py
+
 _**NOTE** that we're currently [pinned to web2py 2.8.2 for deployment](https://github.com/OpenTreeOfLife/opentree/blob/2b4276cc1eaf97bd556216e9cc4a16238aec374d/deploy/setup/install-web2py.sh#L5-L9), so it's best to stick to this version for your local test environment!_
+
+We apply two "patch" files to fix web2py bugs in authentication (OAuth) and URL rewriting:
+```bash
+cp -p $PATH_TO_OPENTREE_REPO/oauth20_account.py $PATH_TO_WEB2P/gluon/contrib/login_methods/
+cp -p $PATH_TO_OPENTREE_REPO/rewrite.py $PATH_TO_WEB2P/gluon/
+```
+(`$PATH_TO_WEB2PY` is the directory path where web2py has been installed.)
+
 
 ### Copy secure files from a live OpenTree server
 

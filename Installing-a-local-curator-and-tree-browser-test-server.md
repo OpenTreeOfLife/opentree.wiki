@@ -72,6 +72,10 @@ treemachine = //devapi.opentreeoflife.org/treemachine/v1
 taxomachine = //devapi.opentreeoflife.org/taxomachine/v1
 oti = //devapi.opentreeoflife.org/oti/v1
 opentree_api = //devapi.opentreeoflife.org/phylesystem/v1
+# Cached versions of some APIs will speed up repeated calls (see below).
+# These use a simple web2py cache implemented in phylesystem-api
+CACHED_treemachine = //devapi.opentreeoflife.org/cached/treemachine/v1
+CACHED_taxomachine = //devapi.opentreeoflife.org/cached/taxomachine/v1
 ```
 
 For the **curation app** (as of August 2014), update these settings in `curator/private/config`:

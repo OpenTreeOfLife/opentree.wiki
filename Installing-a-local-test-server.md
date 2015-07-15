@@ -98,11 +98,20 @@ pip install -r opentree/requirements.txt
 pip install -r opentree/curator/requirements.txt
 ```
 
+### Add symlinks for our web2py applications
+
+Create the sym links for the main web app and the study curation tool. This "installs" the apps in web2py while keeping our `opentree` repo distinct in the local filesystem.
+```bash
+cd $PATH_TO_WEB2PY/applications
+ln -s $PATH_TO_OPENTREE_REPO/webapp opentree
+ln -s $PATH_TO_OPENTREE_REPO/curator curator
+```
+(`$PATH_TO_WEB2PY` is a directory path where web2py has been previously installed.)
+
 Now it's time to start your local server (and webapps). Since we've modified `/etc/hosts` to point to `devtree.opentreeoflife.org` on `localhost`, we need run web2py on port 80. This in turn requires us to use `sudo` to start the server:
 ```bash
 sudo python $PATH_TO_WEB2PY/web2py.py -p 80 -a '<recycle>'
 ```
-(`$PATH_TO_WEB2PY` is a directory path where web2py has been previously installed)
 
 For convenience, you can invoke this from a tiny shell script `run-local-test-server.sh`:
 ```bash

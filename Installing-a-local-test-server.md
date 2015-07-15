@@ -70,7 +70,7 @@ opentree_api = //devapi.opentreeoflife.org/phylesystem/v1
 
 ### Create Python virtual environment and run the local server
 
-As usual, it's best to run this project with Python's [virtualenv](https://virtualenv.pypa.io/en/latest/virtualenv.html). To do this, create an isolated environment called `opentree` (preferably using **python2.7** for best web2py compatibility):
+As usual, it's best to run this project with Python's [virtualenv](https://virtualenv.pypa.io/en/latest/). To do this, create an isolated environment called `opentree` (preferably using **python2.7** for best web2py compatibility):
 ```bash
 cd path/to/my/local/project
 virtualenv --verbose --python=/usr/local/bin/python2.7 --no-site-packages --distribute opentree

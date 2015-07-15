@@ -118,6 +118,7 @@ pip install -r opentree/curator/requirements.txt
 See the main [peyotl README](https://github.com/OpenTreeOfLife/peyotl/blob/master/README.md) for installation instructions. In short, clone the repo to your system, then **from inside your virtualenv**:
 
 ```bash
+$ cd $PATH_TO_PEYOTL_REPO
 $ pip install -r requirements.txt
 $ python setup.py develop
 ```

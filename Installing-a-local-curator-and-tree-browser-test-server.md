@@ -60,7 +60,7 @@ This can be done by copying `config.example` to `config` in these directories:
 - `opentree/webapp/private` for the synthetic-tree viewer
 - `opentree/curator/private` for the study curation app
 
-For the **synthetic-tree viewer** (as of August 2014), update these settings in `webapp/private/config`:
+For the **synthetic-tree viewer** (as of July 2015), update these settings in `webapp/private/config`:
 ```config
 [apis]
 ...
@@ -78,7 +78,7 @@ CACHED_treemachine = //devapi.opentreeoflife.org/cached/treemachine/v1
 CACHED_taxomachine = //devapi.opentreeoflife.org/cached/taxomachine/v1
 ```
 
-For the **curation app** (as of August 2014), update these settings in `curator/private/config`:
+For the **curation app** (as of July 2015), update these settings in `curator/private/config`:
 ```config
 [apis]
 ...

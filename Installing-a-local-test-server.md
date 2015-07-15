@@ -110,7 +110,7 @@ ln -s $PATH_TO_OPENTREE_REPO/curator curator
 
 ### Customize web2py's site-wide routing behavior 
 
-We'll use our modified "SITE.routes.py" instead of the default. This routing file works in tandem with the opentree app router and lets us have proper URLs with hyphens instead of underscores.
+We'll use our modified `SITE.routes.py` instead of the default. This routing file works in tandem with the opentree app router and lets us have proper URLs with hyphens instead of underscores.
 ```bash
 # return to main web2py directory
 cd $PATH_TO_WEB2PY

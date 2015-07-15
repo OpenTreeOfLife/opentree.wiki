@@ -26,6 +26,8 @@ scp -i ~/.ssh/opentree/opentree.pem \
 
 ### Modify local `/etc/hosts` file
 
+!!! Aren't the host names parameters in some config file somewhere?  Better to change them there to be localhost.  Modifying /etc/hosts is an awful burden and shouldn't be needed. -JAR
+
 To enable login via OAuth+GitHub, add an entry like the following:
 ```config
 127.0.0.1   devtree.opentreeoflife.org

@@ -121,7 +121,7 @@ sudo python $PATH_TO_WEB2PY/web2py.py -p 80 -a '<recycle>'
 ```
 Again, you'll want to replace `$PATH_TO_WEB2PY` to reflect your own system, or define it in your environment.
 
-### Adding support for HTTPS (secure connections)
+### Add support for HTTPS (secure connections)
 
 If you need to support secure connections to the local test server (needed for many features), we'll need to add a web2py options file to bind port 443 with our supporting SSL key + certs. This, combined with the DNS tweaks above, will give the expected behavior.
 

@@ -1,7 +1,9 @@
 ### Requirements
 * python2.7 
 * [virtualenv](https://virtualenv.pypa.io/en/latest/)
-* [web2py](http://www.web2py.com/init/default/index)
+* [web2py **v2.8.2**](https://github.com/web2py/web2py/archive/R-2.8.2.zip)
+
+_**NOTE** that we're currently [pinned to web2py 2.8.2 for deployment](https://github.com/OpenTreeOfLife/opentree/blob/2b4276cc1eaf97bd556216e9cc4a16238aec374d/deploy/setup/install-web2py.sh#L5-L9), so it's best to stick to this version for your local test environment!_
 
 ### Copy secure files from a live OpenTree server
 

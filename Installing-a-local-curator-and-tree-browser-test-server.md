@@ -2,7 +2,7 @@
 * python2.7 
 * [virtualenv](https://virtualenv.pypa.io/en/latest/)
 * [web2py **v2.8.2**](https://github.com/web2py/web2py/archive/R-2.8.2.zip)
-
+* [peyotl](https://github.com/OpenTreeOfLife/peyotl)
 
 ### Install and patch web2py
 
@@ -113,6 +113,17 @@ pip install -r opentree/requirements.txt
 pip install -r opentree/curator/requirements.txt
 ```
 
+### Install peyotl (required for curation app)
+
+See the main [peyotl README](https://github.com/OpenTreeOfLife/peyotl/blob/master/README.md) for installation instructions. In short, clone the repo to your system, then **from inside your virtualenv**:
+
+```bash
+$ pip install -r requirements.txt
+$ python setup.py develop
+```
+For full(er) documentation, check out our http://opentreeoflife.github.io/peyotl/ documentation site.
+
+
 ### Add symlinks for our web2py applications
 
 Create the sym links for the main web app and the study curation tool. This "installs" the apps in web2py while keeping our `opentree` repo distinct in the local filesystem.
@@ -122,6 +133,7 @@ ln -s $PATH_TO_OPENTREE_REPO/webapp opentree
 ln -s $PATH_TO_OPENTREE_REPO/curator curator
 ```
 (`$PATH_TO_WEB2PY` is a directory path where web2py has been previously installed.)
+
 
 ### Customize web2py's site-wide routing behavior 
 

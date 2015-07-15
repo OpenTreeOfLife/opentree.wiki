@@ -1,3 +1,8 @@
+### Requirements
+* python2.7 
+* [virtualenv](https://virtualenv.pypa.io/en/latest/)
+* [web2py](http://www.web2py.com/init/default/index)
+
 ### Copy secure files from a live OpenTree server
 
 (This assumes that you have permission to connect to the current server via SSH. If not, you'll need to create your own keys and register your webapps with GitHub.)

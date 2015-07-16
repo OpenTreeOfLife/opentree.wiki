@@ -39,9 +39,7 @@ scp -i ~/.ssh/opentree/opentree.pem \
 
 ### Modify local `/etc/hosts` file
 
-!!! Aren't the host names parameters in some config file somewhere?  Better to change them there to be localhost.  Modifying /etc/hosts is an awful burden and shouldn't be needed. -JAR
-
-To enable login via OAuth+GitHub, add an entry like the following:
+To enable login via OAuth+GitHub, add an entry like the following to your local `/etc/hosts` file:
 ```config
 127.0.0.1   devtree.opentreeoflife.org
 ```
@@ -50,6 +48,12 @@ To test a local API server, add this entry:
 ```config
 127.0.0.1   devapi.opentreeoflife.org
 ```
+
+Why do we need to do this? When using GitHub OAuth for authentication, the domain name is part of a redirect URL back to (in our case) the web app's login page. This line in the app config specifies the redirect: 
+```config
+github_redirect_uri = http://devtree.opentreeoflife.org/opentree/user/login
+```
+This must (exactly) match the URL stored on GitHub for a registered app. So it assumes that the user's browser, at least, will recognize this URL and do the right thing when redirected by the OAuth server.
 
 To avoid confusion, remember to **comment these out** when you're done testing local servers!
 

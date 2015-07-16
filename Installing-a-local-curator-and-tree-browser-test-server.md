@@ -95,9 +95,9 @@ oti = //devapi.opentreeoflife.org/oti/v1
 opentree_api = //devapi.opentreeoflife.org/phylesystem/v1
 ```
 
-### Add client-secret files alongside config files
+### Add GitHub client-secret files alongside config files
 
-For each webapp, we need to copy the client-secret files (from above) into the `private/` folder, alongside the web app's configuration file:
+These are required for OAuth on GitHub. For each webapp, we need to copy the client-secret files (from above) into the `private/` folder, alongside the web app's configuration file:
 ```bash
 cd $PATH_TO_OPENTREE_REPO
 cp ~/.ssh/opentree/treeview-GITHUB_CLIENT_SECRET-devtree.opentreeoflife.org \

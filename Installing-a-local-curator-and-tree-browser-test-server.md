@@ -49,14 +49,13 @@ To test a local API server, add this entry:
 127.0.0.1   devapi.opentreeoflife.org
 ```
 
+To avoid confusion, remember to **comment these out** when you're done testing local servers!
+
 Why do we need to do this? When using GitHub OAuth for authentication, the domain name is part of a redirect URL back to (in our case) the web app's login page. This line in the app config specifies the redirect: 
 ```config
 github_redirect_uri = http://devtree.opentreeoflife.org/opentree/user/login
 ```
 This must (exactly) match the URL stored on GitHub for a registered app. So it assumes that the user's browser, at least, will recognize this URL and do the right thing when redirected by the OAuth server.
-
-To avoid confusion, remember to **comment these out** when you're done testing local servers!
-
 
 ### Create local webapp config files
 

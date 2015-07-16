@@ -60,8 +60,8 @@ This must (exactly) match the URL stored on GitHub for a registered app. So it a
 ### Create local webapp config files
 
 This can be done by copying `config.example` to `config` in these directories:
-- `opentree/webapp/private` for the synthetic-tree viewer
-- `opentree/curator/private` for the study curation app
+- `$PATH_TO_OPENTREE_REPO/webapp/private` for the synthetic-tree viewer
+- `$PATH_TO_OPENTREE_REPO/curator/private` for the study curation app
 
 For the **synthetic-tree viewer** (as of July 2015), update these settings in `webapp/private/config`:
 ```config
@@ -93,6 +93,17 @@ treemachine = //devapi.opentreeoflife.org/treemachine/v1
 taxomachine = //devapi.opentreeoflife.org/taxomachine/v1
 oti = //devapi.opentreeoflife.org/oti/v1
 opentree_api = //devapi.opentreeoflife.org/phylesystem/v1
+```
+
+### Add client-secret files alongside config files
+
+For each webapp, we need to copy the client-secret files (from above) into the `private/` folder, alongside the web app's configuration file:
+```bash
+cd $PATH_TO_OPENTREE_REPO
+cp ~/.ssh/opentree/treeview-GITHUB_CLIENT_SECRET-tree.opentreeoflife.org \
+   webapp/private/GITHUB_CLIENT_SECRET
+cp ~/.ssh/opentree/curation-GITHUB_CLIENT_SECRET-tree.opentreeoflife.org \
+   curator/private/GITHUB_CLIENT_SECRET
 ```
 
 ### Create Python virtual environment

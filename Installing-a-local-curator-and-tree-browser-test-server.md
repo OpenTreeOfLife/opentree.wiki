@@ -30,11 +30,11 @@ scp -i ~/.ssh/opentree/opentree.pem \
 
 scp -i ~/.ssh/opentree/opentree.pem \
  opentree@devtree.opentreeoflife.org:repo/opentree/webapp/private/GITHUB_CLIENT_SECRET \
- ./treeview-GITHUB_CLIENT_SECRET-tree.opentreeoflife.org
+ ./treeview-GITHUB_CLIENT_SECRET-devtree.opentreeoflife.org
 
 scp -i ~/.ssh/opentree/opentree.pem \
  opentree@devtree.opentreeoflife.org:repo/opentree/curator/private/GITHUB_CLIENT_SECRET \
- ./curation-GITHUB_CLIENT_SECRET-tree.opentreeoflife.org
+ ./curation-GITHUB_CLIENT_SECRET-devtree.opentreeoflife.org
 ```
 
 ### Modify local `/etc/hosts` file
@@ -100,9 +100,9 @@ opentree_api = //devapi.opentreeoflife.org/phylesystem/v1
 For each webapp, we need to copy the client-secret files (from above) into the `private/` folder, alongside the web app's configuration file:
 ```bash
 cd $PATH_TO_OPENTREE_REPO
-cp ~/.ssh/opentree/treeview-GITHUB_CLIENT_SECRET-tree.opentreeoflife.org \
+cp ~/.ssh/opentree/treeview-GITHUB_CLIENT_SECRET-devtree.opentreeoflife.org \
    webapp/private/GITHUB_CLIENT_SECRET
-cp ~/.ssh/opentree/curation-GITHUB_CLIENT_SECRET-tree.opentreeoflife.org \
+cp ~/.ssh/opentree/curation-GITHUB_CLIENT_SECRET-devtree.opentreeoflife.org \
    curator/private/GITHUB_CLIENT_SECRET
 ```
 

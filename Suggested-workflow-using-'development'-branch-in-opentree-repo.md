@@ -20,7 +20,7 @@ When developer Z works on a new feature:
         1. Z deploys the new feature from the development branch. (assuming opentree repo and deplooyed-systems repo are in sibling directories)
     cd {path-to-opentree-clone}/deploy;
     ./deploy.sh -c ../../deployed-systems/development/devtree.config
-        1. [this is set up to deploy the 'development' branch of github opentree repo to devtree]
+        1. [the .config file is set up to deploy the 'development' branch of github opentree repo to devtree]
         1. Z reviews changes (by accessing devtree.opentreeoflife.org)
     1. Z pushes branch F to github
     1. Z submits PR for branch F  

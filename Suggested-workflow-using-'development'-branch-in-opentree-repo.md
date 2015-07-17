@@ -17,17 +17,17 @@ When developer Z works on a new feature:
         1. [Optional: Z refreshes 'master' from github and merges to 'development'.]
         1. Z merges F to local 'development', without changing its upstream.
         1. Z pushes 'development' to github.
-        1. Z deploys the new feature from the development branch.
-    cd opentree/deploy
+        1. Z deploys the new feature from the development branch. 
+    cd opentree/deploy;
     ./deploy.sh -c ../../deployed-systems/development/devtree.config
         1. [this is set up to deploy the 'development' branch of github opentree repo to devtree]
-Z reviews changes (by accessing devtree.opentreeoflife.org)
-Z pushes branch F to github
-Z submits PR for branch F  
-Reviewers review the PR (looking at devtree.opentreeoflife.org)
-  Reviewers merge the F branch PR (to 'master') using github UI
-  [Anyone deletes github branch F]
-  Production-meister deploys 'master' to production server
+        1. Z reviews changes (by accessing devtree.opentreeoflife.org)
+    1. Z pushes branch F to github
+    1. Z submits PR for branch F  
+    1. Reviewers review the PR (looking at devtree.opentreeoflife.org)
+1. Reviewers merge the F branch PR (to 'master') using github UI
+1. [Anyone deletes github branch F]
+1. Production-meister deploys 'master' to production server
 
-Other developers (X, Y, …) can use the same procedure for their work; branch ‘development’ can have all their current work merged for review, since ‘development’ branch is never merged to someplace else.
+Other developers (X, Y, …) can use the same procedure for their work; branch ‘development’ can have all their current work merged for review, since the ‘development' branch is never merged to someplace else.
 

@@ -6,3 +6,4 @@ Welcome to the opentree wiki!
 
 Open Tree Reference Taxonomy: https://github.com/OpenTreeOfLife/reference-taxonomy/wiki
 
+[[How-to for submitting phylogenies to the Open Tree project]]

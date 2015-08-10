@@ -1,4 +1,3 @@
-#How to contribute a tree to Open Tree of Life
 - Locate a tree file  
     Formats accepted: newick, NEXUS, NeXML or direct import from TreeBASE
     Tree must be published and associated with a refence and DOI.

@@ -26,7 +26,7 @@ If your tree isn't already posted:
 Note: while multiple tree estimates such as from different inference methods can be useful, we are not collecting replicate trees, e.g. bootstrap resamples  
 
 
-If you upload multiple trees, please seleted one as "preferred" i.e. the tree that you think best captures relationships in that group.  
+If you upload multiple trees, please select one as "preferred" i.e. the tree that you think best captures relationships in that group.  
     
 ![Treepref](https://gist.github.com/snacktavish/5d62684a4689607738e5/raw/482a1ae27f5a54ef4b1919563aaf9bbeaa8d7ff8/treepref.png)
 

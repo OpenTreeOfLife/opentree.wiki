@@ -14,7 +14,7 @@ If your tree isn't already posted:
 
 - Click "Add new study".  
 
-- Adding the publication DOI to ensure that the tree is correctly linked to its publication information, and there are not duplicates.  
+- Add the publication DOI to ensure that the tree is correctly linked to its publication information, and there are no duplicates.  
 
 - Click on the "Trees" tab.  
 

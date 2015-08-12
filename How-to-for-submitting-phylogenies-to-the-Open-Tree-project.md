@@ -4,8 +4,9 @@
     It doesn't have to be a tree you created
 
 - Go to https://tree.opentreeoflife.org/curator
-- Search to see if your tree has already been uploaded.  
-    If it has check to see that the tip labels are correctly mapped, and the rooting is appropriate.  
+
+- Search for the publication DOI, to see if your tree has already been uploaded.  
+    If it has, check to see that the tip labels are correctly mapped, and the rooting is appropriate.  
     This is an open curation project - even if someone else uploaded the tree, please login and edit it if the information is not complete or correct!  
 
 If your tree isn't already posted:  

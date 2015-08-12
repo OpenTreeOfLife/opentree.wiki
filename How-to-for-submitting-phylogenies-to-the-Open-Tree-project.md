@@ -62,3 +62,4 @@ Your tree is now readily sharable with standardized taxon names, and can contrib
     * tip labels need to be mapped to taxa in the Open Tree Taxonomy. Any tip labels not mapped will be pruned before import into the synthesis pipeline  
     * if a publication (study) contains more than one phylogeny, one of the tree must be marked as ‘preferred’  
 
+##Thank you for contributing!

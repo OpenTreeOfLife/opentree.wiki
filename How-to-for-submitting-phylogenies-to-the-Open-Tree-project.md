@@ -54,3 +54,11 @@ Add a short comment about what you have done
 ![Save](https://gist.github.com/snacktavish/5d62684a4689607738e5/raw/86da56675160452abb1813dc975c1e10014f42d5/savedia.png)
 
 Your tree is now readily sharable with standardized taxon names, and can contribute to future versions of the synthetic Open Tree of Life.  
+
+- requirements for inclusion in synthesis:
+    * trees must be published  
+    * trees must be rooted  
+    * the position of the root must be confirmed by a curator (because the root in the tree file might not match the root in the publication)  
+    * tip labels need to be mapped to taxa in the Open Tree Taxonomy. Any tip labels not mapped will be pruned before import into the synthesis pipeline  
+    * if a publication (study) contains more than one phylogeny, one of the tree must be marked as ‘preferred’  
+

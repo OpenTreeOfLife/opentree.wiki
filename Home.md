@@ -10,5 +10,7 @@
 
 * [[Suggested workflow using 'development' branch in opentree repo]]
 
+* [[Installing a local curator and tree browser test server]]
+
 * [[Provenance UI thoughts]]
 

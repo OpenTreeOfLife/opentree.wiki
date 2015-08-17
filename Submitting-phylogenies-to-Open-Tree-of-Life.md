@@ -6,19 +6,18 @@ The [Open Tree of Life curator application](https://tree.opentreeoflife.org/cura
 * [Tree metadata](#tree-metadata)
 * [OTU mapping](#otu-mapping)
 
-
 Here is a step by step guide to adding a study to the Open Tree of life database
 
 <h2>Minimal curation requirements for synthesis</h2>
 For a tree to be included in the synthetic tree:
-* the tree needs to be rooted (and the location of the root confirmed by a curator)
+* the tree must published (i.e. associated with a published manuscript)
+* the tree needs to be rooted (and a curator must confirm the location of the root)
 * the ingroup clade that was the focus of the study must be identified
-* the tree must be marked as "preferred" (if there's more than one tree in the study)
+* if there is more than one tree in a study, one tree must be marked as "preferred"
 * tip labels in the tree must be mapped to taxonomic names in the Open Tree Taxonomy 
 
-
 <h2 id="add_study">Adding a new study</h2>
-Trees in Open Tree of Life are associated with published studies (one or more trees per study). 
+Trees in Open Tree of Life are associated with published studies (one or more trees per study). You do not need to be an author of a publication to add the study and import trees.   
 
 - Go to https://tree.opentreeoflife.org/curator
 
@@ -33,12 +32,12 @@ To add a new study, on the main [curator page](https://tree.opentreeoflife.org/c
 
 ![Add new study](images/add_new_study.png)
 
-You have the option of importing trees from [TreeBASE](http://treebase.org) or uploading from your computer. When importing, you need to say something about the licensing for this data. Unless the data has a pre-existing license from another source, we recommend the [CC0 copyright waiver](https://creativecommons.org/choose/zero/), which facilitates re-use and eventual deposition in [Dryad](https://datadryad.org) for archival.  
+You have the option of importing trees from [TreeBASE](http://treebase.org) or uploading from your computer. When importing, you need to say something about the licensing for this data. Unless the data has a pre-existing license from another source, we recommend the [CC0 copyright waiver](https://creativecommons.org/choose/zero/), which facilitates re-use and eventual deposition in [Dryad](https://datadryad.org) for archival. Trees from TreeBASE have no existing license. Tree from Dryad have a CC0 waiver. 
 
 ![Import options](images/import_options.png)
 
 <h2 id="add_tree">Adding trees to studies</h2>
-The Trees tab has all info about trees for a study. If you imported from TreeBASE, all of the trees associated with the study should already be imported. You can add additional trees, but there will be a warning message. 
+The Trees tab has all info about trees for a study. If you imported from TreeBASE, all of the trees associated with the study should already be imported. You can add additional trees, but there will be a warning message (ideally, additional trees should added to TreeBASE and then imported to OpenTree). 
 
 If this is a non-TreeBASE study, you can paste in a tree or upload a file. On the right side of the window (you may want to hide the help text):
 
@@ -46,18 +45,14 @@ If this is a non-TreeBASE study, you can paste in a tree or upload a file. On th
 
 Formats accepted: Newick, NEXUS, NeXML.  
 
-The tree must be published and associated with a reference and DOI. It doesn't have to be a tree you created, but for it to be included in synthesis it must meet the minimum curation requirements described [above](#minimal-curation-requirements-for-synthesis).  
+Note: while multiple tree estimates such as from different inference methods can be useful, we are not collecting replicate trees, e.g. bootstrap resamples.  
 
-Note: while multiple tree estimates such as from different inference methods can be useful, we are not collecting replicate trees, e.g. bootstrap resamples  
-
-
-If you upload multiple trees, please select one as "preferred" i.e. the tree that you think best captures relationships in that group.  
+If you upload multiple trees, please select one as "preferred" i.e. the tree that you think best captures the conclusions of the study and relationships in the group.  
     
 ![Treepref](https://gist.github.com/snacktavish/5d62684a4689607738e5/raw/482a1ae27f5a54ef4b1919563aaf9bbeaa8d7ff8/treepref.png)
 
-
 <h2 id="tree_metadata">Tree metadata</h2>
-The most important bits here are to make sure that the trees are rooted correctly and that the ingroup is specific (relationships in the outgroup can be strange, so we prune those off for synthesis). You can also add general metadata about the tree, which helps with tree ranking and general reuse. On the Trees tab, select a tree from the list to open the tree editing list. 
+The most important bits here are to make sure that the trees are rooted correctly and that the ingroup is specified (relationships in the outgroup can be strange, so we prune those off for synthesis). You can also add general metadata about the tree, which helps with tree ranking and general reuse. On the Trees tab, select a tree from the list to open the tree editing list. 
 
 You can add metadata about the tree:
 
@@ -67,9 +62,8 @@ And specify the ingroup node or root node (you can also select an edge and re-ro
 
 ![Roots and ingroups](images/root_ingroup.png)
 
-
 <h2 id="otu_mapping">OTU mapping</h2>
-Combining trees (with other trees, or other data) requires that we map the tip labels to a common set of taxonomic names. During synthesis, we prune off any taxa not mapped to the Open Tree Taxonomy. 
+Combining trees (with other trees, or other data) requires that we map the tip labels to a common set of taxonomic names. During synthesis, we prune off any taxa not mapped to the Open Tree Taxonomy, OTT. OTT contains name from GenBank, Index Fungorum, GBIF and SILVA. 
 
 - Use the OTU mapping tab to map tip labels to standardized identifiers  
 

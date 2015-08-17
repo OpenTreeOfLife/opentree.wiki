@@ -42,19 +42,9 @@ If this is a non-TreeBASE study, you can paste in a tree or upload a file. On th
 
 <img src="images/add_tree.png" alt="Add tree" width="240"/>
 
-
-
-- Add the publication DOI to ensure that the tree is correctly linked to its publication information, and there are no duplicates.  
-
-- Click on the "Trees" tab.  
-
-- Use the box in the lower right corner to upload a tree or trees.  
-
-![AddTree](https://gist.github.com/snacktavish/5d62684a4689607738e5/raw/a3dfa9a587d103ca63945d155c8f8d48f44255d0/addtree.png)
- 
-    Formats accepted: newick, NEXUS, NeXML or direct import from TreeBASE
+    Formats accepted: Newick, NEXUS, NeXML or direct import from TreeBASE
     Tree must be published and associated with a reference and DOI.
-    It doesn't have to be a tree you created, but for it to be included in synthesis it must meet the minimum curation requirements described above.
+    It doesn't have to be a tree you created, but for it to be included in synthesis it must meet the minimum curation requirements described [above](#minimal-curation-requirements-for-synthesis).
 
 Note: while multiple tree estimates such as from different inference methods can be useful, we are not collecting replicate trees, e.g. bootstrap resamples  
 

@@ -7,12 +7,7 @@ The [Open Tree of Life curator application](https://tree.opentreeoflife.org/cura
 * [OTU mapping](#otu-mapping)
 
 
-Here is a step by step guide to adding a tree to the Open Tree of life database
-
-- Locate a tree file  
-    Formats accepted: newick, NEXUS, NeXML or direct import from TreeBASE
-    Tree must be published and associated with a refence and DOI.
-    It doesn't have to be a tree you created, but for it to be included in synthesis it must meet these minimum requirements:
+Here is a step by step guide to adding a study to the Open Tree of life database
 
 <h2>Minimal curation requirements for synthesis</h2>
 For a tree to be included in the synthetic tree:
@@ -24,8 +19,8 @@ For a tree to be included in the synthetic tree:
 
 - Go to https://tree.opentreeoflife.org/curator
 
-- Search for the publication DOI, to see if your tree has already been uploaded.  
-    If it has, check to see that the tip labels are correctly mapped, and the rooting is appropriate.  
+- Search for the publication DOI, to see if your study has already been uploaded.  
+    If it has, check to see that the tip labels are correctly mapped, and the tree's rooting is appropriate.  
     This is an open curation project - even if someone else uploaded the tree, please login and edit it if the information is not complete or correct!  
 
 If your tree isn't already posted:  
@@ -48,6 +43,7 @@ If this is a non-TreeBASE study, you can paste in a tree or upload a file. On th
 <img src="images/add_tree.png" alt="Add tree" width="240"/>
 
 
+
 - Add the publication DOI to ensure that the tree is correctly linked to its publication information, and there are no duplicates.  
 
 - Click on the "Trees" tab.  
@@ -56,6 +52,9 @@ If this is a non-TreeBASE study, you can paste in a tree or upload a file. On th
 
 ![AddTree](https://gist.github.com/snacktavish/5d62684a4689607738e5/raw/a3dfa9a587d103ca63945d155c8f8d48f44255d0/addtree.png)
  
+    Formats accepted: newick, NEXUS, NeXML or direct import from TreeBASE
+    Tree must be published and associated with a reference and DOI.
+    It doesn't have to be a tree you created, but for it to be included in synthesis it must meet the minimum curation requirements described above.
 
 Note: while multiple tree estimates such as from different inference methods can be useful, we are not collecting replicate trees, e.g. bootstrap resamples  
 
@@ -71,8 +70,6 @@ The most important bits here are to make sure that the trees are rooted correctl
 You can add metadata about the tree:
 
 ![Tree metadata](images/tree_properties.png)
-
-- Click on the tree name to view the tree, determine if it is correctly rooted, and re-root if necessary  
 
 And specify the ingroup node or root node (you can also select an edge and re-root on that edge):
 
@@ -91,17 +88,17 @@ Select the taxonomic names that you want to map, and click "Map selected OTUs" o
 
 * If you have a large number of OTUs, or homonyms, you can improve the accuracy and efficiency by limiting the mapping to names in a specified higher taxa.
 * if the names contain lab codes, accession numbers, etc, you can modify the name before mapping, either manually or by using regular expressions to pattern match. 
-
-  You can also type in alternate spellings or synonyms to assist in mapping
+* You can also type in alternate spellings or synonyms to assist in mapping
   
 ![OTU](https://gist.github.com/snacktavish/5d62684a4689607738e5/raw/a3dfa9a587d103ca63945d155c8f8d48f44255d0/mappsyn.png)
 
 In some cases, especially when names have changed or there are spelling errors, it is necessary to check the GenBank record as reported in the publication in order to identify the correct name for tips.
 
-- Save your work! 
- 
+<h2 id="Saving">Save your work</h2> 
 Add a short comment about what you have done
 ![Save](https://gist.github.com/snacktavish/5d62684a4689607738e5/raw/86da56675160452abb1813dc975c1e10014f42d5/savedia.png)
+
+This save will create a commit in the Phylesystem git repository, mirrored on github at https://github.com/OpenTreeOfLife/phylesystem-1. This means that all changes are traceable, and revertable.
 
 Your tree is now readily sharable with standardized taxon names, and can contribute to future versions of the synthetic Open Tree of Life if it meets the requirements for synthesis.  
 

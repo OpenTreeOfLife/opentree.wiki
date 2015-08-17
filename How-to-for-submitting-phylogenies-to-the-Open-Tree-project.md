@@ -17,6 +17,9 @@ For a tree to be included in the synthetic tree:
 * tip labels in the tree must be mapped to taxonomic names in the Open Tree Taxonomy 
 
 
+<h2 id="add_study">Adding a new study</h2>
+Trees in Open Tree of Life are associated with published studies (one or more trees per study). 
+
 - Go to https://tree.opentreeoflife.org/curator
 
 - Search for the publication DOI, to see if your study has already been uploaded.  
@@ -26,8 +29,7 @@ For a tree to be included in the synthetic tree:
 If your tree isn't already posted:  
 - Login. Use your github account if you have one, or create one.    
 
-<h2 id="add_study">Adding a new study</h2>
-Trees in Open Tree of Life are associated with published studies (one or more trees per study). To add a new study, on the main [curator page](https://tree.opentreeoflife.org/curator), click the ``Add new study`` button:
+To add a new study, on the main [curator page](https://tree.opentreeoflife.org/curator), click the ``Add new study`` button:
 
 ![Add new study](images/add_new_study.png)
 

@@ -12,8 +12,8 @@ Here is a step by step guide to adding a study to the Open Tree of life database
 <h2>Minimal curation requirements for synthesis</h2>
 For a tree to be included in the synthetic tree:
 * the tree needs to be rooted (and the location of the root confirmed by a curator)
-* the ingroup clade that was the focus of the study much be identified
-* the tree must be marked as "preferred"
+* the ingroup clade that was the focus of the study must be identified
+* the tree must be marked as "preferred" (if there's more than one tree in the study)
 * tip labels in the tree must be mapped to taxonomic names in the Open Tree Taxonomy 
 
 
@@ -38,15 +38,15 @@ You have the option of importing trees from [TreeBASE](http://treebase.org) or u
 ![Import options](images/import_options.png)
 
 <h2 id="add_tree">Adding trees to studies</h2>
-The Trees tab has all info about trees for a study. If you imported from TreeBASE, all of the tree associated with the study should already be imported. You can add additional trees, but there will be a warning message. 
+The Trees tab has all info about trees for a study. If you imported from TreeBASE, all of the trees associated with the study should already be imported. You can add additional trees, but there will be a warning message. 
 
 If this is a non-TreeBASE study, you can paste in a tree or upload a file. On the right side of the window (you may want to hide the help text):
 
 <img src="images/add_tree.png" alt="Add tree" width="240"/>
 
 Formats accepted: Newick, NEXUS, NeXML.  
-Tree must be published and associated with a reference and DOI.  
-It doesn't have to be a tree you created, but for it to be included in synthesis it must meet the minimum curation requirements described [above](#minimal-curation-requirements-for-synthesis).  
+
+The tree must be published and associated with a reference and DOI. It doesn't have to be a tree you created, but for it to be included in synthesis it must meet the minimum curation requirements described [above](#minimal-curation-requirements-for-synthesis).  
 
 Note: while multiple tree estimates such as from different inference methods can be useful, we are not collecting replicate trees, e.g. bootstrap resamples  
 
@@ -69,7 +69,7 @@ And specify the ingroup node or root node (you can also select an edge and re-ro
 
 
 <h2 id="otu_mapping">OTU mapping</h2>
-Combining trees (with other trees, or other data) requires that we map the tip labels to a common set of taxonomic names. We prune off any taxa not mapped to the Open Tree Taxonomy. 
+Combining trees (with other trees, or other data) requires that we map the tip labels to a common set of taxonomic names. During synthesis, we prune off any taxa not mapped to the Open Tree Taxonomy. 
 
 - Use the OTU mapping tab to map tip labels to standardized identifiers  
 

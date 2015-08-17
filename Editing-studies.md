@@ -1,1 +1,3 @@
-https://github.com/OpenTreeOfLife/opentree/wiki/How-to-for-submitting-phylogenies-to-the-Open-Tree-project
+This page has moved to:
+
+https://github.com/OpenTreeOfLife/opentree/wiki/Submitting-phylogenies-to-Open-Tree-of-Life

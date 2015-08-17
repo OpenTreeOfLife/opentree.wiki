@@ -44,9 +44,9 @@ If this is a non-TreeBASE study, you can paste in a tree or upload a file. On th
 
 <img src="images/add_tree.png" alt="Add tree" width="240"/>
 
-Formats accepted: Newick, NEXUS, NeXML.
-Tree must be published and associated with a reference and DOI.
-It doesn't have to be a tree you created, but for it to be included in synthesis it must meet the minimum curation requirements described [above](#minimal-curation-requirements-for-synthesis).
+Formats accepted: Newick, NEXUS, NeXML.  
+Tree must be published and associated with a reference and DOI.  
+It doesn't have to be a tree you created, but for it to be included in synthesis it must meet the minimum curation requirements described [above](#minimal-curation-requirements-for-synthesis).  
 
 Note: while multiple tree estimates such as from different inference methods can be useful, we are not collecting replicate trees, e.g. bootstrap resamples  
 

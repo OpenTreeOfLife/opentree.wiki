@@ -1,11 +1,14 @@
-Welcome to the opentree wiki!
+**User documentation**
 
-[[Open Tree of Life APIs]]
+* [[Submitting phylogenies to Open Tree of Life]]
 
-[[Suggested workflow using 'development' branch in opentree repo]]
+* [[Open Tree of Life APIs]]
 
-[[Provenance UI thoughts]]
+* Open Tree Reference Taxonomy: https://github.com/OpenTreeOfLife/reference-taxonomy/wiki
 
-Open Tree Reference Taxonomy: https://github.com/OpenTreeOfLife/reference-taxonomy/wiki
+**Developer documentation**
 
-[[Submitting phylogenies to Open Tree of Life]]
+* [[Suggested workflow using 'development' branch in opentree repo]]
+
+* [[Provenance UI thoughts]]
+

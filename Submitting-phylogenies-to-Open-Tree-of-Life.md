@@ -6,7 +6,7 @@ The [Open Tree of Life curator application](https://tree.opentreeoflife.org/cura
 * [Tree metadata](#tree-metadata)
 * [OTU mapping](#otu-mapping)
 
-Here is a step by step guide to adding a study to the Open Tree of life database
+Here is a step by step guide to adding a study to the Open Tree of life database. If you are interested in gory detail about the GitHub datastore, see this [Phylesystem publication](http://dx.doi.org/10.1093/bioinformatics/btv276).
 
 <h2>Minimal curation requirements for synthesis</h2>
 For a tree to be included in the synthetic tree:

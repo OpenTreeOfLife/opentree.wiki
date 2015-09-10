@@ -22,5 +22,5 @@ We do not anticipate building an http-interface that would
   allow clients to push a new a new version of the synthetic
   tree.
 However, we do want to document the interface, so that 
-  other people can produce trees and use the `treemachineLITE`
+  other people can produce trees and use the *treemachineLITE*
   software to serve `tree_of_life` queries.

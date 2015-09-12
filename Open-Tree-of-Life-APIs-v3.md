@@ -24,3 +24,11 @@ We do not anticipate building an http-interface that would
 However, we do want to document the interface, so that 
   other people can produce trees and use the *treemachineLITE*
   software to serve `tree_of_life` queries.
+
+## id-labelled newick
+Newick is a commonly supported, terse format for expressing tree
+  structure, but it is weak in terms of expressing other information
+  because the meaning of the node labels and branch length information
+  is not specified by the standard.
+The [New Hampshire Extended](https://sites.google.com/site/cmzmasek/home/software/forester/nhx)
+  convention and the [metacomments used by BEAST](https://code.google.com/p/beast-mcmc/wiki/NexusMetacommentFormat) and associated tools rectify this via ["hot comments"](http://c2.com/cgi/wiki?HotComments).

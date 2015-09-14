@@ -6,8 +6,6 @@ This is intended as a cleaned-up version of [this google-drive doc](https://docs
 
 # Data structures
 
-# Non-http interfaces
-
 ## Conflict API response
 ### Conflict API response node fields
 The object for each node can contain the following fields:
@@ -15,6 +13,8 @@ The object for each node can contain the following fields:
   * `conflicts_with` - list of input node references that conflict with this node
   * `resolves` - list of input node references. Each of these nodes could be resolved in a manner that would result in a tree that displays a node that corresponds to this node (e.g. if you took the targe tree and created the tree induces by the leaf set of a tree listed in the `resolves` list, you would get a tree with a polytomy which does not display this node. However, a resolution of that polytomy would display this node).
   * `partial_path_of` - list of input ancestor-descendant path identifiers. Each tree in this list is compatible with the grouping edge below this node. But, in the tree created by taking the target tree and producing the induced tree for the listed tree, this edge is part of a path with "knuckles" that are not caused by monotypic taxanomic nodes.
+
+# Non-http interfaces
 
 ## Synthetic tree
 We plan on developing a *treemachineLITE* tool that will

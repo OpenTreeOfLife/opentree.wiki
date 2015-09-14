@@ -26,7 +26,7 @@ However, we do want to document the interface, so that
   software to serve `tree_of_life` queries.
 
 ### Format for the specification of a synthetic tree.
-We plan to write the `treemachineLITE` to read in a newick representation
+We plan to write the *treemachineLITE* to read in a newick representation
   of the tree and a JSON file with any additional information about a node.
   
 #### v1.0 synth format = one newick, one JSON

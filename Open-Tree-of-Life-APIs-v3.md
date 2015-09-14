@@ -109,7 +109,6 @@ These fields specify information about the synthetic tree's construction (and ar
   * `sources` - list of strings. Each element is a reference to a source trees where the `source_id_map` is used to provide the additional data for each source. The list is in order, if order of trees affects the supertree.
   * `source_id_map` - object with string keys that map to objects describing the source (see below)
   * `generated_by` - list of objects that describes the software tools and versions used to build the tree (see below)
-  * `meanin
 
 The other top-level fields hold information on the nodes and edges:
   * `nodes` - object with node_id's as keys used to describe the nodes in the tree (see below)

@@ -7,6 +7,15 @@ This is intended as a cleaned-up version of [this google-drive doc](https://docs
 # Data structures
 
 # Non-http interfaces
+
+## Conflict API response
+### Conflict API response node fields
+The object for each node can contain the following fields:
+  * `supported_by` - list of input node references that support this node
+  * `conflicts_with` - list of input node references that conflict with this node
+  * `resolves` - list of input node references. Each of these nodes could be resolved in a manner that would result in a tree that displays a node that corresponds to this node (e.g. if you took the targe tree and created the tree induces by the leaf set of a tree listed in the `resolves` list, you would get a tree with a polytomy which does not display this node. However, a resolution of that polytomy would display this node).
+  * `partial_path_of` - list of input ancestor-descendant path identifiers. Each tree in this list is compatible with the grouping edge below this node. But, in the tree created by taking the target tree and producing the induced tree for the listed tree, this edge is part of a path with "knuckles" that are not caused by monotypic taxanomic nodes.
+
 ## Synthetic tree
 We plan on developing a *treemachineLITE* tool that will
   act as the server for the `tree_of_life/*` calls mentioned
@@ -86,3 +95,45 @@ The mandatory ID expands the size of the newicks somewhat, but requiring simple 
   it much easier to implement a validating parser.
 
 ### Synthetic tree additional data
+#### "tree level" fields
+These fields specify information about the synthetic tree's construction (and are used in the tree stats and `tree_of_life/about` calls):
+  * `date_completed` - the date the synthetic tree's construction was completed.
+  * `tree_id` - a unique identifier for this version of the synthetic tree
+  * `taxonomy_version` - the identifier for the version of the taxonomy that was used.
+  * `num_tips` - the number of leaves in the tree
+  * `run_time` - an estimate of the time taken to build the tree
+  * `num_source_trees` - the number of input trees **not** counting the taxonomy
+  * `num_source_studies` - the number of studies that contributed trees to the `num_source_trees`
+  * `root_taxon_name` - (e.g. "cellular organisms")
+  * `root_ott_id`
+  * `sources` - list of strings. Each element is a reference to a source trees where the `source_id_map` is used to provide the additional data for each source. The list is in order, if order of trees affects the supertree.
+  * `source_id_map` - object with string keys that map to objects describing the source (see below)
+  * `generated_by` - list of objects that describes the software tools and versions used to build the tree (see below)
+  * `meanin
+
+The other top-level fields hold information on the nodes and edges:
+  * `nodes` - object with node_id's as keys used to describe the nodes in the tree (see below)
+  * `edges` - object with node_id's as keys used to describe the edges in the tree (see below)
+
+With the exception of `nodes` and `edges` this info occurs in only 1 JSON file at the highest level of the JSON, even in the v2 format that supports multiple files.
+
+#### source_id_map objects
+  * `study_id`
+  * `tree_id`
+  * `git_sha`
+
+#### generated_by objects
+  * `name` - name of the software
+  * `version` - version string
+  * `git_sha` - the version identifier for the source code
+  * `url` - link to the tool
+  * `invocation` - list of strings describing the command line arguments, possibly containing place holders like "<STUDY_LIST>". intended to document how to run the tool.
+
+#### node fields
+Optionally, each node could contain the fields returned by the [conflict API](#conflict-API-response-node-fields) when run
+  across the synthetic tree inputs.
+#### edge fields
+  * `length`
+
+
+

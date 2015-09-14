@@ -37,7 +37,23 @@ the node IDs of the newick used as keys for node and edge data.
 
 In `v1.0` of the synthetic tree format the node labels are either OTT Ids or (if not OTT Ids) arbitrary
   strings with no meaning.
+  
+#### v2.0 synth format = same information, but multiple files are supported
+This is a slight tweak designed to make it easier to construct the full
+  tree from smaller analyses.
 
+The only difference between this format and the `v1.0` is that:
+  * the newick input can consist of multiple newicks. One newick will have the root of the tree labelled with an ID that occurs in no other newick. In all other newicks, the root of the newick will have label that is a tip ID in the "ancestral" newick. This indicates the grafting point for the newicks. No other IDs are allowed to be re-used across files.
+  * `node` and `edge` information in the JSON can be specified in multiple files. A parser simply takes the union of the information. It will illegal to have conflicting information about same node and edge in different JSON files. Typically a node or edge would only be described in one file, but it is also permitted to have some complementary information about the same node/edge spread across multiple files.
+
+#### v3.0 synth format
+We are planning to implement a registry for node/path IDs.
+After that is implemented, we will be able to make the restriction that every
+node ID in the newick corresponds to the ID of this node in the registry.
+
+For named taxa, this will be the OTT ID as in v1 and v2
+So this change is just a change in the semantics of the labels of nodes that are
+not in OTT (from "meaningless label" to "registered ID").
 
 ### Completely simple id-labelled newick
 #### Comment on why we aren't planning to using an existing format

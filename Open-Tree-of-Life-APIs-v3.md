@@ -130,7 +130,7 @@ With the exception of `nodes` and `edges` this info occurs in only 1 JSON file a
   * `invocation` - list of strings describing the command line arguments, possibly containing place holders like "<STUDY_LIST>". intended to document how to run the tool.
 
 #### node fields
-Optionally, each node could contain the fields returned by the [conflict API](#Conflict-API-response-node-fields) when run
+Optionally, each node could contain the fields returned by the [conflict API](#conflict-api-response-node-fields) when run
   across the synthetic tree inputs.
 #### edge fields
   * `length`

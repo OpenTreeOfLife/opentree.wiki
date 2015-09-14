@@ -29,8 +29,14 @@ However, we do want to document the interface, so that
 We plan to write the `treemachineLITE` to read in a newick representation
   of the tree and a JSON file with any additional information about a node.
   
-#### v 1.0 synth format = one newick, one JSON
-The tree structure is to be described in one file using the [rules described below](#Rules for the completely simple id-labelled newick format).
+#### v1.0 synth format = one newick, one JSON
+The tree structure is to be described in one file using the [rules described below](#Rules-for-the-completely-simple-id-labelled-newick-format).
+
+The JSON file for additional data contains the [fields described below](#Synthetic-tree-additional-data) with
+the node IDs of the newick used as keys for node and edge data.
+
+In `v1.0` of the synthetic tree format the node labels are either OTT Ids or (if not OTT Ids) arbitrary
+  strings with no meaning.
 
 
 ### Completely simple id-labelled newick
@@ -63,3 +69,4 @@ The unique IDs can be used in accompanying data structures to uniquely refer to 
 The mandatory ID expands the size of the newicks somewhat, but requiring simple node labels makes
   it much easier to implement a validating parser.
 
+### Synthetic tree additional data

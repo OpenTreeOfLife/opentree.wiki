@@ -25,8 +25,16 @@ However, we do want to document the interface, so that
   other people can produce trees and use the *treemachineLITE*
   software to serve `tree_of_life` queries.
 
-## completely simple id-labelled newick
-### comment on why we aren't planning to using an existing format
+### Format for the specification of a synthetic tree.
+We plan to write the `treemachineLITE` to read in a newick representation
+  of the tree and a JSON file with any additional information about a node.
+  
+#### v 1.0 synth format = one newick, one JSON
+The tree structure is to be described in one file using the [rules described below](#Rules for the completely simple id-labelled newick format).
+
+
+### Completely simple id-labelled newick
+#### Comment on why we aren't planning to using an existing format
 Newick is a commonly supported, terse format for expressing tree
   structure, but it is weak in terms of expressing other information
   because the meaning of the node labels and branch length information
@@ -42,10 +50,13 @@ NeXML if very nice for representing rich data, but also results in a very large 
 The richness of NeXML's annotations relies heavily on the fact that the fundamental entities
   of the format have IDs that can serve as the target of an annotation.
 
-### the rules for the completely simple id-labelled newick format.
-  1. Every node is labelled (hence "complete")
+#### Rules for the completely simple id-labelled newick format.
+The format obeys the rules of the [standard newick format](http://evolution.genetics.washington.edu/phylip/newicktree.html), 
+but addes the following restrictions:
+  1. Every node must have a label (hence "complete")
   2. each label fits the regex `[a-zA-Z0-9]+`. In other words only numbers and roman alphabet are allowed. (hence "simple")
   3. each label is unique (hence "id-labelled") in the context of the newick (not necessarily a globally unique ID).
+  4. branch lengths are not included in the newick representation (and therefore, colons do not appear in the tree representation
 
 
 The unique IDs can be used in accompanying data structures to uniquely refer to any node in the tree.

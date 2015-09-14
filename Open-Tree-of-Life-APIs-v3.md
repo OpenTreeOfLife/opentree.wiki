@@ -25,10 +25,30 @@ However, we do want to document the interface, so that
   other people can produce trees and use the *treemachineLITE*
   software to serve `tree_of_life` queries.
 
-## id-labelled newick
+## completely simple id-labelled newick
+### comment on why we aren't planning to using an existing format
 Newick is a commonly supported, terse format for expressing tree
   structure, but it is weak in terms of expressing other information
   because the meaning of the node labels and branch length information
   is not specified by the standard.
 The [New Hampshire Extended](https://sites.google.com/site/cmzmasek/home/software/forester/nhx)
   convention and the [metacomments used by BEAST](https://code.google.com/p/beast-mcmc/wiki/NexusMetacommentFormat) and associated tools rectify this via ["hot comments"](http://c2.com/cgi/wiki?HotComments).
+While these solutions work, they increase the size of the newick.
+For large trees, this makes handling the tree representation cumbersome, and is particularly
+  galling for client code that is only interested in the tree representation.
+  
+NeXML if very nice for representing rich data, but also results in a very large representation
+  for at tree of over 2 million leaves.
+The richness of NeXML's annotations relies heavily on the fact that the fundamental entities
+  of the format have IDs that can serve as the target of an annotation.
+
+### the rules for the completely simple id-labelled newick format.
+  1. Every node is labelled (hence "complete")
+  2. each label fits the regex `[a-zA-Z0-9]+`. In other words only numbers and roman alphabet are allowed. (hence "simple")
+  3. each label is unique (hence "id-labelled") in the context of the newick (not necessarily a globally unique ID).
+
+
+The unique IDs can be used in accompanying data structures to uniquely refer to any node in the tree.
+The mandatory ID expands the size of the newicks somewhat, but requiring simple node labels makes
+  it much easier to implement a validating parser.
+

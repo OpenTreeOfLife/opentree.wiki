@@ -17,7 +17,7 @@ When developer Z works on a new feature:
         1. [Optional: Z refreshes 'master' from github and merges to 'development'.]
         1. Z merges F to local 'development', without changing its upstream.
         1. Z pushes 'development' to github.
-        1. Z deploys the new feature from the development branch. (assuming opentree repo and deplooyed-systems repo are in sibling directories)
+        1. Z deploys the new feature from the development branch. (assuming opentree repo and deployed-systems repo are in sibling directories)
     cd {path-to-opentree-clone}/deploy;
     ./push.sh -c ../../deployed-systems/development/devtree.config
         1. [the .config file is set up to deploy the 'development' branch of github opentree repo to devtree]

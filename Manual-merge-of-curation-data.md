@@ -62,7 +62,7 @@ this last step will block, holding the file lock
 
 You can execute this from any machine (not necessarily from api):
 
-   $ curl -X PUT http://api.opentreeoflife.org/phylesystem/push/v1
+    $ curl -X PUT http://api.opentreeoflife.org/phylesystem/push/v1
 
 You should see something like:
 

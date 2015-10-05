@@ -17,7 +17,18 @@ Basically, someone with ssh access needs to log on to api.opentreeoflife.org, an
 the filesystem while you are in the midst of that operation. So, you need to set the lockfile that
 that the phylesystem-api uses.
 
-Currently, you can do this most easily with 2 bash sessions.
+From the curator's name and error report, you should be able to figure out what study was affected.
+Hopefully, you'll only find one branch in the phylesystem repo with that combination of curator
+name and study ID.  From this you should note the NAME_OF_THE_UNMERGED_BRANCH_HERE and the study
+ID which should have at least 2 digits. 
+
+Let `NS_####` denotes the study id.
+`NS` is placeholder for the study prefix (`pg` or `ot`).
+The `####` will represent the full numeric part of the study ID, and `XX`
+will represent the last 2 digits.
+
+Currently, you can do this most easily with 2 bash sessions:
+
 ### Session #1 will hold the lock.
 
     $ ssh api
@@ -35,10 +46,11 @@ this last step will block, holding the file lock
     $ git checkout NAME_OF_THE_UNMERGED_BRANCH_HERE
     $ git merge master
     VERIFY that there is no conflict
-    $ python ~/repo/peyotl/scripts/nexson/validate_ot_nexson.py study/pg_##/pg_####/pg_####.json
+    $ python ~/repo/peyotl/scripts/nexson/validate_ot_nexson.py study/NS_XX/NS_####/NS_####.json
     $ echo $? # to make sure that you get a 0 exit from the validate
     $ git checkout master
     $ git merge NAME_OF_THE_UNMERGED_BRANCH_HERE
+    $ git branch -d NAME_OF_THE_UNMERGED_BRANCH_HERE
 
 ### Back to Session #1
 

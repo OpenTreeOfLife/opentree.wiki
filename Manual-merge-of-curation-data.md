@@ -17,6 +17,8 @@ Basically, someone with ssh access needs to log on to api.opentreeoflife.org, an
 the filesystem while you are in the midst of that operation. So, you need to set the lockfile that
 that the phylesystem-api uses.
 
+### Step 0: Note the study and branch
+
 From the curator's name and error report, you should be able to figure out what study was affected.
 Hopefully, you'll only find one branch in the phylesystem repo with that combination of curator
 name and study ID.  From this you should note the NAME_OF_THE_UNMERGED_BRANCH_HERE and the study
@@ -29,7 +31,7 @@ will represent the last 2 digits.
 
 Currently, you can do this most easily with 2 bash sessions:
 
-### Session #1 will hold the lock.
+### Step 1: bash session #1  - obtain the lock
 
     $ ssh api
     $ source venv/bin/activate
@@ -38,7 +40,7 @@ Currently, you can do this most easily with 2 bash sessions:
 
 this last step will block, holding the file lock
 
-### Session #2 perform the merge
+### Step 2: bash session #2  - perform the merge
 
     $ ssh api
     $ source venv/bin/activate
@@ -53,12 +55,14 @@ this last step will block, holding the file lock
     $ git branch -d NAME_OF_THE_UNMERGED_BRANCH_HERE
     $ exit
 
-### Back to Session #1
+### Step 3: bash session #1  - release the lock
 
     Ctrl-D to end the lock-holding process
     $ exit
 
-### Trigger a push to GitHub so that the new study content will be indexed
+### Step 4: trigger a push 
+
+This will move the master branch content to GitHub so that the new study content will be indexed
 
 You can execute this from any machine (not necessarily from api):
 
@@ -70,4 +74,3 @@ You should see something like:
 
 
    
-

@@ -16,3 +16,4 @@
 
 * [[Provenance UI thoughts]]
 
+* [[Manual merge of curation data]]

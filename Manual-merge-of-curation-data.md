@@ -51,12 +51,22 @@ this last step will block, holding the file lock
     $ git checkout master
     $ git merge NAME_OF_THE_UNMERGED_BRANCH_HERE
     $ git branch -d NAME_OF_THE_UNMERGED_BRANCH_HERE
+    $ exit
 
 ### Back to Session #1
 
     Ctrl-D to end the lock-holding process
+    $ exit
 
+### Trigger a push to GitHub so that the new study content will be indexed
 
+You can execute this from any machine (not necessarily from api):
+
+   $ curl -X PUT http://api.opentreeoflife.org/phylesystem/push/v1
+
+You should see something like:
+
+    {"description": "Push succeeded", "error": 0}
 
 
    

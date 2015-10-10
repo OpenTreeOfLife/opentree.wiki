@@ -29,4 +29,10 @@ b = oti.find_trees(ottTaxonName='Lonicera')
 print b
 ```
 
+You will get something like this
+```
+[{u'ot:studyId': u'pg_424', u'matched_trees': [{u'nexson_id': u'tree532', u'oti_tree_id': u'pg_424_tree532'}]}, {u'ot:studyId': u'pg_422', u'matched_trees': [{u'nexson_id': u'tree531', u'oti_tree_id': u'pg_422_tree531'}]}]
+```
+which is a list of dictionaries containing the studies and trees that contain `Lonicera`. 
+
 [back to the Tutorials](https://github.com/OpenTreeOfLife/opentree/wiki/Tutorials)

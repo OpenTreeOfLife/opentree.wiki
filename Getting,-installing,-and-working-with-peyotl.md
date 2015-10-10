@@ -7,6 +7,7 @@ To get peyotl, you will need git, which you can get in a number of different way
 Because of the requirements that peyotl has, it is recommended that you use virtual-env. This simply lets you make something of a sandbox where you can install the requirements and peyotl in a safe place away from the rest of your system. Here are some instructions to get virtualenv or the right python for Linux and Mac. 
 
 ###Linux###
+For Ubuntu and Debian linux based systems, you can just run `sudo apt-get install python-virtualenv` and that is it!
 
 ###Mac###
 Even if you don't want to use virtualenv, you probably want to use a different python than the one that is installed with the system. The python that comes with the Mac is not complete and often not up to date. There is a simple solution to this which is to install [homebrew](http://brew.sh). You can follow the instructions there (which consist of running this `ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"

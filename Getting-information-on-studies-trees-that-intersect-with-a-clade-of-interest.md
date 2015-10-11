@@ -29,4 +29,7 @@ which will produce
 pg_424_tree532
 pg_422_tree531
 ```
+
+You can check out these studies on the curator here [pg_424](https://tree.opentreeoflife.org/curator/study/view/pg_424) and [pg_422](https://tree.opentreeoflife.org/curator/study/view/pg_422). We are going to look at downloading the files associated with these in the next tutorial.
+
 [back to Tutorials](https://github.com/OpenTreeOfLife/opentree/wiki/Tutorials)

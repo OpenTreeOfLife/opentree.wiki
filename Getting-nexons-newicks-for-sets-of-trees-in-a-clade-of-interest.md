@@ -5,6 +5,9 @@ If we work off the last tutorial ([here](https://github.com/OpenTreeOfLife/opent
 ##Getting the nexson file##
 You can get the nexson file for each of the studies like so
 ```
+from peyotl.api import APIWrapper
+from peyotl.nexson_syntax import create_content_spec, get_ot_study_info_from_nexml, PhyloSchema
+
 a = APIWrapper()
 oti = a.oti
 ps = a.phylesystem_api
@@ -16,5 +19,42 @@ for i in b:
         st = "_".join(j["oti_tree_id"].split("_")[0:2])
         nexson = ps.get(st)
 ```
+
+Let's go through each line to see what is happening here. 
+
+The first couple lines are just bringing in what we need from peyotl
+```
+from peyotl.api import APIWrapper
+from peyotl.nexson_syntax import create_content_spec, get_ot_study_info_from_nexml, PhyloSchema
+```
+The next lines give us access to the api from the oti service, which lets us search for studies and other things and phylesystem service which serves the nexson files.
+```
+a = APIWrapper()
+oti = a.oti
+ps = a.phylesystem_api
+```
+Then the bits before the for loops just do the search we did in the last tutorial where we get the studies that overlap with the taxon name "Lonicera". We also prepare a list variable.
+```
+b = oti.find_trees(ottTaxonName='Lonicera')
+tree_names = []
+```
+Now for the for loops
+```
+from peyotl.api import APIWrapper
+from peyotl.nexson_syntax import create_content_spec, get_ot_study_info_from_nexml, PhyloSchema
+
+a = APIWrapper()
+oti = a.oti
+ps = a.phylesystem_api
+b = oti.find_trees(ottTaxonName='Lonicera')
+tree_names = []
+for i in b:
+    for j in i["matched_trees"]:
+        tr = j["nexson_id"]
+        st = "_".join(j["oti_tree_id"].split("_")[0:2])
+        nexson = ps.get(st)
+```
+
+
 
 [back to the Tutorials](https://github.com/OpenTreeOfLife/opentree/wiki/Tutorials)

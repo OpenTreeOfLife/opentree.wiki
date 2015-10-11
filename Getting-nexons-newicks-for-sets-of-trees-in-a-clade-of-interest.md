@@ -40,21 +40,30 @@ tree_names = []
 ```
 Now for the for loops
 ```
-from peyotl.api import APIWrapper
-from peyotl.nexson_syntax import create_content_spec, get_ot_study_info_from_nexml, PhyloSchema
-
-a = APIWrapper()
-oti = a.oti
-ps = a.phylesystem_api
-b = oti.find_trees(ottTaxonName='Lonicera')
-tree_names = []
 for i in b:
     for j in i["matched_trees"]:
         tr = j["nexson_id"]
         st = "_".join(j["oti_tree_id"].split("_")[0:2])
         nexson = ps.get(st)
 ```
-
-
+The first loop iterates through b, the list of studies with i being a dictionary. The second loop iterates through the list of matched trees in the dictionary. tr will look like this in the first iteration of the loop
+```
+tree532
+```
+We wont really need it, but lets you get the tree id. Instead, we will use st to get the nexsons. st looks like 
+```
+pg_424
+```
+With this study id, we can now get the nexson from the phylesystem api. This is simply done with 
+```
+nexson = ps.get(st)
+```
+The variable nexson can be written to a file if you like, for example like this
+```
+nexson = ps.get(st)
+fl = open(st, "w")
+fl.write(nexson)
+fl.close()
+``` 
 
 [back to the Tutorials](https://github.com/OpenTreeOfLife/opentree/wiki/Tutorials)

@@ -104,4 +104,6 @@ if __name__ == "__main__":
             convert_nexson_newick(nexson, tr)
 ```
 
+Now you should have two files called `tree531.tre` and `tree532.tre` in your directory which should be the newicks for the trees in these studies. 
+
 [back to the Tutorials](https://github.com/OpenTreeOfLife/opentree/wiki/Tutorials)

@@ -66,4 +66,27 @@ fl.write(nexson)
 fl.close()
 ``` 
 
+##Getting a newick from the nexson##
+The nexson may not be very useful or may require conversion to do most things. peyotl comes with some nice scripts to do this in the `scripts/nexsons/` directory. We can also extract the necessary bits of that and insert into our scripts if we want to have some custom utility or modification.
+
+So we will extract the bits we need and make a function in our file that will write the trees we want to a file that will be called `tree_id.tre`.  
+```
+def convert_nexson_newick(inp, tid):
+    outfn = tid+".tre"
+    src_schema = None
+    out = codecs.open(outfn, mode='w', encoding='utf-8')
+    otu_label = 'ottid' # originallabel, ottid, otttaxonname
+    blob = inp
+    schema = create_content_spec(content='tree', content_id=tid, format='newick', otu_label=otu_label)
+    try:
+        schema.convert(src=blob, serialize=True, output_dest=out, src_schema=src_schema)
+    except KeyError:
+        if 'nexml' not in blob and 'nex:nexml' not in blob:
+            blob = blob['data']
+            schema.convert(src=blob, serialize=True, output_dest=out, src_schema=src_schema)
+        else:
+            raise
+    return
+``` 
+
 [back to the Tutorials](https://github.com/OpenTreeOfLife/opentree/wiki/Tutorials)

@@ -33,10 +33,9 @@ a = APIWrapper()
 oti = a.oti
 ps = a.phylesystem_api
 ```
-Then the bits before the for loops just do the search we did in the last tutorial where we get the studies that overlap with the taxon name "Lonicera". We also prepare a list variable.
+Then the bits before the for loops just do the search we did in the last tutorial where we get the studies that overlap with the taxon name "Lonicera". 
 ```
 b = oti.find_trees(ottTaxonName='Lonicera')
-tree_names = []
 ```
 Now for the for loops
 ```
@@ -50,7 +49,7 @@ The first loop iterates through b, the list of studies with i being a dictionary
 ```
 tree532
 ```
-We wont really need it, but lets you get the tree id. Instead, we will use st to get the nexsons. st looks like 
+We wont really need it right now, but it lets you get the tree id which we will use in a bit. Instead, to get the nexson, we use the st variable. st looks like 
 ```
 pg_424
 ```
@@ -88,5 +87,21 @@ def convert_nexson_newick(inp, tid):
             raise
     return
 ``` 
+There are a few things here that we want to see in a bit more detail. So, for example, the tip names can be just the ottids, the original label that came in with the tree, or the ottid with the taxon name. You can change these with otu_label. This is setup for just ottid. You can also change it to be nexus instead of newick with just changing the format on the `schema = ` line to be `nexus` instead of `newick`. 
+
+With adding this little bit, we can just change our file to say 
+```
+if __name__ == "__main__":
+    a = APIWrapper()
+    oti = a.oti
+    ps = a.phylesystem_api
+    b = oti.find_trees(ottTaxonName='Lonicera')
+    for i in b:
+        for j in i["matched_trees"]:
+            tr = j["nexson_id"]
+            st = "_".join(j["oti_tree_id"].split("_")[0:2])
+            nexson = ps.get(st)
+            convert_nexson_newick(nexson, tr)
+```
 
 [back to the Tutorials](https://github.com/OpenTreeOfLife/opentree/wiki/Tutorials)

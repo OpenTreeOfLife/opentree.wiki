@@ -70,6 +70,8 @@ The nexson may not be very useful or may require conversion to do most things. p
 
 So we will extract the bits we need and make a function in our file that will write the trees we want to a file that will be called `tree_id.tre`.  
 ```
+import codecs
+
 def convert_nexson_newick(inp, tid):
     outfn = tid+".tre"
     src_schema = None

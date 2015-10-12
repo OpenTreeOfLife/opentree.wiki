@@ -55,7 +55,7 @@ def convert_nexson_newick(inp, tid):
             raise
     return
 
-#just break down the tree into the bipartitions
+#just break down the tree into each node's the ingroups and outgroups
 def get_biparts(tree):
     ins = []
     outs = []
@@ -68,7 +68,9 @@ def get_biparts(tree):
         outs.append(rootnms.difference(tins))
     return [ins,outs]
 
-#map the conflict and the mrcas
+#map very simple conflict and the orcas for nodes 
+#conflict here is just calculated if there is an intersection between
+#ingroup1 and outgroup2, ingroup2 and outgroup1, ingroup1 and ingroup2, and outgroup1 and outgroup2
 def map_tree_into_stree(tree, treename, stree):
     ins,outs = get_biparts(tree)
     souts = set(stree.lvsnms())
@@ -142,5 +144,190 @@ if __name__ == "__main__":
         map_tree_into_stree(trees[i],tree_names[i],sytree)
     print get_figtree(sytree)
 ```
+
+The other files needed for the above script include this simple node class in `node.py`
+```
+class Node:
+    def __init__(self):
+        self.label = ""
+        self.length = 0.0
+        self.parent = None
+        self.children = []
+        self.data = {}
+        self.istip = False
+        self.comment = ""
+
+    def add_child(self, child):
+        # make sure that the child is not already in there
+        assert child not in self.children
+        self.children.append(child)
+        child.parent = self
+
+    def remove_child(self, child):
+        # make sure that the child is in there
+        assert child in self.children
+        self.children.remove(child)
+        child.parent = None
+
+    def leaves(self, v=None):
+        if v is None:
+            v = []
+        if len(self.children) == 0:
+            v.append(self)
+        else:
+            for child in self.children:
+                child.leaves(v)
+        return v
+
+    def leaves_fancy(self):
+        return [n for n in self.iternodes() if n.istip]
+
+    def lvsnms(self):
+        return [n.label for n in self.iternodes() if n.istip]
+
+    def iternodes(self, order="preorder"):
+        if order.lower() == "preorder":
+            yield self
+        for child in self.children:
+            for d in child.iternodes(order):
+                yield d
+        if order.lower() == "postorder":
+            yield self
+
+    def get_newick_repr(self, showbl=False):
+        ret = ""
+        for i in range(len(self.children)):
+            if i == 0:
+                ret += "("
+            ret += self.children[i].get_newick_repr(showbl)
+            if i == len(self.children)-1:
+                ret += ")"
+            else:
+                ret += ","
+        if self.label is not None:
+            ret += self.label
+        if showbl is True:
+            ret += ":"+"{:.12g}".format(self.length)
+        return ret
+```
+
+This simple newick reader in `tree_reader.py`
+```
+from node import Node
+def read_tree_string(instr):
+    root = None
+    index = 0
+    nextchar = instr[index]
+    start = True
+    keepgoing = True
+    curnode = None
+    while keepgoing is True:
+        if nextchar is "(":
+            if start is True:
+                root = Node()
+                curnode = root
+                start = False
+            else:
+                newnode = Node()
+                curnode.add_child(newnode)
+                curnode = newnode
+        elif nextchar is ',':
+            curnode = curnode.parent
+        elif nextchar is ")":
+            curnode = curnode.parent
+            index += 1
+            nextchar = instr[index]
+            name = ""
+            while True:
+                if nextchar is ',' or nextchar is ')' or nextchar is ':' \
+                        or nextchar is ';' or nextchar is '[':
+                    break
+                name += nextchar
+                index += 1
+                nextchar = instr[index]
+            curnode.label = name
+            index -= 1
+        elif nextchar is "[":
+            index += 1
+            nextchar = instr[index]
+            name = ""
+            while True:
+                if nextchar is "]":
+                    break
+                name += nextchar
+                index += 1
+                nextchar = instr[index]
+            curnode.comment += name
+        elif nextchar == ';':
+            keepgoing = False
+            break
+        elif nextchar == ":":
+            index += 1
+            nextchar = instr[index]
+            brlen = ""
+            while True:
+                if nextchar is ',' or nextchar == ')' or nextchar is ':' \
+                        or nextchar is ';' or nextchar is '[':
+                    break
+                brlen += nextchar
+                index += 1
+                nextchar = instr[index]
+            curnode.length = float(brlen)
+            index -= 1
+        elif nextchar == ' ':
+            index += 1
+            nextchar = instr[index]
+        else:  # this is an external named node
+            newnode = Node()
+            curnode.add_child(newnode)
+            curnode = newnode
+            curnode.istip = True
+            name = ""
+            while True:
+                if nextchar is ',' or nextchar == ')' or nextchar is ':' \
+                        or nextchar is ';' or nextchar is '[':
+                    break
+                name += nextchar
+                index += 1
+                nextchar = instr[index]
+            curnode.label = name
+            index -= 1
+        if index < len(instr) - 1:
+            index += 1
+        nextchar = instr[index]
+    return root
+```
+
+And this simple `tree_utils.py` file
+```
+def get_mrca(nodes, tree):
+    traceback = []
+    first = nodes[0]
+    while first != tree:
+        first = first.parent
+        traceback.append(first)
+        if first.parent is None:
+            break
+    curmrca = nodes[0].parent
+    for i in nodes:
+        if i == nodes[0]:
+            continue
+        curmrca = mrca_recurs(curmrca, traceback, i)
+    return curmrca
+
+
+def mrca_recurs(node1, path1, node2):
+    path = path1[path1.index(node1):]
+    parent = node2
+    mrca = None
+    while parent is not None:
+        if parent in path:
+            mrca = parent
+            break
+        parent = parent.parent
+    return mrca
+
+```
+
 
 [back to Tutorials](https://github.com/OpenTreeOfLife/opentree/wiki/Tutorials)

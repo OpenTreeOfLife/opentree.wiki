@@ -8,7 +8,7 @@ a = APIWrapper()
 oti = a.oti
 b = oti.find_trees(ottTaxonName='Lonicera')
 ```
-You will get a list of studies that include the taxon `Lonicera`. `b` will be a list that includes the relevant study ids and for each study, the relevant tree ids. To see that list, you can just add to the file that you have these lines
+You will get a list of studies that include the taxon `Lonicera`. If you wanted to search by ottId instead, you simply would change the line to `b = oti.find_trees(ottId=649885)`. `b` will be a list that includes the relevant study ids and for each study, the relevant tree ids. To see that list, you can just add to the file that you have these lines
 ```
 for i in b:
     print i['ot:studyId']

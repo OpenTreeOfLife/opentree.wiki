@@ -69,7 +69,7 @@ def get_biparts(tree):
         outs.append(rootnms.difference(tins))
     return [ins,outs]
 
-#map very simple conflict and the orcas for nodes 
+#map very simple conflict and the mrcas for nodes 
 #conflict here is just calculated if there is an intersection between
 #ingroup1 and outgroup2, ingroup2 and outgroup1, ingroup1 and ingroup2, and outgroup1 and outgroup2
 def map_tree_into_stree(tree, treename, stree):

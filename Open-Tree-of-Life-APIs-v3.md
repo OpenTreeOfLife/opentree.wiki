@@ -41,7 +41,7 @@ We plan to write the *treemachineLITE* to read in a newick representation
 #### v1.0 synth format = one newick, one JSON
 The tree structure is to be described in one file using the [rules described below](#Rules-for-the-completely-simple-id-labelled-newick-format).
 
-The JSON file for additional data contains the [fields described below](#Synthetic-tree-additional-data) with
+The JSON file for additional data contains the [fields described below](#synthetic-tree-additional-data) with
 the node IDs of the newick used as keys for node and edge data.
 
 In `v1.0` of the synthetic tree format the node labels are either OTT Ids or (if not OTT Ids) arbitrary

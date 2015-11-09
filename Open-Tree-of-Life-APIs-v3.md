@@ -83,7 +83,7 @@ The richness of NeXML's annotations relies heavily on the fact that the fundamen
 
 #### Rules for the completely simple id-labelled newick format.
 The format obeys the rules of the [standard newick format](http://evolution.genetics.washington.edu/phylip/newicktree.html), 
-but addes the following restrictions:
+but adds the following restrictions:
   1. Every node must have a label (hence "complete")
   2. each label fits the regex `[a-zA-Z0-9]+`. In other words only numbers and roman alphabet are allowed. (hence "simple")
   3. each label is unique (hence "id-labelled") in the context of the newick (not necessarily a globally unique ID).

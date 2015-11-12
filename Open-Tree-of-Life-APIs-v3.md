@@ -106,7 +106,7 @@ These fields specify information about the synthetic tree's construction (and ar
   * `num_source_studies` - the number of studies that contributed trees to the `num_source_trees`
   * `root_taxon_name` - (e.g. "cellular organisms")
   * `root_ott_id`
-  * `sources` - list of strings. Each element is a reference to a source trees where the `source_id_map` is used to provide the additional data for each source. The list is in order, if order of trees affects the supertree.
+  * `sources` - list of strings. Each element is a reference to a source tree where the `source_id_map` is used to provide the additional data for each source. The list is in order, if order of trees affects the supertree.
   * `source_id_map` - object with string keys that map to objects describing the source (see below)
   * `generated_by` - list of objects that describes the software tools and versions used to build the tree (see below)
   * `filtered_flags` - list of taxon flags causing a taxonomy node to have been filtered out before synthesis (see [here](https://opentree.slack.com/archives/general/p1447273045000264))

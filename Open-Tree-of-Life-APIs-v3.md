@@ -9,6 +9,7 @@ This is intended as a cleaned-up version of [this google-drive doc](https://docs
 ## Conflict API response
 ### Conflict API response node fields
 The object for each node can contain the following fields:
+  * `terminal` - list of references to studies that contain this terminal node.  We can easily link to the node name within the input tree (adding no information, but still) since it will be the same OTT id as the node in the synthesis tree.
   * `supported_by` - list of input node references that support this node
   * `conflicts_with` - list of input node references that conflict with this node
   * `resolves` - list of input node references. Each of these nodes could be resolved in a manner that would result in a tree that displays a node that corresponds to this node (e.g. if you took the targe tree and created the tree induces by the leaf set of a tree listed in the `resolves` list, you would get a tree with a polytomy which does not display this node. However, a resolution of that polytomy would display this node).

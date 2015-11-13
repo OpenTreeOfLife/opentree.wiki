@@ -16,6 +16,8 @@ The object for each node can contain the following fields:
 
 This classification results from mapping each input tree onto the synthesis tree, and classifying the synthesis tree edges according to how they correspond to input tree edges.  If you take the induced tree (trace the input tree inside the synthesis tree) and contract all of the `resolves` edges. and you take the input and contract all of the `conflicts_with` edges, then you should get 2 identical trees. 
 
+Here an input tree edge x with split s(x) is considered to support a synthesis tree edge iff that synthesis tree edge is the _only_ synthesis tree edge to display the split s(x).
+
 # Non-http interfaces
 
 ## Synthetic tree

@@ -13,6 +13,7 @@ The object for each node can contain the following fields:
   * `conflicts_with` - list of input node references that conflict with this node
   * `resolves` - list of input node references. Each of these nodes could be resolved in a manner that would result in a tree that displays a node that corresponds to this node (e.g. if you took the targe tree and created the tree induces by the leaf set of a tree listed in the `resolves` list, you would get a tree with a polytomy which does not display this node. However, a resolution of that polytomy would display this node).
   * `partial_path_of` - list of input ancestor-descendant path identifiers. Each tree in this list is compatible with the grouping edge below this node. But, in the tree created by taking the target tree and producing the induced tree for the listed tree, this edge is part of a path with "knuckles" that are not caused by monotypic taxonomic nodes.
+This classification results from looking at mapping each input tree onto the synthesis tree, and classifying the synthesis tree edges according to how they map to input tree edges.  If you take the induced tree (trace the input tree inside the synthesis tree) and contract all of the `resolved` edges. and you take in the input and contract all of the `conflicts_with` edges, then you should get 2 identical trees. 
 
 # Non-http interfaces
 

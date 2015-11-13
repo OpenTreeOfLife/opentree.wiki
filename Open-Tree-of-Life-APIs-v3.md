@@ -8,12 +8,19 @@ This is intended as a cleaned-up version of [this google-drive doc](https://docs
 
 ## Conflict API response
 ### Conflict API response node fields
-The object for each node can contain the following fields:
-  * `terminal` - list of references to studies that contain this terminal node.  We can easily link to the node name within the input tree (adding no information, but still) since it will be the same OTT id as the node in the synthesis tree.
-  * `supported_by` - list of input node references that support this node
+The fields described below use the terminology of the synthetic tree being tested for
+conflict against the corpus of input tree.
+This can be made more general by thinking of one conflict test tree being compared to another arbitrary
+trees.
+In the case in which the synthetic tree is used, it is taxonomically complete. Other fields will be needed if we want to implement the conflict API for trees that are not complete.
+ 
+For each node in the test tree (e.g. the synthetic tree) we should report the following fields if the
+values of the fields are not empty:
+  * `terminal` - list of references to tree that contain this node as a terminal. In the case of the synthetic tree,  we can easily link to the node name within the input tree since it will be the same OTT id as the node in the synthesis tree. **Note** Currently, we may flag terminals in the "exemplified" version of the input tree (if that input has a tip mapped to a higher taxon, that tip will be replaced with the relevant descendants) -- it is not clear if that is the optimal behavior.
+  * `supported_by` - list of input node references that support this node (sensu https://github.com/OpenTreeOfLife/treemachine/blob/nonsense-1/nonsense/iteb_support_theorem.md)
   * `conflicts_with` - list of input node references that conflict with this node
   * `resolves` - list of input node references. Each of these nodes could be resolved in a manner that would result in a tree that displays a node that corresponds to this node (e.g. if you took the targe tree and created the tree induces by the leaf set of a tree listed in the `resolves` list, you would get a tree with a polytomy which does not display this node. However, a resolution of that polytomy would display this node).
-  * `partial_path_of` - list of input ancestor-descendant path identifiers. Each tree in this list is compatible with the grouping edge below this node. But, in the tree created by taking the target tree and producing the induced tree for the listed tree, this edge is part of a path with "knuckles" that are not caused by monotypic taxonomic nodes.
+  * `partial_path_of` - list of internal nodes identifiers for the input tree - maximum of one node per input tree. The field means that the edge below this node in the synthetic tree is compatible with the edge that connects the listed nodes to their parents. However this is not the only edge in the synthetic tree that maps to that node in the input tree. With respect to the leaf set of the input tree, multiple edges in the synthetic tree are redundant.
 
 This classification results from mapping each input tree onto the synthesis tree, and classifying the synthesis tree edges according to how they correspond to input tree edges.  If you take the induced tree (trace the input tree inside the synthesis tree) and contract all of the `resolves` edges. and you take the input and contract all of the `conflicts_with` edges, then you should get 2 identical trees. 
 
@@ -139,5 +146,4 @@ Optionally, each node could contain the fields returned by the [conflict API](#c
   across the synthetic tree inputs.
 #### edge fields
   * `length`
-
 

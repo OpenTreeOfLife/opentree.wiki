@@ -1,9 +1,7 @@
 GBIF Backbone Taxonomy issues of concern to OTOL project, approximate priority order
 
-**No license click-through for taxon pages or backbone taxonomy**  
-Our users will be directed from our site to GBIF taxon pages when browsing the tree.  It is unfortunate and unnecessary that this now causes the GBIF data use agreement page to pop up.  Unfortunate, because it is both an annoyance and an impediment - certain users may not be authorized to enter into agreements of that sort.  Unnecessary, because the terms of use are intended to protect the occurrence records, not the taxonomy.  The taxon link should just go straight to the taxon page even if the user has not agreed to the GBIF terms of use.
-
-In my opinion (JAR's) this is a deal-breaker. I cannot be personally liable for disallowed use by others, as I would be if I agreed to the DUA. Please go back to the situation that held in July 2013 where taxonomy was not protected by the DUA.
+**~~No license click-through for taxon pages or backbone taxonomy~~**  
+(This section was present in Sept. 2013, but since then the GBIF DUA click-through has been removed)
 
 **"Chromista" and "Protozoa" are archaic taxon concepts**  
 Recommendation: adopt a modern 'upper' ('trunkward'?) classification

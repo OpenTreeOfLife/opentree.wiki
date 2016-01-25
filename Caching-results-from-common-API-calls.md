@@ -1,5 +1,7 @@
 The [Open Tree webapps](https://tree.opentreeoflife.org/) make frequent calls to a few API methods, often requesting the same data (e.g. arguson views of major clades). For performance reasons, and to relieve stress on the API servers, we've opted to cache these results using **web2py**. 
 
+Absent caching, a web client (such as a webapp) makes a request to Apache on the API server, which in turn makes an HTTP request to one of several subsystems (e.g. `treemachine`).  Caching could be done on the client side (using HTTP client caching supported by server cache headers such as Etag:) or in Apache (using built-in proxy caching features).  With this solution, caching the subsystem response is done by web2py, which communicates with Apache.
+
 **This solution assumes that all cached APIs (currently `treemachine` and `taxomachine`) are in the same domain as `phylesystem-api`, as in our standard configuration. Systems that distribute APIs across multiple domains should either use non-caching method URLs or modify the `cached` action below to work across domains.**
 
 ### Using web2py's `@cache` decorator

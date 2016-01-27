@@ -7,6 +7,8 @@ This is intended as a cleaned-up version of [this google-drive doc](https://docs
 # Data structures
 
 ## Conflict API response
+
+(There are some comments and corrections on this section [here](https://docs.google.com/document/d/1CSEGzNKmRJYFemOv60gaM2zgmatzxcLJ50jEpsVOSi0/edit#))
 ### Conflict API response node fields
 The fields described below use the terminology of the synthetic tree being tested for
 conflict against the corpus of input trees.

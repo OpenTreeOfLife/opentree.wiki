@@ -1,12 +1,10 @@
+# Open Tree Web Application
+
+This wiki documents the Open Tree web application.  The starting point for [overall documentation for Open Tree](https://github.com/OpenTreeOfLife/germinator/wiki) is in the [germinator wiki](https://github.com/OpenTreeOfLife/germinator/wiki).
+
 **User documentation**
 
 * [[Submitting phylogenies to Open Tree of Life]]
-
-* [[Open Tree of Life APIs]]
-
-* Open Tree Reference Taxonomy: https://github.com/OpenTreeOfLife/reference-taxonomy/wiki
-
-* [[Tutorials]]
 
 **Developer documentation**
 
@@ -14,6 +12,6 @@
 
 * [[Installing a local curator and tree browser test server]]
 
-* [[Provenance UI thoughts]]
+* [[Manual merge of curation data]] - what to do when the UI reports a git merge conflict
 
-* [[Manual merge of curation data]]
+* [[Provenance UI thoughts]] (really obsolete!)

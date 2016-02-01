@@ -1,3 +1,5 @@
+Don't edit! [Page moved](https://github.com/OpenTreeOfLife/reference-taxonomy/wiki/Taxon-addition-project-%28old%29)
+
 Adding new taxa to the tree
   * We need to locate example studies, gather requirements
     - Ask the curators

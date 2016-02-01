@@ -1,6 +1,6 @@
 # Open Tree Web Application
 
-This wiki documents the Open Tree web application.  The starting point for [overall documentation for Open Tree](https://github.com/OpenTreeOfLife/germinator/wiki) is in the [germinator wiki](https://github.com/OpenTreeOfLife/germinator/wiki).
+This wiki documents the Open Tree web application.  The starting point for [Open Tree of Life documentation](https://github.com/OpenTreeOfLife/germinator/wiki) is in the [germinator wiki](https://github.com/OpenTreeOfLife/germinator/wiki).
 
 **User documentation**
 

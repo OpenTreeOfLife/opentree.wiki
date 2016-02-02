@@ -2,18 +2,32 @@ A `collection` is a curated ordered list of trees. Any user can create a collect
 
 We use collections to manage the inputs to synthesis. At this point, there isn't much other functionality built into the web application for collections, but that is something that we are working on. Possibilities include custom synthesis, conflict statistics, or other analyses. Have a suggestion? [Leave a new issue in the feedback repo](https://github.com/OpenTreeOfLife/feedback/issues). 
 
-## Browsing tree collections
+You can browse the full list of collections on the [collections page](https://tree.opentreeoflife.org/curator/collections). 
 
-You can see the full list of collections on the [collections page](https://tree.opentreeoflife.org/curator/collections). 
+* [Adding a new collection](#adding-a-new-collection)
+* [Adding trees to a collection](#adding-trees-to-a-collection)
+* [Changing the order of trees in a collection](#changing-the-order-of-trees-in-a-collection)
+* [Deleting trees from a collection](#deleting-trees-from-a-collection)
+* [Adding trees to synthesis](#adding-trees-to-synthesis)
+
+
+## Adding a new collection
+
 
 ## Adding trees to a collection
 
 You can add trees from the collection window ('add tree X to this collection'), or from a study ('add this tree to collection X'). 
 
 ### From the collections window
-Click on any collection to open the collection window. Click the blue Edit button (you will be prompted to log in using your GitHub account, if you aren't already logged in). 
+Click on any collection to open the collection window. Click the blue Edit button. 
 
 ![Collections window](images/collections_window.png)
+
+Click `Add tree to this collection`, at the bottom of the window to open up the add tree fields:
+
+![Add tree](images/add_tree_to_collection.png)
+
+Enter either the studyID and treeID or the URL to the tree (you can get either one from the curator application). Note that the studyID includes the prefix (e.g. `ot_234` or `pg_264`) and the tree ID may include `tree` at the start. Once you have entered the fields, click the blue plus button. A message at the bottom of the browser window will indicate if the tree has been added successfully or if there was an error. 
 
 ## Changing the order of trees in a collection
 

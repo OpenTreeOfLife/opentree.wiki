@@ -4,6 +4,9 @@ We use collections to manage the inputs to synthesis. At this point, there isn't
 
 You can browse the full list of collections on the [collections page](https://tree.opentreeoflife.org/curator/collections). 
 
+* [Adding a new collection](#adding-a-new-collection)
+* [Adding tree to a collection]()
+
 ## Adding a new collection
 
 

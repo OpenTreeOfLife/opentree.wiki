@@ -33,7 +33,7 @@ Enter either the studyID and treeID or the URL to the tree (you can get either o
 
 On the `Trees` tab, click on any tree to open the tree browser. Then, select the `Collections` tab. Click the appropriate button to add the tree to an existing collection or to create a new collection with this tree. When adding to an existing collection, use the search box to find the collection based on curator, name, ID, etc. 
 
-![Add from study](!images/add_to_collection_from_study.png)
+![Add from study](images/add_to_collection_from_study.png)
 
 ## Changing the order of trees in a collection
 

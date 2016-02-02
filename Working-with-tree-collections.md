@@ -13,7 +13,7 @@ You can add trees from the collection window ('add tree X to this collection'), 
 ### From the collections window
 Click on any collection to open the collection window. Click the blue Edit button (you will be prompted to log in using your GitHub account, if you aren't already logged in). 
 
-![Collections window](images/collections_window)
+![Collections window](images/collections_window.png)
 
 ## Changing the order of trees in a collection
 

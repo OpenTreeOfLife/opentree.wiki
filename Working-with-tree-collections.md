@@ -16,7 +16,7 @@ You can browse the full list of collections on the [collections page](https://tr
 
 ## Adding trees to a collection
 
-You can add trees from the collection window ('add tree X to this collection'), or from a study ('add this tree to collection X'). 
+You can add trees from the collections window ('add tree X to this collection'), or from a study ('add this tree to collection X'). 
 
 ### From the collections window
 Click on any collection to open the collection window. Click the blue Edit button. 
@@ -28,6 +28,12 @@ Click `Add tree to this collection`, at the bottom of the window to open up the 
 ![Add tree](images/add_tree_to_collection.png)
 
 Enter either the studyID and treeID or the URL to the tree (you can get either one from the curator application). Note that the studyID includes the prefix (e.g. `ot_234` or `pg_264`) and the tree ID may include `tree` at the start. Once you have entered the fields, click the blue plus button. A message at the bottom of the browser window will indicate if the tree has been added successfully or if there was an error. 
+
+### From a study
+
+On the `Trees` tab, click on any tree to open the tree browser. Then, select the `Collections` tab. Click the appropriate button to add the tree to an existing collection or to create a new collection with this tree. When adding to an existing collection, use the search box to find the collection based on curator, name, ID, etc. 
+
+![Add from study](!images/add_to_collection_from_study.png)
 
 ## Changing the order of trees in a collection
 

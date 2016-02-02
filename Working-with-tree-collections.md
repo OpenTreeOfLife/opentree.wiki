@@ -12,14 +12,14 @@ You can browse the full list of collections on the [collections page](https://tr
 
 ## Adding a new collection
 
-To create a new collection, click the ![create collection](images/create_collection_button) in any of these three places:
+To create a new collection, click the ![create collection](images/create_collection_button.png) in any of these three places:
 * from the list of collections (menu Tree collections->Browser all collections)
 * from your curator profile page (menu Tree collections->Manage my collections
 * from the Collections tab when viewing / editing a tree 
 
 Then, enter a name and a description for the collection. Click Save. 
 
-![new collection](images/new_collection)
+![New collection](images/new_collection.png)
 
 ## Editing collections
 

@@ -5,23 +5,25 @@ We use collections to manage the inputs to synthesis. At this point, there isn't
 You can browse the full list of collections on the [collections page](https://tree.opentreeoflife.org/curator/collections). 
 
 * [Adding a new collection](#adding-a-new-collection)
-* [Adding trees to a collection](#adding-trees-to-a-collection)
-* [Changing the order of trees in a collection](#changing-the-order-of-trees-in-a-collection)
-* [Deleting trees from a collection](#deleting-trees-from-a-collection)
+* [Editing collections](#editing-collections)
+  * [Adding trees from the collection window](#adding-trees-from-the-collections-window)
+  * [Adding trees from the study curator](#adding trees from the study curator)
 * [Adding trees to synthesis](#adding-trees-to-synthesis)
 
+## Editing collections
 
-## Adding a new collection
-
-
-## Adding trees to a collection
-
-You can add trees from the collections window ('add tree X to this collection'), or from a study ('add this tree to collection X'). 
-
-### From the collections window
-Click on any collection to open the collection window. Click the blue Edit button. 
+Click on any collection to open the collection window. 
 
 ![Collections window](images/collections_window.png)
+
+Click the blue Edit button to change to edit mode. On this window, you can:
+* edit the comment for any tree
+* click the red `X` to the right of any tree to delete it from the collection (this does **not** delete the tree)
+* change the order of the trees using the Up and Down arrows, or by editing the rank number directly
+   
+You can add trees from the collections window ('add tree X to this collection'), or from a study ('add this tree to collection X'). 
+
+## Adding trees from the collections window
 
 Click `Add tree to this collection`, at the bottom of the window to open up the add tree fields:
 
@@ -29,15 +31,11 @@ Click `Add tree to this collection`, at the bottom of the window to open up the 
 
 Enter either the studyID and treeID or the URL to the tree (you can get either one from the curator application). Note that the studyID includes the prefix (e.g. `ot_234` or `pg_264`) and the tree ID may include `tree` at the start. Once you have entered the fields, click the blue plus button. A message at the bottom of the browser window will indicate if the tree has been added successfully or if there was an error. 
 
-### From a study
+## Adding trees from the study curator
 
 On the `Trees` tab, click on any tree to open the tree browser. Then, select the `Collections` tab. Click the appropriate button to add the tree to an existing collection or to create a new collection with this tree. When adding to an existing collection, use the search box to find the collection based on curator, name, ID, etc. 
 
 ![Add from study](images/add_to_collection_from_study.png)
-
-## Changing the order of trees in a collection
-
-## Deleting trees from a collection
 
 # Adding trees to synthesis
 

@@ -6,6 +6,8 @@ This wiki documents the Open Tree web application.  The starting point for [Open
 
 * [[Submitting phylogenies to Open Tree of Life]]
 
+* [[Working with tree collections]]: includes instructions on adding trees to synthesis
+
 **Developer documentation**
 
 * [[Suggested workflow using 'development' branch in opentree repo]]

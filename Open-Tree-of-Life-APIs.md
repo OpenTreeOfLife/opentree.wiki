@@ -25,7 +25,7 @@ The Open Tree of Life APIs include services to access the following types of dat
 
 The base URL for all services:
 
-	https://api.opentreeoflife.org/v2
+	https://api.opentreeoflife.org/v2/
 
 **Caveats**
 
@@ -1030,23 +1030,6 @@ $ curl https://api.opentreeoflife.org/v2/collection/cdarwin/trees-about-bees
 ```json
 {"description": "Collection 'cdarwin/trees-about-bees' GET failure", "error": 1}
 ```
-
- Do not edit this page! The API documentation is automatically generated using code 
-in [the germinator repo](http://github.com/OpenTreeOfLife/germinator/tree/master/api_documentation). If you have 
-a suggestion to improve this documentation, please submit an issue on the
-[feedback repo](http://github.com/OpenTreeOfLife/feedback/issues).
-
-This documentation describes version 2.0 of the Open Tree of Life APIs. There is also documentation 
-for [version 1.0](https://github.com/OpenTreeOfLife/opentree/wiki/Open-Tree-of-Life-APIs-V1), which 
-is still active but is deprecated and will eventually be retired.
-
-The Open Tree of Life APIs include services to access the following types of data:
-
-{method_groups}
-
-The base URL for all services:
-
-	https://api.opentreeoflife.org/v2
 
 **Caveats**
 

@@ -1,4 +1,4 @@
-The [Open Tree of Life curator application](https://tree.opentreeoflife.org/curator) allows users to add new trees and edit existing trees in the OpenTree database. You will need a [GitHub account](https://github.com/join) to start. The first time you log in here, you will need to give OpenTree permission to associate your curation work with your GitHub account. 
+The [Open Tree of Life curator application](https://tree.opentreeoflife.org/curator) allows users to add new trees and edit existing trees in the OpenTree database. You will need a [GitHub account](https://github.com/join) to start. See [[OpenTree user accounts and GitHub]] for more information about setting up your account and why we use GitHub. 
 
 * [Minimal curation requirements for synthesis](#minimal-curation-requirements-for-synthesis)
 * [Adding a new study](#adding-a-new-study)

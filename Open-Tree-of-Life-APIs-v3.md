@@ -28,6 +28,8 @@ This classification results from mapping each input tree onto the synthesis tree
 
 Here an input tree edge `x` with split `s(x)` is considered to support a synthesis tree edge iff that synthesis tree edge is the _only_ synthesis tree edge to display the split `s(x)`.
 
+Editorially speaking it might be possible to replace some of the above text with a reference to [this page](https://github.com/OpenTreeOfLife/germinator/wiki/Comparing-trees) which defines support, resolution, etc. in a more general setting.
+
 # Non-http interfaces
 
 ## Synthetic tree

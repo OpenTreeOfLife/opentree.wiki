@@ -27,12 +27,14 @@ Your OpenTree profile page can show your name, affiliation, website, and email a
 
 ![github_public_profile](images/github_public_profile.png)
 
-Her OpenTree profile lists her Affiliation, name, and profile picture but does not show her email address, which is private. 
+Her OpenTree profile lists her affiliation, name, and profile picture but does not show her email address, which is private. 
 
 ![opentree_profile](images/opentree_profile.png)
 
-To control what appears on your OpenTree profile page, edit your GitHub profile (there is an Edit button on your OpenTree profile page that will open your GitHub profile). 
+To control what appears on your OpenTree profile page, edit your GitHub profile (there is an Edit button on your OpenTree profile page that will open your GitHub profile, as shown in the image above). 
 
 ## Authorizing OpenTree to access your GitHub account
+The first time you log in to OpenTree using your GitHub account, you will be asked to authorize OpenTree to use your GitHub account. OpenTree will only be able to see your public profile data, and will not see any private data or your password. If you want to revoke this access at a later date, you can do so using the `Applications` option on your GitHub profile. 
 
 ## Why do we use GitHub accounts?
+

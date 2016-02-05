@@ -26,6 +26,9 @@ If you want more details about the requirement for an email address, you can see
 Your OpenTree profile page can show your name, affiliation, website, and email address if you have these fields set on your GitHub profile. For example, compare kcranston's GitHub profile and her OpenTree profile page:
 
 ![github_public_profile](images/github_public_profile.png)
+
+Her OpenTree profile lists her Affiliation, name, and profile picture but does not show her email address, which is private. 
+
 ![opentree_profile](images/opentree_profile.png)
 
 To control what appears on your OpenTree profile page, edit your GitHub profile (there is an Edit button on your OpenTree profile page that will open your GitHub profile). 

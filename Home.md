@@ -1,12 +1,14 @@
 # Open Tree Web Application
 
-This wiki documents the Open Tree web application.  The starting point for [Open Tree of Life documentation](https://github.com/OpenTreeOfLife/germinator/wiki) is in the [germinator wiki](https://github.com/OpenTreeOfLife/germinator/wiki).
+This wiki documents the Open Tree web application.  The starting point for [Open Tree of Life documentation](https://github.com/OpenTreeOfLife/germinator/wiki) is in the [germinator wiki](https://github.com/OpenTreeOfLife/germinator/wiki).  You may also be looking for the [[web API documentation|Open Tree of Life APIs]].
 
 **User documentation**
 
 * [[Submitting phylogenies to Open Tree of Life]]
 
 * [[Working with tree collections]]: includes instructions on adding trees to synthesis
+
+* [[Open Tree of Life APIs]]: using the web services to access OpenTree data
 
 **Developer documentation**
 

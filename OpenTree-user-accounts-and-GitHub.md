@@ -43,4 +43,4 @@ To control what appears on your OpenTree profile page, edit your GitHub profile 
 The first time you log in to OpenTree using your GitHub account, you will be asked to authorize OpenTree to use your GitHub account. OpenTree will only be able to see your public profile data, and will not see any private data or your password. If you want to revoke this access at a later date, you can do so using the `Applications` option on your GitHub profile. 
 
 ## Why do we use GitHub accounts?
-
+Creating and maintaining web site infrastructure, such as user registration, secure login, and profile management, is tricky and it's easy to get it wrong. We (those of us working on OpenTree) already use GitHub as a place to keep our source code and the curated trees. By letting GitHub take care of chores for us, we are letting it do things that it can do better than we can, and we save precious time that can be spent instead on work that promotes the science.

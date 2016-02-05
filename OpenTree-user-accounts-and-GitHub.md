@@ -1,5 +1,11 @@
 Open Tree of Life uses GitHub for user authentication. This page explains how that works, and why we do user accounts this way. 
 
+* [Creating a GitHub account](#creating-a-github-account)
+* [Adding an email address to your GitHub profile](adding-an-email-address-to-your-GitHub-profile)
+* [Adding other profile information](#adding-other-profile-information)
+* [Authorizing OpenTree to access your GitHub account](#authorizing-OpenTree-to-access-your-GitHub-account)
+* [Why do we use GitHub accounts?](#why-do-we-use-GitHub-accounts?)
+
 ## Creating a GitHub account
 Create your account at the [GitHub signup page](https://github.com/join). The free plan gives you everything you will need for interaction with OpenTree. Choose you username carefully - you can change it later, but not all account history and links will follow a new username. 
 
@@ -22,7 +28,7 @@ You can choose to make your email address public or private. To change whether y
 
 If you want more details about the requirement for an email address, you can see this [GitHub help page](https://help.github.com/articles/why-are-my-contributions-not-showing-up-on-my-profile/). 
 
-## Other profile information
+## Adding other profile information
 Your OpenTree profile page can show your name, affiliation, website, and email address if you have these fields set on your GitHub profile. For example, compare kcranston's GitHub profile and her OpenTree profile page:
 
 ![github_public_profile](images/github_public_profile.png)

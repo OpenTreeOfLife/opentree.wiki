@@ -18,4 +18,3 @@ This wiki documents the Open Tree web application.  The starting point for [Open
 
 * [[Manual merge of curation data]] - what to do when the UI reports a git merge conflict
 
-* [[Provenance UI thoughts]] (really obsolete!)

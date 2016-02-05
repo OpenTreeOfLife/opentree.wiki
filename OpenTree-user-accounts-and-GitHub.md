@@ -1,7 +1,7 @@
 Open Tree of Life uses GitHub for user authentication. This page explains how that works, and why we do user accounts this way. 
 
 * [Creating a GitHub account](#creating-a-github-account)
-* [Adding an email address to your GitHub profile](#adding-an-email-address-to-your-GitHub-profile)
+* [Adding an email address to your GitHub profile](#adding-an-email-address-to-your-github-profile)
 * [Adding other profile information](#adding-other-profile-information)
 * [Authorizing OpenTree to access your GitHub account](#authorizing-opentree-to-access-your-github-account)
 * [Why do we use GitHub accounts?](#why-do-we-use-github-accounts)

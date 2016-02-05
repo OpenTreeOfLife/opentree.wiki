@@ -10,7 +10,7 @@ Open Tree of Life uses GitHub for user authentication. This page explains how th
 Create your account at the [GitHub signup page](https://github.com/join). The free plan gives you everything you will need for interaction with OpenTree. Choose you username carefully - you can change it later, but not all account history and links will follow a new username. 
 
 ## Adding an email address to your GitHub profile
-In order to associate your OpenTree curation activity with your GitHub account and to activate your OpenTree profile page, you need to associate an email address with your account. On your profile page, click the `Edit profile` button near the top right of the page. 
+In order to associate your OpenTree curation activity with your GitHub account (so that it shows up on your GitHub and OpenTree profiles), you need a public email address. On your profile page, click the `Edit profile` button near the top right of the page. 
 
 ![edit profile](images/github_edit_profile.png)
 
@@ -22,13 +22,9 @@ The two of interest here are `Profile` and `Emails`. Select `Emails` and add an 
 
 ![add email](images/github_add_email_address.png) 
 
-You can choose to make your email address public or private. To change whether your email address is visible on your GitHub and OpenTree pages, select the `Profile` option on the sidebar. To keep your email private, chooise 'Don't show my email address' on the `Public email` field: 
+If your email address is not public, you can still log in and curate studies. However, your OpenTree curation activity will not be associated with your account. If you want more details about the requirement for an email address, you can see this [GitHub help page](https://help.github.com/articles/why-are-my-contributions-not-showing-up-on-my-profile/). 
 
-![private email](images/github_public_email.png)
-
-If you don't add an email address to your account, you can still log in and curate studies. However, we will not create a user profile page for you, and your OpenTree curation activity will not be associated with your account. If you want more details about the requirement for an email address, you can see this [GitHub help page](https://help.github.com/articles/why-are-my-contributions-not-showing-up-on-my-profile/). 
-
-## Adding other profile information
+## Adding profile information
 Your OpenTree profile page can show your name, affiliation, website, and email address if you have these fields set on your GitHub profile. For example, compare kcranston's GitHub profile and her OpenTree profile page:
 
 ![github_public_profile](images/github_public_profile.png)

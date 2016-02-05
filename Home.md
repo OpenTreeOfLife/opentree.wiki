@@ -8,6 +8,8 @@ This wiki documents the Open Tree web application.  The starting point for [Open
 
 * [[Working with tree collections]]: includes instructions on adding trees to synthesis
 
+* [[OpenTree user accounts and GitHub]]: how to set up your account and why we use GitHub. 
+
 * [[Open Tree of Life APIs]]: using the web services to access OpenTree data
 
 **Developer documentation**

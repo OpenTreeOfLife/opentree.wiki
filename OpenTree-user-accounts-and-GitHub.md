@@ -27,7 +27,9 @@ You can make your email private or public. If your email address is not public, 
 ## Adding profile information
 If you have OpenTree activity associated with your account, we generate an OpenTree profile page. "Activity" can be feedback left on the site or data curation (but see section above about public email addresses and curation activity). Your OpenTree profile page can show your name, affiliation, website, and email address if you have these fields set on your GitHub profile. 
 
-To control what appears on your OpenTree profile page, edit your GitHub profile (there is an Edit button on your OpenTree profile page that will open your GitHub profile). 
+To control what appears on your OpenTree profile page, edit your GitHub profile (there is an Edit button on your OpenTree profile page that will open your GitHub profile, as shown in the image below).
+
+![opentree profile](images/opentree_profile.png)
 
 ## Authorizing OpenTree to access your GitHub account
 The first time you log in to OpenTree using your GitHub account, you will be asked to authorize OpenTree to use your GitHub account. OpenTree will only be able to see your public profile data, and will not see any private data or your password. If you want to revoke this access at a later date, you can do so using the `Applications` option on your GitHub profile. 

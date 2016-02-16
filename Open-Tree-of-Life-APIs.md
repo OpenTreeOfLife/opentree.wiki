@@ -1,6 +1,6 @@
 This documentation describes version 2.0 of the Open Tree of Life APIs. There is also documentation 
 for [version 1.0](https://github.com/OpenTreeOfLife/opentree/wiki/Open-Tree-of-Life-APIs-V1), which 
-is still active but is deprecated and will eventually be retired.
+is still active but is deprecated and will eventually be retired and for the upcoming [version 3.0](https://github.com/OpenTreeOfLife/germinator/wiki/Open-Tree-of-Life-Web-APIs) which is not yet released.
 
 If you have 
 a suggestion to improve this documentation, please submit an issue on the

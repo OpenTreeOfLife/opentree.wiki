@@ -8,6 +8,8 @@ This wiki documents the **Open Tree web application**.  The starting point for [
 
 * [[OpenTree user accounts and GitHub]]: how to set up your account and why we use GitHub. 
 
+* [[Open Tree of Life APIs]]: programming against OpenTree data and services
+
 ## Developer documentation
 
 * [[Suggested workflow using 'development' branch in opentree repo]]

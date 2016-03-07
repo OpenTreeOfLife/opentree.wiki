@@ -105,7 +105,7 @@ The mandatory ID expands the size of the newicks somewhat, but requiring simple 
 ### "tree level" fields
 These fields specify information about the synthetic tree's construction (and are used in the tree stats and `tree_of_life/about` calls):
   * `date_completed` - the date the synthetic tree's construction was completed.
-  * `tree_id` - a unique identifier for this version of the synthetic tree
+  * `tree_id` - a unique identifier for this version of the synthetic tree (I believe we agreed to change this to `synth_id`  -JAR)
   * `taxonomy_version` - the identifier for the version of the taxonomy that was used.
   * `num_tips` - the number of leaves in the tree
   * `run_time` - an estimate of the time taken to build the tree

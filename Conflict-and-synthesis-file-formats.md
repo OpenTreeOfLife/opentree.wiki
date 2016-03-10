@@ -60,7 +60,10 @@ not in OTT (from "meaningless label" to "registered ID").
 
 ## Completely simple id-labelled newick
 
-This is for the v1.0 format.  The newick string is placed in a file named ???.  It ends with a semicolon. (right?)
+This is for the v1.0 format. The representation is a set of files:
+* all_tips.tre - complete newick string
+* phylo_only_tips.tre - newick for tree with only tips occurring in source trees
+* annotations.json - tree metadata including conflict/support information
 
 ### Comment on why we aren't planning to using an existing format
 Newick is a commonly supported, terse format for expressing tree
@@ -92,7 +95,7 @@ The unique IDs can be used in accompanying data structures to uniquely refer to 
 The mandatory ID expands the size of the newicks somewhat, but requiring simple node labels makes
   it much easier to implement a validating parser.
 
-## Synthetic tree additional data
+## Synthetic tree additional data (annotations.json)
 ### "tree level" fields
 These fields specify information about the synthetic tree's construction (and are used in the tree stats and `tree_of_life/about` calls):
   * `date_completed` - the date the synthetic tree's construction was completed. (As a property of the tree I think `date_created`, as originally proposed [here](https://docs.google.com/document/d/1HTDZijGVWCT2ZKbalRMXvYeiPmYDralyMzFRQHuqsTc/edit#heading=h.u64lcera51ks), will be less surprising, more suggestive of meaning, and more memorable. - @jar398)
@@ -130,8 +133,32 @@ Have these fields:
   * `invocation` - list of strings describing the command line arguments, possibly containing place holders like "<STUDY_LIST>". intended to document how to run the tool.
 
 ### node fields
-Optionally, each node could contain the fields returned by the [conflict API](#conflict-api-response-node-fields) when run
-  across the synthetic tree inputs.
+The value of `nodes` is a dictionary keyed by node id.  The value under each node id is a dictionary with support/conflict information as described above (sort of).  Example:
+
+ "nodes": {
+        "mrcaott4606641ott5048975": {
+            "supported_by": [
+                [
+                    "ot_628_tree1", 
+                    "node12"
+                ], 
+                [
+                    "ot_612_tree1", 
+                    "node22"
+                ], 
+                [
+                    "ot_611_tree1", 
+                    "node39"
+                ], 
+                [
+                    "ot_616_tree2", 
+                    "node8"
+                ]
+            ]
+        }, 
+
 ### edge fields
+
+Not in use as of 3/10/2016.
   * `length`
 

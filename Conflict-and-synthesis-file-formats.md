@@ -134,7 +134,7 @@ Have these fields:
 
 ### node fields
 The value of `nodes` is a dictionary keyed by node id.  The value under each node id is a dictionary with support/conflict information as described above (sort of).  Example:
-
+```
  "nodes": {
         "mrcaott4606641ott5048975": {
             "supported_by": [
@@ -156,6 +156,7 @@ The value of `nodes` is a dictionary keyed by node id.  The value under each nod
                 ]
             ]
         }, 
+```
 
 ### edge fields
 

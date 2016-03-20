@@ -20,6 +20,7 @@ values of the fields are not empty:
   * `resolves` - list of nodes in input trees. Each of these nodes could be resolved in a manner that would result in a tree that displays a node that corresponds to the reference node (e.g. if you took the reference tree and extracted the tree induces by the leaf set of a tree listed in the `resolves` list, you would get a tree with a polytomy which does not display this node. However, a resolution of that polytomy would display this node).
   * `partial_path_of` - list of internal nodes identifiers for the input tree(s) - maximum of one node per input tree. The field means that the edge below this node in the reference tree is compatible with the edge that connects the listed nodes to their parents. However this is not the only edge in the reference tree that maps to that node in the input tree. With respect to the leaf set of the input tree, multiple edges in the reference tree are redundant.
   * `was_constrained` - boolean. default is False. If true, then the clade was constrained to be monophyletic in the supertree algorithm.
+  * `was_uncontested` - boolean. default is False. If true, then the taxon had no single input tree that showed the taxon to be non-monophyletic. 
 
 This classification results from mapping each input tree onto the synthesis tree, and classifying the synthesis tree edges according to how they correspond to input tree edges.  If you take the induced tree (trace the input tree inside the synthesis tree) and contract all of the `resolves` edges. and you take the input and contract all of the `conflicts_with` edges, then you should get 2 identical trees. 
 
@@ -163,4 +164,3 @@ The value of `nodes` is a dictionary keyed by node id.  The value under each nod
 
 Not in use as of 3/10/2016.
   * `length`
-

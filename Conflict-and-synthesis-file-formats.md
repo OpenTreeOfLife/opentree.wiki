@@ -18,6 +18,7 @@ values of the fields are not empty:
   * `supported_by` - list of node identifiers in the input tree(s) that support this reference node (sensu https://github.com/OpenTreeOfLife/treemachine/blob/nonsense-1/nonsense/iteb_support_theorem.md).
   * `conflicts_with` - list of node identifiers in the input tree(s) that conflict with this reference node.
   * `resolves` - list of nodes in input trees. Each of these nodes could be resolved in a manner that would result in a tree that displays a node that corresponds to the reference node (e.g. if you took the reference tree and extracted the tree induces by the leaf set of a tree listed in the `resolves` list, you would get a tree with a polytomy which does not display this node. However, a resolution of that polytomy would display this node).
+  * `resolved_by` - (write me)
   * `partial_path_of` - list of internal nodes identifiers for the input tree(s) - maximum of one node per input tree. The field means that the edge below this node in the reference tree is compatible with the edge that connects the listed nodes to their parents. However this is not the only edge in the reference tree that maps to that node in the input tree. With respect to the leaf set of the input tree, multiple edges in the reference tree are redundant.
   * `was_constrained` - boolean. default is False. If true, then the clade was constrained to be monophyletic in the supertree algorithm.
   * `was_uncontested` - boolean. default is False. If true, then the taxon had no single input tree that showed the taxon to be non-monophyletic. 

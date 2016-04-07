@@ -1,8 +1,7 @@
 **You probably want the documentation for the [most recent version of the APIs](https://github.com/OpenTreeOfLife/germinator/wiki/Open-Tree-of-Life-Web-APIs). We plan to deprecate version 2.0 in June 2016, and v1.0 is already deprecated.**
 
 This documentation describes version 2.0 of the Open Tree of Life APIs. There is also documentation 
-for [version 1.0](https://github.com/OpenTreeOfLife/opentree/wiki/Open-Tree-of-Life-APIs-V1), which 
-is still active but is deprecated and will eventually be retired and for the upcoming [version 3.0](https://github.com/OpenTreeOfLife/germinator/wiki/Open-Tree-of-Life-Web-APIs) which is not yet released.
+for [version 1.0](https://github.com/OpenTreeOfLife/opentree/wiki/Open-Tree-of-Life-APIs-V1).
 
 If you have 
 a suggestion to improve this documentation, please submit an issue on the

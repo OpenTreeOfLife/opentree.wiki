@@ -50,5 +50,4 @@ On the `Trees` tab, click on any tree to open the tree browser. Then, select the
 
 # Adding trees to synthesis
 
-The four [Inputs to synthesis](https://tree.opentreeoflife.org/curator/collections/?match=opentreeoflife) collections are the lists of trees currently used to create the [synthetic tree](https://tree.opentreeoflife.org). If you want to include a tree in synthesis, add it to the appropriate collection. Adding a comment helps, too. 
- 
+The [Inputs to synthesis](https://tree.opentreeoflife.org/curator/collections/?match=opentreeoflife) collections are the lists of trees currently used to create the [synthetic tree](https://tree.opentreeoflife.org). If you want to include a tree in synthesis, add it to the appropriate collection. You can also rank the tree in the list, which will make it override conflicts from lower-ranked trees. Note that all trees in the default synthesis collection are always going to be lower-ranked than any of the taxon-based collections.  

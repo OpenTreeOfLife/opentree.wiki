@@ -16,6 +16,8 @@ For a tree to be included in the synthetic tree:
 * if there is more than one tree in a study, one tree must be marked as "preferred"
 * tip labels in the tree must be mapped to taxonomic names in the Open Tree Taxonomy 
 
+For a tree to contribute to synthesis, it needs to be explicitly nominated. You do this by adding the tree to one of our synthesis collections - see the [collections](Working-with-tree-collections) documentation for details. As of spring 2016, we are starting to go through the database and automatically add trees with the minimum requirements, but if you want to propose a specific tree for synthesis, it is definitely faster to add it to a collection.
+
 <h2 id="add_study">Adding a new study</h2>
 Trees in Open Tree of Life are associated with published studies (one or more trees per study). You do not need to be an author of a publication to add the study and import trees.   
 

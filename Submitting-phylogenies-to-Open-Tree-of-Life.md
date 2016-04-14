@@ -3,20 +3,22 @@ The [Open Tree of Life curator application](https://tree.opentreeoflife.org/cura
 * [Minimal curation requirements for synthesis](#minimal-curation-requirements-for-synthesis)
 * [Adding a new study](#adding-a-new-study)
 * [Adding a tree to a study](#adding-trees-to-studies)
+* [OTU mapping](#otu-mapping)
 * [Tree metadata](#tree-metadata)
 * [Nominate for synthesis](#nominate-tree-for-inclusion-in-the-synthetic-tree)
-* [OTU mapping](#otu-mapping)
+
 
 Here is a step by step guide to adding a study to the Open Tree of life database. If you are interested in gory detail about the GitHub datastore, see this [Phylesystem publication](http://dx.doi.org/10.1093/bioinformatics/btv276).
 
 <h2>Minimal curation requirements for synthesis</h2>
 For a tree to be included in the synthetic tree:
 * the tree must published (i.e. associated with a published manuscript)
+* tip labels in the tree must be mapped to taxonomic names in the Open Tree Taxonomy 
 * the tree needs to be rooted (and a curator must confirm the location of the root)
 * the ingroup clade that was the focus of the study must be identified
 * if there is more than one tree in a study, one tree must be marked as "preferred"
 * tree nominated for synthesis
-* tip labels in the tree must be mapped to taxonomic names in the Open Tree Taxonomy 
+
 
 <h2 id="add_study">Adding a new study</h2>
 Trees in Open Tree of Life are associated with published studies (one or more trees per study). You do not need to be an author of a publication to add the study and import trees.   

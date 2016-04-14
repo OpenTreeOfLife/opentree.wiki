@@ -17,7 +17,7 @@ For a tree to be included in the synthetic tree:
 * the tree needs to be rooted (and a curator must confirm the location of the root)
 * the ingroup clade that was the focus of the study must be identified
 * if there is more than one tree in a study, one tree must be marked as "preferred"
-* tree nominated for synthesis
+* tree must be nominated for synthesis
 
 
 <h2 id="add_study">Adding a new study</h2>

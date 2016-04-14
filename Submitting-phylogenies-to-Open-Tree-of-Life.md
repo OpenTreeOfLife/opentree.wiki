@@ -4,6 +4,7 @@ The [Open Tree of Life curator application](https://tree.opentreeoflife.org/cura
 * [Adding a new study](#adding-a-new-study)
 * [Adding a tree to a study](#adding-trees-to-studies)
 * [Tree metadata](#tree-metadata)
+* [Nominate for synthesis](#nominate-tree-for-inclusion-in-the-synthetic-tree)
 * [OTU mapping](#otu-mapping)
 
 Here is a step by step guide to adding a study to the Open Tree of life database. If you are interested in gory detail about the GitHub datastore, see this [Phylesystem publication](http://dx.doi.org/10.1093/bioinformatics/btv276).
@@ -14,9 +15,8 @@ For a tree to be included in the synthetic tree:
 * the tree needs to be rooted (and a curator must confirm the location of the root)
 * the ingroup clade that was the focus of the study must be identified
 * if there is more than one tree in a study, one tree must be marked as "preferred"
+* tree nominated for synthesis
 * tip labels in the tree must be mapped to taxonomic names in the Open Tree Taxonomy 
-
-For a tree to contribute to synthesis, it needs to be explicitly nominated. You do this by adding the tree to one of our synthesis collections - see the [collections](Working-with-tree-collections) documentation for details. As of spring 2016, we are starting to go through the database and automatically add trees with the minimum requirements, but if you want to propose a specific tree for synthesis, it is definitely faster to add it to a collection.
 
 <h2 id="add_study">Adding a new study</h2>
 Trees in Open Tree of Life are associated with published studies (one or more trees per study). You do not need to be an author of a publication to add the study and import trees.   
@@ -53,17 +53,6 @@ If you upload multiple trees, please select one as "preferred" i.e. the tree tha
     
 ![Treepref](https://gist.github.com/snacktavish/5d62684a4689607738e5/raw/482a1ae27f5a54ef4b1919563aaf9bbeaa8d7ff8/treepref.png)
 
-<h2 id="tree_metadata">Tree metadata</h2>
-The most important bits here are to make sure that the trees are rooted correctly and that the ingroup is specified (relationships in the outgroup can be strange, so we prune those off for synthesis). You can also add general metadata about the tree, which helps with tree ranking and general reuse. On the Trees tab, select a tree from the list to open the tree editing list. 
-
-You can add metadata about the tree:
-
-![Tree metadata](images/tree_properties.png)
-
-And specify the ingroup node or root node (you can also select an edge and re-root on that edge):
-
-![Roots and ingroups](images/root_ingroup.png)
-
 <h2 id="otu_mapping">OTU mapping</h2>
 Combining trees (with other trees, or other data) requires that we map the tip labels to a common set of taxonomic names. During synthesis, we prune off any taxa not mapped to the Open Tree Taxonomy, OTT. OTT contains name from GenBank, Index Fungorum, GBIF and SILVA. 
 
@@ -81,6 +70,31 @@ Select the taxonomic names that you want to map, and click "Map selected OTUs" o
 ![OTU](https://gist.github.com/snacktavish/5d62684a4689607738e5/raw/a3dfa9a587d103ca63945d155c8f8d48f44255d0/mappsyn.png)
 
 In some cases, especially when names have changed or there are spelling errors, it is necessary to check the GenBank record as reported in the publication in order to identify the correct name for tips.
+
+<h2 id="tree_metadata">Tree metadata</h2>
+The most important bits here are to make sure that the trees are rooted correctly and that the ingroup is specified (relationships in the outgroup can be strange, so we prune those off for synthesis). You can also add general metadata about the tree, which helps with tree ranking and general reuse. On the Trees tab, select a tree from the list to open the tree editing list. 
+
+
+You can add metadata about the tree:
+
+![Tree metadata](images/tree_properties.png)
+
+And specify the ingroup node or root node (you can also select an edge and re-root on that edge):
+
+![Roots and ingroups](images/root_ingroup.png)
+
+
+<h2 id="add_tree">Nominate tree for inclusion in the synthetic tree</h2>
+
+For a tree to contribute to synthesis, it needs to be explicitly nominated. You do this by adding the tree to one of our synthesis collections - see the [collections](Working-with-tree-collections) documentation for details. As of spring 2016, we are starting to go through the database and automatically add trees with the minimum requirements, but if you want to propose a specific tree for synthesis, it is definitely faster to add it to a collection.
+
+
+On the `Trees` tab, click on any tree to open the tree browser. Then, select the `Collections` tab.
+
+![Add from study](images/add_to_collection_from_study.png)
+
+The [Inputs to synthesis](https://tree.opentreeoflife.org/curator/collections/?match=opentreeoflife) collections are the lists of trees currently used to create the [synthetic tree](https://tree.opentreeoflife.org). If you want to include a tree in synthesis, add it to the appropriate collection or to "Inputs to synthesis (default)".
+You can also rank the tree in the list, which will make it override conflicts from lower-ranked trees. Note that all trees in the default synthesis collection are always going to be lower-ranked than any of the taxon-based collections.  
 
 <h2 id="Saving">Save your work</h2> 
 Add a short comment about what you have done

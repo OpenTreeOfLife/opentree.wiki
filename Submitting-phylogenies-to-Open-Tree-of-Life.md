@@ -93,7 +93,7 @@ For a tree to contribute to synthesis, it needs to be explicitly nominated. You 
 
 On the `Trees` tab, click on any tree to open the tree browser. Then, select the `Collections` tab.
 
-![Nominate](https://gist.github.com/snacktavish/5d62684a4689607738e5/raw/75dd4a8741b6ee282db8569eaa4f6000102aa510/Nominate.png)
+![Nominate](https://gist.github.com/snacktavish/5d62684a4689607738e5/raw/847ad501630816c517795343a7c6d0c392715987/Nominate.png)
 
 Click on "Add tree to an existing collection"
 The [Inputs to synthesis](https://tree.opentreeoflife.org/curator/collections/?match=opentreeoflife) collections are the lists of trees currently used to create the [synthetic tree](https://tree.opentreeoflife.org). If you want to include a tree in synthesis, add it to the appropriate collection or to "Inputs to synthesis (default)".

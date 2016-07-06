@@ -13,5 +13,7 @@ This will open a form for metadata about the new taxon / taxa. When completing t
 * At least one source is required, but you can add as many as you like. This can be a link to this taxon in an online taxonomy, or a publication describing the taxon. 
 * The information provided will be displayed in the synthetic tree browser and the taxonomy browser when a user clicks on the taxon name
 
+The new taxa will be immediately mapped to OTUs in the current study. Don't forget to **save the study** to preserve these changes!
+
 ![Add new taxa](images/add_new_taxa.png)
 

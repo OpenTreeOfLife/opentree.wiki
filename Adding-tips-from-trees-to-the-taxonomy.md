@@ -14,3 +14,4 @@ This will open a form for metadata about the new taxon / taxa. When completing t
 * The information provided will be displayed in the synthetic tree browser and the taxonomy browser when a user clicks on the taxon name
 
 ![Add new taxa](images/add_new_taxa.png)
+

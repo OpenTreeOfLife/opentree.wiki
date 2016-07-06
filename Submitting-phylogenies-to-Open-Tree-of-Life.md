@@ -60,8 +60,7 @@ Combining trees (with other trees, or other data) requires that we map the tip l
 
 - Use the OTU mapping tab to map tip labels to standardized identifiers  
 
-Select the taxonomic names that you want to map, and click "Map selected OTUs" on the right side.  
-    Note: the mapping options along the right side can simplify mapping from lab codes to taxon names  
+Select the taxonomic names that you want to map, and click "Map selected OTUs" on the right side. The mapping options along the right side (shown below) can simplify mapping from lab codes to taxon names  
 
 ![Mapping](https://gist.github.com/snacktavish/5d62684a4689607738e5/raw/a3dfa9a587d103ca63945d155c8f8d48f44255d0/mappinghelp.png)
 
@@ -72,6 +71,8 @@ Select the taxonomic names that you want to map, and click "Map selected OTUs" o
 ![OTU](https://gist.github.com/snacktavish/5d62684a4689607738e5/raw/a3dfa9a587d103ca63945d155c8f8d48f44255d0/mappsyn.png)
 
 In some cases, especially when names have changed or there are spelling errors, it is necessary to check the GenBank record as reported in the publication in order to identify the correct name for tips.
+
+If your tree contains a tip label that you think should map but does not, you can [add this taxon to the taxonomy](Adding-tips-from-trees-to-the-taxonomy). 
 
 <h2 id="tree_metadata">Tree metadata</h2>
 The most important bits here are to make sure that the trees are rooted correctly and that the ingroup is specified (relationships in the outgroup can be strange, so we prune those off for synthesis). You can also add general metadata about the tree, which helps with tree ranking and general reuse. On the Trees tab, select a tree from the list to open the tree editing list. 

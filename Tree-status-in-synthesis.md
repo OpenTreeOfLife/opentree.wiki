@@ -12,30 +12,30 @@ Making these changes may also affect the NexSON structure and / or the synthesis
 
 **Preferred trees**
 
-In the UI, users can set the status of any individual tree as "Preferred". This setting adds the treeId to the list of trees in the study-level `ot:candidateTreeForSynthesis` property, this flag is not used during synthesis.
+In the UI, users can set the status of any individual tree as "Preferred". This setting adds the treeId to the list of trees in the study-level `ot:candidateTreeForSynthesis` property, but this flag is not used during synthesis.
 
 **Do-not-include studies**
 
-Until recently, there was a 'This study should not contribute to synthesis' checkbox on the Metadata tab, which (if selected), set the study-level `ot:notIntendedForSynthesis` property to True. The only effect of this property was to reduce the stringency of study quality validation in the curator app. Since we were not using the property, we recently removed the option from the UI.
+Until recently, there was a 'This study should not contribute to synthesis' checkbox on the Metadata tab, which set the study-level `ot:notIntendedForSynthesis` property. The only effect of this property was to reduce the stringency of study quality validation in the curator app. Since we were not using the property, we recently removed the option from the UI.
 
 **Synthesis collections**
 
 To include a tree into synthesis, a user must add the tree to one of the opentreeoflife collections (or one of the user-owned collections in synthesis). Adding a tree to a collection does not change the study NexSON. When running propinquity, we specify a list of collections, and all trees in those collections are included in synthesis.
 
-## Issues with current system:
+## Issues with current system
 
 Note that a first pass at an update may not address all of these issues.
 
-* we have NexSON properties that imply an effect on synthesis, but synthesis decisions are actually dependent on which trees are in synthesis collections
 * putting a tree into synthesis is too hard, i.e. adding a tree to a synthesis collection is non-intuitive and has too many steps
-* the 'Preferred' tree checkbox and the 'This study should not contribute to synthesis' study checkbox suggest an effect on the synthesis pipeline, but no effect exists
+* the 'Preferred' tree checkbox and the 'This study should not contribute to synthesis' study checkbox in the UI suggest an effect on the synthesis pipeline, but no effect exists
+* we store properties in the NexSON that suggest an effect on synthesis, but synthesis decisions are entirely dependent on which trees are in collections
 * there is no way for a user to explicitly say "do not include this tree / study in synthesis"
-* we do not validate the curation status of trees when a user does an action that is (or appears to be) linked to synthesis, either 1. checking the preferred status; or 2. adding it to one of the synthesis collections
-* we are not clear about which non-opentreeoflife collections go into synthesis, or how to add a custom collection to synthesis
+* we do not validate the curation status of trees when a user chooses an action that is (or appears to be) linked to synthesis, either 1. checking the preferred status; or 2. adding a tree to one of the synthesis collections
+* we are not clear about which collections go into synthesis, or how to add a non-opentreeoflife collection to synthesis
 
 # Proposed new workflow(s)
 
-For some additional background, you may want to look at this [opentree issue about synthesis status](https://github.com/OpenTreeOfLife/opentree/issues/1042), which references the [study homepage mockup](https://opentreeoflife.mybalsamiq.com/projects/curatormockups/New%20study%20homepage), this [issue about nexson properties](https://github.com/OpenTreeOfLife/phylesystem-api/issues/191), and this [diagram about curator / collection interactions](https://docs.google.com/drawings/d/1BfETWcEwlVGUd3zx4iAie32Q5hM1NvuVyW1SIff82Qc/edit).
+(For some additional background, you may want to look at this [opentree issue about synthesis status](https://github.com/OpenTreeOfLife/opentree/issues/1042), which references the [study homepage mockup](https://opentreeoflife.mybalsamiq.com/projects/curatormockups/New%20study%20homepage), this [issue about nexson properties](https://github.com/OpenTreeOfLife/phylesystem-api/issues/191), and this [diagram about curator / collection interactions](https://docs.google.com/drawings/d/1BfETWcEwlVGUd3zx4iAie32Q5hM1NvuVyW1SIff82Qc/edit).)
 
 For each tree in a study, a curator can select one of four statuses, which trigger the following listed actions:
 
@@ -45,8 +45,8 @@ For each tree in a study, a curator can select one of four statuses, which trigg
   * provide some help text to the user about  how to up-rank a tree (or, alternately, provide a list of synthesis collections to choose from)
   * change the tree property in the NexSON to `ot:candidateForSynthesis : ot:include`
 * Do not include
-  * check if the tree exists in synthesis. If so, remove from collection(s)
   * change the tree property in the NexSON to `ot:candidateForSynthesis : ot:doNotInclude`
+  * check if the tree exists in synthesis. If so, remove from collection(s)
 * Needs curation
   * change the tree property in the NexSON to `ot:candidateForSynthesis : ot:needsCuration`
 * Not reviewed (default)
@@ -57,6 +57,7 @@ For each tree in a study, a curator can select one of four statuses, which trigg
 * information about trees proposed for synthesis is stored twice: once in the NexSON with `ot:candidateForSynthesis : ot:include` and a second time by the presence of the tree in a synthesis collection
 * there could be drift over time between the NexSON property and the collection status
 * the curator needs some way of knowing what collections are being used for synthesis in order to remove trees flagged as `ot:doNotInclude` (or, potentially, to provide users a list of collections when changing status to `ot:include`)
+* what is the effect of the `ot:needsCuration` option?
 
 ## Alternate approaches
 

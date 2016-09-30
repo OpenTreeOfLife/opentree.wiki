@@ -61,6 +61,8 @@ For each tree in a study, a curator can select one of four statuses, which trigg
 
 ## Alternate approaches
 
+(As of 30 Sept, 2016, there is another suggestion, similar to 1, suggested at https://docs.google.com/document/d/12K7uoQglJMAsUHhYndDuqyU54YNC2lGqKrN6oTv-gmg/edit)
+
 1. We could remove all synthesis status info from the NexSONs and rely entirely on the collections.
   * PRO: no redundancy or chance of drift
   * PRO: no modifications to current collections-based synthesis procedure

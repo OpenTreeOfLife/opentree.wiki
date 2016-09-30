@@ -57,7 +57,7 @@ For each tree in a study, a curator can select one of four statuses, which trigg
 * information about trees proposed for synthesis is stored twice: once in the NexSON with `ot:candidateForSynthesis : ot:include` and a second time by the presence of the tree in a synthesis collection
 * there could be drift over time between the NexSON property and the collection status
 * the curator needs some way of knowing what collections are being used for synthesis in order to remove trees flagged as `ot:doNotInclude` (or, potentially, to provide users a list of collections when changing status to `ot:include`)
-* what is the effect of the `ot:needsCuration` option? _jimA: In terms of tree status in collections, this behaves exactly like `ot:doNotInclude`. But it also serves as a hint to other curators and (potentially) other programs. Same with `ot:notReviewed`, actually._
+* what is the effect of the `ot:needsCuration` option? _[jimA: In terms of tree status in collections, this behaves exactly like `ot:doNotInclude`. But it also serves as a hint to other curators and (potentially) other programs. Same with `ot:notReviewed`, actually.]_
 
 ## Alternate approaches
 

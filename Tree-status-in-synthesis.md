@@ -54,9 +54,11 @@ For each tree in a study, a curator can select one of four statuses, which trigg
 
 ## Concerns with new workflow
 * the connection between the listed status of a tree, the presence of a tree in a collection, and the use of a tree for synthesis might be confusing
+<br/>
+  _[jimA: Even here, we talk about trees queued for synthesis, but this queue concept is nowhere in the UI or help text. I think this simplification is worth the occasional mystery for users, but it's worth discussing.]_
 * information about trees proposed for synthesis is stored twice: once in the NexSON with `ot:candidateForSynthesis : ot:include` and a second time by the presence of the tree in a synthesis collection
 <br/>
-  _[jimA: While we'd like these to stay in lock-step, any manual review or failed validation is likely to cause them to diverge. We're glossing over this gap, and the gap between present-in-a-collection and incorporated-into-visible-synthesis. I think the simplicity gained is worth the occasional mystery, but it's worth discussing.]_
+  _[jimA: While we'd like these to stay in lock-step, any manual review or failed validation is likely to cause them to diverge (and contribute to the mysteries described above).]_
 * there could be drift over time between the NexSON property and the collection status
 * the curator needs some way of knowing what collections are being used for synthesis in order to remove trees flagged as `ot:doNotInclude` (or, potentially, to provide users a list of collections when changing status to `ot:include`)
 <br/>

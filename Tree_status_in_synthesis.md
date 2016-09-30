@@ -60,9 +60,13 @@ For each tree in a study, a curator can select one of four statuses, which trigg
 
 ## Alternate approaches
 
-* we could remove all synthesis status info from the NexSONs and rely entirely on the collections
+1. We could remove all synthesis status info from the NexSONs and rely entirely on the collections.
   * PRO: no redundancy or chance of drift
-  * CON: can't capture `ot:doNotInclude` vs `ot:notReviewed`
-* we could update *only* the NexSON from the curator; then, at some point later in the pipeline, move `ot:include` trees to the synthesis collections
-  * PRO: curator doesn't need to know about synthesis status of collections
+  * PRO: no modifications to current collections-based synthesis procedure
+  * CON: can't capture `ot:doNotInclude` vs `ot:notReviewed`; only boolean In / Not In collection
+* We could update *only* the NexSON from the curator; then, at some point later in the pipeline, update the collections based on changes in the `ot:candidateForSynthesis` property (removing trees without `ot:include` and adding trees that have `ot:include`).
+  * PRO: curator logic simpler when user changes status
   * CON: unclear when and where to put this step; collections UI? propinquity?
+  * CON: chance of drift if collection modified without updating nexsons
+
+Note that the curator needs to know something about synthesis collections in either scenario, either to display the correct status in Option 1 or to know whether to add / remove trees to / from collections in Option 2.

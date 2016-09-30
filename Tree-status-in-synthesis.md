@@ -66,6 +66,7 @@ For each tree in a study, a curator can select one of four statuses, which trigg
 * what is the effect of the `ot:needsCuration` option? 
 <br/>
   _[jimA: In terms of tree status in collections, this behaves exactly like `ot:doNotInclude`. But it also serves as a hint to other curators and (potentially) other programs. Same with `ot:notReviewed`, actually.]_
+
 ## Alternate approaches
 
 (As of 30 Sept, 2016, there is another suggestion, similar to 1, suggested at https://docs.google.com/document/d/12K7uoQglJMAsUHhYndDuqyU54YNC2lGqKrN6oTv-gmg/edit)

@@ -54,12 +54,22 @@ For each tree in a study, a curator can select one of four statuses, which trigg
 
 ## Concerns with new workflow
 * the connection between the listed status of a tree, the presence of a tree in a collection, and the use of a tree for synthesis might be confusing
+<br/>
+  _[jimA: Even here, we talk about trees queued for synthesis, but this queue concept is nowhere in the UI or help text. I think this simplification is worth the occasional mystery for users, but it's worth discussing.]_
 * information about trees proposed for synthesis is stored twice: once in the NexSON with `ot:candidateForSynthesis : ot:include` and a second time by the presence of the tree in a synthesis collection
+<br/>
+  _[jimA: While we'd like these to stay in lock-step, any manual review or failed validation is likely to cause them to diverge (and contribute to the mysteries described above).]_
 * there could be drift over time between the NexSON property and the collection status
 * the curator needs some way of knowing what collections are being used for synthesis in order to remove trees flagged as `ot:doNotInclude` (or, potentially, to provide users a list of collections when changing status to `ot:include`)
-* what is the effect of the `ot:needsCuration` option?
+<br/>
+  _[jimA: This is an interesting idea! I've assumed we'd add/remove trees using a separate web service, called each time a study is committed to GitHub. But the latter scenario (offering a list of target collections) sounds really cool. This would be easy if we support "collections of collections" (a standing request); we'd simply show the top-level synthesis collection and let them browse child collections until they find the best spot. They could even rank it in the list, but this starts to seem onerous again...]_
+* what is the effect of the `ot:needsCuration` option? 
+<br/>
+  _[jimA: In terms of tree status in collections, this behaves exactly like `ot:doNotInclude`. But it also serves as a hint to other curators and (potentially) other programs. Same with `ot:notReviewed`, actually.]_
 
 ## Alternate approaches
+
+(As of 30 Sept, 2016, there is another suggestion, similar to 1, suggested at https://docs.google.com/document/d/12K7uoQglJMAsUHhYndDuqyU54YNC2lGqKrN6oTv-gmg/edit)
 
 1. We could remove all synthesis status info from the NexSONs and rely entirely on the collections.
   * PRO: no redundancy or chance of drift

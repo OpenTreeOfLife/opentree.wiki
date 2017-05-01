@@ -12,6 +12,7 @@ Here is a step by step guide to adding a study to the Open Tree of life database
 
 <h2>Minimal curation requirements for synthesis</h2>
 For a tree to be included in the synthetic tree:
+
 * the tree must published (i.e. associated with a published manuscript)
 * tip labels in the tree must be mapped to taxonomic names in the Open Tree Taxonomy
 * the tree needs to be rooted (and a curator must confirm the location of the root)

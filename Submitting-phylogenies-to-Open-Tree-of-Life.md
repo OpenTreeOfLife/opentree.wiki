@@ -102,6 +102,7 @@ Selecting `Include` immediately adds the tree to the bottom of the default [Inpu
 
 <h2 id="Saving">Save your work</h2>
 Add a short comment about what you have done
+
 ![Save](https://gist.github.com/snacktavish/5d62684a4689607738e5/raw/86da56675160452abb1813dc975c1e10014f42d5/savedia.png)
 
 This save will create a commit in the Phylesystem git repository, mirrored on github at https://github.com/OpenTreeOfLife/phylesystem-1. This means that all changes are traceable, and revertable.

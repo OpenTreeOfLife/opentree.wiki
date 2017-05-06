@@ -46,7 +46,7 @@ The Trees tab has all info about trees for a study. If you imported from TreeBAS
 
 If this is a non-TreeBASE study, you can paste in a tree or upload a file. On the right side of the window (you may want to hide the help text):
 
-<img src="images/add_tree.png" alt="Add tree" width="240"/>
+<img src="images/add_tree.png" alt="Add tree" width="300"/>
 
 Formats accepted: Newick, NEXUS, NeXML.  
 

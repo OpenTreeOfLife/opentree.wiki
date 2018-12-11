@@ -64,7 +64,7 @@ https://docs.pylonsproject.org/projects/pyramid/en/latest/narr/templates.html#av
 
 When reviewing our existing Pyramid projects, only [Chameleon](https://chameleon.readthedocs.io/en/latest/) makes an appearance, but it appears to be unused. So I'm guessing we have not established a precedent.
 
-After looking at samples and design differences between some popular (and Pyramid-friendly) templating systems, I think [Jinja2]() looks like a solid choice, mainly for its
+After looking at samples and design differences between some popular (and Pyramid-friendly) templating systems, I think [Jinja2](http://jinja.pocoo.org/) looks like a solid choice, mainly for its
   - decent performance and debugging
   - appealing notation (similar to Django templates, familiar to many developers)
   - allowance for *very* basic in-template logic (but does not encourage this!)

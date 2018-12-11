@@ -41,6 +41,8 @@ Here are some options, including `redis`:
    - https://docs.pylonsproject.org/projects/pyramid/en/latest/narr/sessions.html#using-alternate-session-factories
    - https://pypi.org/project/pyramid_redis_sessions/
 
+It looks like ws_wrapper considered using [`pyramid_beaker`](https://docs.pylonsproject.org/projects/pyramid_beaker/en/latest/index.html) (and the underlying [Beaker](https://beaker.readthedocs.io/en/latest/)) for sessions, and possibly caching? Maybe @bredelings can shed some light on this.
+
 ### Can/should we use custom events for queued and async operations?
    
    - https://docs.pylonsproject.org/projects/pyramid/en/latest/narr/events.html#creating-your-own-events

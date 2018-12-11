@@ -62,6 +62,13 @@ I suppose the "Pyramid way" is that the application (and repo) *is* a python pac
    
 https://docs.pylonsproject.org/projects/pyramid/en/latest/narr/templates.html#available-add-on-template-system-bindings
 
+When reviewing our existing Pyramid projects, only [Chameleon](https://chameleon.readthedocs.io/en/latest/) makes an appearance, but it appears to be unused. So I'm guessing we have not established a precedent.
+
+After looking at samples and design differences between some popular (and Pyramid-friendly) templating systems, I think [Jinja2]() looks like a solid choice, mainly for its
+  - decent performance and debugging
+  - appealing notation (similar to Django templates, familiar to many developers)
+  - allowance for *very* basic in-template logic (but does not encourage this!)
+
 ### How should we approaching logging?
 
 Lots of ideas here on setup for auto-rotating logs, etc.

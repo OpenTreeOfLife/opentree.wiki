@@ -1,5 +1,7 @@
 This tool will build and save a "name set" archive that includes all input files (lists of names in expected formats), output files (original vs. mapped names, in expected formats), and a JSON document that captures details of the mapping process to date, including
 
+ - contributors/authors, possibly with github ids
+ - free-form description in markdown
  - number of duplicate names squashed into one, and possibly the test for duplicate names:
    - trimmed/normalized whitespace? 
    - removed capitalization? 
@@ -9,7 +11,7 @@ This tool will build and save a "name set" archive that includes all input files
    - use exact or fuzzy matching
    - regexp substitutions to remove numeric ids, lab-specific identifiers, etc.
 
-Where possible, this JSON file will use Nexson conventions, but without some of the Badgerfish cruft required for NEXML conversion. For example, mapping hints would use this streamlined version (compare to [the more elaborate source Nexson](#)).
+Where possible, this JSON file will use Nexson conventions, but without some of the Badgerfish cruft required for NEXML conversion. For example, mapping hints would use this streamlined version (compare to [its more elaborate source Nexson](https://raw.githubusercontent.com/OpenTreeOfLife/phylesystem-1/bc7fea7364c6179c78325c5bc9caa0b8b34ed730/study/ot_00/ot_700/ot_700.json)).
 
 ```json
 "nameMappingHints": {
@@ -37,4 +39,17 @@ Where possible, this JSON file will use Nexson conventions, but without some of 
         }
     ],
 }
+```
+
+The name-set data will be saved as a basic ZIP archive with this structure:
+```
+README.txt (OR README.md)
+main.json (OR nameset.json)
+input/
+  so-many-turtles.txt
+  more-turtles.csv
+  even-more-turtles.tsv
+output/
+  mapped-names.txt
+  mapped-names.tsv
 ```

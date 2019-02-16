@@ -1,4 +1,6 @@
-This tool will build and save a "name set" archive that includes all input files (lists of names in expected formats), output files (original vs. mapped names, in expected formats), and a JSON document that captures details of the mapping process to date, including
+By popular demand, we're cloning the name-resolution feature from our curation web-app to support pre-publication scenarios. This will also be useful for authors of multiple studies that use common, lab-specific nomenclature, so that they don't need to repeat the mapping chores for multiple studies.
+
+The standalone TNRS tool will build and save a "name set" archive that includes all input files (lists of names in expected formats), output files (original vs. mapped names, in expected formats), and a JSON document that captures details of the mapping process to date, including
 
  - contributors/authors, possibly with github ids
  - free-form description in markdown

@@ -53,10 +53,10 @@ The top-level structure of `main.json` is pretty simple, with some metadata and 
             "date_created": "2015-09-23T15:27:43.298Z"
         },
         "mappingHints": { 
-            /* see above excerpt */ 
+            // see above excerpt
         },
         "namesById": {
-            /* a typical example with arbitrary/serial ID */
+            // a typical example with arbitrary/serial ID
             "name23": {
                 "originalLabel": "Bacteria Proteobacteria impatiens DSM 12546",
                 "adjustedLabel": "Proeobacteria",  /* WAS '^ot:altLabel' */

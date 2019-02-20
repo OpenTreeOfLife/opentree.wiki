@@ -44,7 +44,7 @@ Where possible, this JSON file will use Nexson conventions, but without some of 
 ```
 The top-level structure of `main.json` is pretty simple, with some metadata and a list of names (streamlined from `otusById` in our study Nexson):
 
-```json
+```js
 {
         "metadata": {
             "name": "Untitled nameset",

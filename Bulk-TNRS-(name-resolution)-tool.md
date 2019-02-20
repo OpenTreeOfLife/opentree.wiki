@@ -42,6 +42,32 @@ Where possible, this JSON file will use Nexson conventions, but without some of 
     ],
 }
 ```
+The top-level structure of `main.json` is pretty simple, with some metadata and a list of names (streamlined from `otusById` in our study Nexson):
+
+```json
+{
+        "metadata": {
+            "name": "Untitled nameset",
+            "description": "",
+            "authors": [ "jimallman", "kcranston" ],
+            "date_created": "2015-09-23T15:27:43.298Z"
+        },
+        "mappingHints": { 
+            /* see above excerpt */ 
+        },
+        "namesById": {
+            /* a typical example with arbitrary/serial ID */
+            "name23": {
+                "originalLabel": "Bacteria Proteobacteria impatiens DSM 12546",
+                "adjustedLabel": "Proeobacteria",  /* WAS '^ot:altLabel' */
+                "ottTaxonName": "Saccharospirillum impatiens DSM 12546",
+                "ottId": 132751
+            },
+            ...
+        }
+    }
+```
+
 
 The name-set data will be saved as a basic ZIP archive with this structure:
 ```

@@ -15,8 +15,8 @@ The standalone TNRS tool will build and save a "name set" archive that includes 
 
 Where possible, this JSON file will use Nexson conventions, but without some of the Badgerfish cruft required for NEXML conversion. For example, mapping hints would use this streamlined version (compare to [its more elaborate source Nexson](https://raw.githubusercontent.com/OpenTreeOfLife/phylesystem-1/bc7fea7364c6179c78325c5bc9caa0b8b34ed730/study/ot_00/ot_700/ot_700.json)).
 
-```json
-"nameMappingHints": {
+```js
+"mappingHints": {
     "description": "Aids for mapping listed names to OTT taxa", 
     "searchContext": "All life",
     "useFuzzyMatching": true,

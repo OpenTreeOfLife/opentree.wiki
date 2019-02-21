@@ -55,14 +55,15 @@ The top-level structure of `main.json` is pretty simple, with some metadata and 
         "mappingHints": { 
             // see above excerpt
         },
-        "namesById": {
+        "names": {
             // a typical example with arbitrary/serial ID
-            "name23": {
+            [
+                "id": "name23",
                 "originalLabel": "Bacteria Proteobacteria impatiens DSM 12546",
                 "adjustedLabel": "Proeobacteria",  /* WAS '^ot:altLabel' */
                 "ottTaxonName": "Saccharospirillum impatiens DSM 12546",
                 "ottId": 132751
-            },
+            ],
             ...
         }
     }

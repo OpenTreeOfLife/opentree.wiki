@@ -51,6 +51,7 @@ The top-level structure of `main.json` is pretty simple, with some metadata and 
             "description": "",
             "authors": [ "jimallman", "kcranston" ],
             "date_created": "2015-09-23T15:27:43.298Z"
+            "last_saved": "2015-09-25T12:11:22.8979"
         },
         "mappingHints": { 
             // see above excerpt

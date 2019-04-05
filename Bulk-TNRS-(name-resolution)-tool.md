@@ -63,7 +63,8 @@ The top-level structure of `main.json` is pretty simple, with some metadata and 
                 "originalLabel": "Bacteria Proteobacteria impatiens DSM 12546",
                 "adjustedLabel": "Proeobacteria",  /* WAS '^ot:altLabel' */
                 "ottTaxonName": "Saccharospirillum impatiens DSM 12546",
-                "ottId": 132751
+                "ottId": 132751,
+                "taxonomicSources": ["silva:A16379/#1", "ncbi:2", "worms:6", "gbif:3", "irmng:13"]
             ],
             ...
         }

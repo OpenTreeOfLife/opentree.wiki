@@ -1,4 +1,4 @@
-# **V2 of the OpenTree API's is deprecated. You probably want the documentation for the [most recent version of the APIs](https://github.com/OpenTreeOfLife/germinator/wiki/Open-Tree-of-Life-Web-APIs). We plan to deprecate version 2.0 in June 2016, and v1.0 is already deprecated.**
+# **V2 of the OpenTree API's is deprecated. Please see documentation for the [most recent version of the APIs](https://github.com/OpenTreeOfLife/germinator/wiki/Open-Tree-of-Life-Web-APIs). **
 
 
 

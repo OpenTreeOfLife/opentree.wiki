@@ -1,11 +1,11 @@
-# **V2 of the OpenTree API's is deprecated. Please see documentation for the [most recent version of the APIs](https://github.com/OpenTreeOfLife/germinator/wiki/Open-Tree-of-Life-Web-APIs). **
+# V2 of the OpenTree API's is deprecated. Please see documentation for the [most recent version of the APIs](https://github.com/OpenTreeOfLife/germinator/wiki/Open-Tree-of-Life-Web-APIs). 
 
-
-
-
-
-
-
+  
+  
+  
+  
+  
+  
 
 
 

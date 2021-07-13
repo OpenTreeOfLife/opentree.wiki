@@ -1,16 +1,19 @@
 Thoughts and considerations for moving the opentree web apps (**synth-tree viewer** and **curation tool**) from web2py to the Pyramid framework. Pyramid is now our preferred web framework for new projects, so we've discussed moving these apps as well. What's involved here, and what decisions need to be made? Are there components (e.g. for web-form handling) that are preferred by other OpenTree devs, or do I have free rein to pick these?
 
+_[2021 UPDATE: Seeing no other comments here, I'm going ahead with some choices below, based on prior work and my best judgement.  =jimA=]_
+
 ### Should we run these under pserve, mod_wsgi, or something else?
 
 Pserve is apparently a capable production server, at least up to some (unspecified) high volume of requests. WSGI will insulate us from most server differences, so we can probably stick with that unless OT devs have a strong preference for Apache + mod_wsgi.
 
 ### Should we consider WSGI middleware (authentication/authorisation, session stuff, caching, filtering)? Or stay within Pyramid?
 
---
+_[WSGI middleware is not as well-regarded these days. I'll try to stay within Pyramid and add-ons.]_
 
 ### Any point in using Zope-style resource traversal vs URL dispatch?
 
 Probably not, but review our URL conventions (and rules for permissions vs. "containment") to help decide if this might be appropriate.
+_[We're still not using containment in any important way, so URL dispatch (w/ a few complicated cases) looks like the right answer.]_
 
 ### Similarly, what about [using route factories](https://docs.pylonsproject.org/projects/pyramid/en/latest/narr/urldispatch.html#route-factories) to fetch a context object (resource), vs. just using inline sql queries?
 
